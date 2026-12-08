@@ -1,14 +1,34 @@
 # Homeostatic reinforcement learning on Crafter: what we did, what we found, and a theory
 
+Current direction, 16 Nov 2026: Mantle uses forecasts to retrieve factual events whose usefulness changes with needs or acquired capabilities.
+`BUILD_v6.md` section 12 owns the ITC pixel benchmark and parallel symbolic mechanism experiments.
+The supplied [Mantle blueprint](https://chatgpt.com/space/page_aab34412b2fc8191b3994a4dbecea540) defines the new candidate architecture.
+Section 9 below remains the earlier controlled-retrieval theory; its three-control instrument is not the new four-control implementation.
+The new bounded metric reader connects to the ITC policy; full world-model training remains unconnected.
+No integrated training result exists.
+
 Draft 2, 9 Oct 2026. Draft 1 was reviewed by five independent reviewers (numbers, citations, RL theory, alignment and prior work, readability). `REVIEW_LOG.md` in this folder lists what each found and what changed.
+
+Correction, 7 Nov 2026. The current interpretation below supersedes the broader historical claims in section 3.
+The original run record remains in `STAGE_REPORT.md`; no historical result was recomputed for this amendment.
+`BUILD_v6.md` section 9 owns the repairs, confirmation design, and remaining gates.
+`PROVENANCE.md` records the expanded prior-art check, including physiological reward revaluation and homeostatic meta-learning.
+The historical LaTeX and PDF versions do not contain this amendment and must not serve as current claim sources.
 
 ## In short
 
-We built an agent with a simulated body and tested whether body signals make it learn Crafter faster. One effect held up on fresh seeds. Learning speed rises from low to moderate depletion of the body and falls again at very high depletion, with the best of our tested levels at 6× the native rate. When we fixed the exploration temperature, the rise from 1× to 6× was no longer detectable, but the fall to 24× stayed. A fixed temperature at 1× scored 4.03, about as well as the best pressure arm. Two other results held: training where the agent can die beats training where it cannot, and the dense body reward helps only when death is possible.
+We tested whether signals from a simulated body improve learning on Craftax-Classic.
+The moderate-pressure advantage depends on the achievement aggregation metric and the exploration rule.
+The later reward-percent analysis does not support a general improvement in achievement acquisition.
+The registered Crafter-score result retains its stated scope; the alternative metric limits its interpretation.
+Training and evaluation temperature changed together, so the experiment does not isolate improved learning from improved action selection.
+The mortality comparison also changes the training-to-evaluation match.
 
 The full brain-inspired agent failed. It scored 2.47 against 3.79 for plain PPO. On a repaired backbone, adding the modules together still lowered the score. A childhood stage and a memory module did not help. No body signal has yet beaten the best plain baseline, which is plain PPO with a fixed temperature.
 
-The theory in section 4 explains these results with one idea: a body signal helps only through a channel that the learner cannot get some other way, and only when the body actually matters to the task.
+Section 4 proposes explanations and design rules; it does not establish a homeostatic learning mechanism.
+The planner's transition semantics and simulator access prevent a clean interpretation of its historical failures.
+A biological analogy, a predictable representation, or a combination of published components does not establish a new contribution.
 
 ## How this document is organised
 
@@ -226,9 +246,9 @@ A body signal can affect learning through five channels:
 4. **Meta-parameters**: learning settings set by the body, such as the temperature.
 5. **Termination and state distribution**: death ends the episode, which changes which states the agent sees and how often it restarts.
 
-### 4.2 Proposition 1: reward scale alone cannot be the channel
+### 4.2 Conditional scale argument, corrected 7 Nov 2026
 
-**Statement (proved, with conditions checked in our code).** Multiply every reward in one stream by a constant c > 0. Then every PPO update in Line A is unchanged, if three conditions hold:
+An idealized constant rescaling can cancel under exact per-stream return normalization, subject to these conditions:
 
 1. The critic, its loss and its clipping all work in normalised units.
 2. Advantages are normalised per minibatch.
@@ -236,13 +256,18 @@ A body signal can affect learning through five channels:
 
 **Derivation.** Scaling a stream's rewards by c scales its returns by c. The running return standard deviation also scales by c, so the normalised rewards are unchanged. The critic then learns the same normalised values. GAE advantages are linear in rewards and values, so the advantages are unchanged too. Per-minibatch normalisation removes any remaining overall scale.
 
-**Check in the code (`ppo_v5.py`).** Rewards are divided by the running return standard deviation before GAE. The value clipping is in those normalised units. The price λ, and so the temperature, comes from the body state alone, not from the value heads. So the three conditions hold in Line A. Two limits remain. Running statistics are not exact early in training. And the small constant 1e-8 in the normaliser matters only for tiny rewards.
+The previous claim that these conditions were checked in Line A was too broad.
+`encoder_input` reads the previous raw reward through `r_prev`; changing that observation can change the policy update.
+Running statistics, initialization, and the normalizer's numerical constant also prevent an unconditional exact-invariance claim.
+The argument applies only when normalized targets and policy inputs remain identical under the specified transformation.
 
 **What follows.** The depletion rate m is not a constant scaling. It changes how the body drains, so it changes the distribution of D. So pressure cannot help by "making the reward bigger". It must work through one of the other channels in §4.1. One of those channels is easy to miss. Each stream is divided by its own return spread, and the body stream's spread depends on m. So the weight of the body stream against the achievement stream changes with m, even though no weight was set by hand.
 
-The experiments removed the temperature channel by fixing it (R2, R3). Lifespan was controlled in the v3 wrapper (R9). The reward-weight channel has not been measured. Logging each stream's return spread at each depletion rate would measure it.
+The fixed-temperature runs test a different exploration rule; they do not independently separate training from evaluation effects.
+The lifespan yokes failed to match their intended lifespans and remain imperfect controls.
+Repaired logging separates dense reward, death, normalization scales, and advantage components before attributing a pressure effect.
 
-### 4.3 Proposition 2: drive level changes the goal; drive reduction almost does not
+### 4.3 Drive level, drive reduction, and potential shaping
 
 **Statement (proved).** Let Φ(x) = −D(b) be a potential on the full state x = (s, b). Potential-based reward shaping adds F = γΦ(x′) − Φ(x). Ng, Harada and Russell (1999) proved that F leaves the optimal policy unchanged. Keramati and Gutkin (2014) define the reward as the drive reduction D(H_t) − D(H_{t+1}), with D(H) = (Σ|h*_i − h_i|^n)^(1/m). Our drive is their form with n = 2 and m = 1. Their reward is undiscounted. With a discount γ, it splits into two parts:
 
@@ -252,10 +277,17 @@ The bracket is exactly F. The second part is a drive-level penalty with weight (
 
 So the two forms of body reward differ in kind:
 
-- **Drive reduction** is potential-based shaping plus a small level term. It almost leaves the task's optimal policy alone.
+- **Drive reduction** is potential shaping plus a discounted level term. The coefficient alone does not bound its behavioral effect.
 - **Drive level**, our r_loc = −D, is the level term at full weight. It changes which policy is optimal. The agent is partly optimised to keep the body full, not only to unlock achievements.
 
 **A caution on the 0.01.** That weight is before normalisation. Our streams are normalised separately, and a drive-reduction stream has a much smaller spread than a drive-level stream. After normalisation, the leftover level term could weigh much more than 1%. This should be measured before relying on the 0.01.
+
+Correction, 7 Nov 2026: a separate critic does not make drive reduction have zero true advantage.
+Immediate recovery and delayed recovery can produce different discounted returns.
+The claim in the earlier build proposal is withdrawn.
+For a continuing trajectory with a vanishing discounted boundary, drive reduction maximizes a discounted deficit objective up to scale and offset.
+Therefore its pure-objective optimum need not be close to a neutral shaping objective.
+Exact policy-preserving shaping requires the matching discount and terminal treatment, not the undiscounted difference alone.
 
 **Death and time limits.** In an episodic task with γ < 1, the shaping argument needs Φ = 0 at the terminal state (Grześ 2017 *[verify]*; Ng et al. 1999 state the γ = 1 case). That means D(dead) = 0 inside the reward. Then the discounted sum of F telescopes to −Φ(x_0), which is the same for every policy. At a time limit the episode is cut, not ended, and the sum leaves a term γ^T Φ(x_T) that depends on the policy. Our trainer bootstraps from the value at a cut, which handles this. A drive-reduction version of the wrapper must set D(dead) = 0 and keep that bootstrap.
 
@@ -360,7 +392,7 @@ A module joins only if its signal passes a function test when it is used, and if
 
 ## 6. Extension 2: homeostasis and alignment
 
-This section is a research direction with no runs behind it. Each item says what is known, what is already owned by prior work, and how to test it on Crafter.
+This section is a research direction with no runs behind it. Each item says what is known, what is already owned by prior work, and how to test it on Crafter. `PROPOSAL.md` (15 Oct) turns this direction into one experiment on rule-following.
 
 ### 6.1 A satiable drive bounds its own reward, but not the agent's incentives
 
@@ -428,7 +460,7 @@ Ranked by how much each would change the theory.
 5. **The reward-weight channel.** Log each stream's return spread at each depletion rate (Proposition 1).
 6. **The R4 confound.** Evaluate the no-death arms in a no-death game as well.
 7. **A possible copy error.** BUILD_v6 Stage 1 `all` (seed0 200) and Stage 2 B (seed0 300) both report a mean of 4.013, with different standard deviations (0.367 and 0.385). Check the two `summary.json` files on S3.
-8. **Prior work.** Read the closest prior work in `PROVENANCE.md` before any external claim. Yoshida and colleagues own deep homeostatic RL. The Chalmers thesis may own body-driven exploration. We found no published inverted U in depletion rate for a deep RL agent, and no homeostatic agent on Crafter, but that comes from one search.
+8. **Prior work.** Read the closest prior work in `PROVENANCE.md` before any external claim. Yoshida and colleagues own deep homeostatic RL. The Chalmers thesis may own body-driven exploration. We found no published inverted U in depletion rate for a deep RL agent. Correction (15 Oct): a homeostatic agent on Crafter does exist. Yoshida and Kuniyoshi's Homeostatic Crafter (github.com/ugo-nama-kun/homeostatic_crafter, created November 2023) uses the drive-reduction reward on health, food, drink and energy with a model-free PPO+GRU agent; see `PROVENANCE.md`, "Novelty checks of 15 Oct".
 
 ---
 
@@ -456,6 +488,374 @@ Ranked by how much each would change the theory.
 | Instrumental convergence | The tendency of many goals to share subgoals such as gaining resources and staying operational. |
 | Safe interruptibility | A property of a learner: interruptions do not bias what it learns, so it learns the policy that is best if no further interruptions come (Orseau and Armstrong 2016). |
 | Impact penalty | A reward term that penalises side effects on the environment. |
+
+## 9. Controlled retrieval proposal, 16 Nov 2026
+
+### 9.1 Question and falsifier
+
+Can reward-trained control of retrieval improve achievement learning, survival, and adaptation with the same observations and stored memories?
+This is an exploratory question, not an established consequence of the earlier representation–readout results.
+The closest mechanisms are modern Hopfield retrieval, MAGNet attractor accessibility, and learned neuromodulation such as Backpropamine.
+Their checked scope appears in `PROVENANCE.md`, under the 16 Nov amendment.
+
+Extra computation, additional body information, and ordinary recurrent memory are the strongest alternatives.
+A matched static controller or recurrent refinement can therefore falsify the proposed benefit of changing the landscape during retrieval.
+The first milestone compares these mechanisms in the existing symbolic Craftax-Classic learner.
+It does not establish a result on the original pixel-observation Crafter benchmark.
+
+### 9.2 Finite-time accessibility
+
+Hold a memory bank, cue, starting distribution, and retrieval deadline fixed.
+Define accessibility as the probability of reaching a declared target region before that deadline under a specified control policy.
+This definition concerns trajectories, not representation dimension or linear probe accuracy.
+For noisy dynamics, distinguish first-passage success from occupation at the deadline.
+An equilibrium basin probability alone establishes neither quantity.
+
+Consider a two-state continuous-time Markov model, initially in the wrong memory.
+Let the rates towards and away from the target be
+
+$$
+k_{AB}=r e^{h/T},\qquad k_{BA}=r e^{-h/T},\qquad
+r=\nu e^{-B/T}.
+$$
+
+Here, the field is $h$, the symmetric barrier parameter is $B$, and $T$ is fixed noise scale.
+These rates are a toy instrument; their validity for a neural system requires separate evidence.
+For constant controls, target occupation at time $t$ is exactly
+
+$$
+p_B(t)=\pi_B\bigl(1-e^{-2r\cosh(h/T)t}\bigr),\qquad
+\pi_B=\frac{1}{1+e^{-2h/T}}.
+$$
+
+This separates stationary preference from approach speed.
+Lowering the common barrier accelerates switching without changing the stationary preference.
+First passage from the wrong state instead obeys $P(\tau_B\leq t)=1-e^{-k_{AB}t}$.
+Repeated departures from the target explain why these readouts differ.
+
+There is also a useful negative result.
+Assume the target is known, controls have no cost, $|h|\leq H$, and $B\geq B_{\min}$.
+Set $r_{\max}=\nu e^{-B_{\min}/T}$ and $\pi_H=\sigma(2H/T)$.
+Then constant $h=H$ and $B=B_{\min}$ maximize target occupation from the wrong state at every deadline.
+To see this, write
+
+$$
+\dot p=r\left[e^{h/T}(1-p)-e^{-h/T}p\right].
+$$
+
+The right side increases with $h$ for every probability $p$.
+No permitted trajectory crosses above $\pi_H$, where its derivative cannot be positive.
+Below that bound, maximal $r$ maximizes the derivative at maximal $h$.
+Scalar comparison therefore gives
+
+$$
+p_B(t)\leq \pi_H\left(1-e^{-2r_{\max}\cosh(H/T)t}\right).
+$$
+
+For required occupation $p_*<\pi_H$, this yields the deadline bound
+
+$$
+t\geq
+\frac{-\log(1-p_*/\pi_H)}{2r_{\max}\cosh(H/T)}.
+$$
+
+Time dependence alone therefore offers no advantage in this simple setting.
+A staged strategy needs another constraint, such as control cost, uncertain relevance, changing goals, or post-retrieval retention.
+Any claimed scheduling benefit must specify that constraint and beat optimized constant control under the same constraint.
+
+### 9.3 Implemented energy and its limits
+
+For valid normalized bank vectors $c_i$, use the controlled energy
+
+$$
+E(x;q,\beta,f)=\frac12\|x\|^2
+-\frac1\beta\log\sum_{i\in V} e^{\beta c_i^\top x}
++\frac{\rho}{2}\|x-q\|^2-f^\top x.
+$$
+
+The query is $q$, the inverse separation scale is $\beta>0$, and the tether is $\rho\geq0$.
+The bounded field $f$ lies in a two-dimensional subspace.
+The controller chooses its two field coefficients and the separation scale.
+The code does not identify the separation scale with a measured biological temperature.
+
+The state follows an Euler gradient step with deterministic controls.
+For frozen controls, the Hessian obeys
+
+$$
+\nabla^2 E=(1+\rho)I-\beta\operatorname{Cov}_{w}(c),
+\qquad \nabla^2E\preceq(1+\rho)I.
+$$
+
+The upper curvature bound gives a descent inequality
+
+$$
+E(x-\eta\nabla E)\leq E(x)
+-\eta\left[1-\frac{\eta(1+\rho)}2\right]\|\nabla E\|^2.
+$$
+
+This is a frozen-control result, not a Lyapunov claim across a changing control schedule.
+For unit memories and queries, fields bounded by $F$, and $0<\eta(1+\rho)\leq1$, the state remains bounded by
+
+$$
+\|x_j\|\leq\max\left(\|q\|,\frac{1+\rho+F}{1+\rho}\right).
+$$
+
+The implementation uses finite retrieval steps, not guaranteed convergence.
+Its maximum-overlap candidate index is a diagnostic, not evidence of quantized basin addresses.
+A basin claim requires converged stable fixed points, perturbation recovery, and reproducible basin boundaries.
+Symmetric deterministic dynamics can also remain exactly on an unstable symmetric state without a perturbation.
+
+The policy reads a weighted bank vector rather than the field or raw dynamical state.
+An empty bank produces a zero readout.
+This removes a direct field-to-decoder route but does not prove memory content is useful.
+Bank erasure, content replacement, and modulation clamps remain required causal controls.
+
+Memories stay fixed within each retrieval call.
+The episodic bank records previous normalized recurrent queries and resets at each life boundary.
+Its contents can change across environment steps and as representation parameters learn.
+Thus end-to-end PPO does not establish improved access to a globally frozen representation.
+A later matched-bank experiment must freeze the encoder, bank, and decoder while changing only the controller.
+
+### 9.4 Learning and the next milestone
+
+The deterministic controller receives task reward gradients through retrieval and the action policy's PPO objective.
+It does not sample an internal action or introduce an unaccounted modulation likelihood.
+Every PPO sequence replay must recompute retrieval and bank writes from the saved initial recurrent state.
+The first experiment adds no reward for faster learning, survival, or choosing a named memory address.
+Learning speed and survival are measured outcomes under the existing common reward.
+Their improvement is a hypothesis, not an architectural guarantee or an established emergent property.
+
+`BUILD_v6.md` section 11 owns the bounded pilot, comparisons, metrics, stopping rules, and launch boundary.
+First validate retrieval gradients, frozen-control descent, reset isolation, and rollout/replay agreement.
+Then run a small GPU screen against fixed retrieval, static modulation, and generic recurrent refinement.
+An informative null is no improvement over these controls at matched experience and disclosed compute.
+Do not expand to transformer representations or a world-model architecture before resolving that result.
+
+### 9.5 A predictive target for the full memory program
+
+Input-driven Hopfield landscapes and feedback-driven sequential retrieval already have close theoretical treatments.
+Betteti et al. published the former in 2025 and posted Memory flows in November 2026.
+Their scope and related recurrent-control work appear in `PROVENANCE.md`.
+Landscape modulation alone is therefore not the proposed contribution.
+
+Instead, test whether a task-relevant geometric measurement predicts when controlled retrieval helps behavior.
+Freeze the encoder, memory bank, query, initial state, decoder, and retrieval horizon $L$.
+Let $u_t\in\mathbb R^3$ parameterize the implemented controls at retrieval step $t$.
+Let $x_L(u)$ be the final state for the stacked control sequence $u$.
+For a target vector $c_y$ and a competitor $c_j$, define the overlap margin
+
+$$
+M(u)=(c_y-c_j)^\top x_L(u).
+$$
+
+Select the competitor at neutral controls and hold that identity fixed while differentiating.
+A positive pairwise margin does not establish victory over every other memory or entry into a stable basin.
+The target identity belongs to the diagnostic labels, never to the agent's controller observations.
+
+Near neutral controls, write
+
+$$
+M(u)=M(0)+\sum_{t=0}^{L-1}g_t^\top u_t+R(u),
+\qquad g_t=\left.\frac{\partial M}{\partial u_t}\right|_{u=0}.
+$$
+
+The exact optimum of this local linear approximation under a total control budget is
+
+$$
+\Delta M_{\mathrm{scheduled}}^{\mathrm{linear}}
+=\epsilon\sqrt{\sum_t\|g_t\|^2},
+\qquad \sum_t\|u_t\|^2\leq\epsilon^2.
+$$
+
+For a constant control vector at every step, the same total budget gives
+
+$$
+\Delta M_{\mathrm{constant}}^{\mathrm{linear}}
+=\frac{\epsilon}{\sqrt L}\left\|\sum_t g_t\right\|.
+$$
+
+These formulas follow from Cauchy–Schwarz, not a new controllability theorem.
+Their difference measures a local opportunity for scheduling under equal total control energy.
+Identical sensitivity vectors give no advantage; cancelling vectors can create one.
+Aligned vectors of unequal magnitude can still favor a schedule that allocates control unevenly.
+Do not infer a global advantage or a learned policy's attainability from this local oracle calculation.
+
+For a constant control $v$, write $g=\sum_tg_t$.
+The linearized control norm needed to correct a negative pairwise margin is
+
+$$
+\|v\|_{\mathrm{linear}}=\frac{\max(0,-M(0))}{\|g\|}.
+$$
+
+A negative margin with zero sensitivity gives infinite distance in this approximation.
+Zero local sensitivity does not prove nonlinear impossibility.
+A rigorous reachable-region statement needs a bound on the remainder $R$ throughout the declared control neighborhood.
+That bound is not implemented or established here.
+The current instrument records local gradients and finite perturbations, with no certificate claim.
+
+Before fitting a behavioral explanation, freeze geometry-derived predictions on held-out memory-dependent Crafter states.
+Then test whether actual retrieval interventions and resource-return behavior follow those predictions.
+An irrelevant codebook, missing controller information, or a static decoder can invalidate the proposed bridge.
+Sample-efficiency gains require independent training replication even if the frozen-state geometry prediction succeeds.
+The full conditional program appears in `BUILD_v6.md` section 11.6.
+
+## 10. Evolved meta-parameter schedules, 7 Dec 2026
+
+Status: proposal. No code and no run exists for this section.
+The mode is exploration. A confirmation needs a registered protocol and fresh seeds.
+`BUILD_v6.md` section 13 owns the metrics, the comparison grid and the build phases.
+
+### 10.1 Question, alternative and falsifier
+
+**Question (Manas, 7 Dec 2026).** SPEC_v5 §6.3 sets each meta-parameter from a body signal with a hand-written formula.
+Can a search discover which signals must set which meta-parameters?
+Can one master signal set all of them?
+How do the best settings change with the task?
+
+**Consequence.** The answer decides whether a body signal is necessary for meta-parameter control, or whether a generic schedule is sufficient.
+The intended product is a guide that gives the settings of an RL algorithm from a description of the task.
+
+**What the record says.** The hand-written temperature rule lost to a fixed temperature at 1× (R3: 4.032 against 3.723, n 20).
+That result rejects one formula. It does not test a different slope, sign or signal.
+
+**Closest prior work.** Schedule search and schedule learning have owners: Population Based Training, PB2, meta-gradient RL, AutoMBPO and homeostatic meta-RL.
+`BUILD_v6.md` sections 8.8 and 9.1 list them. The first three were named from memory on 7 Dec and were not opened.
+A `verified-research` pass and `PROVENANCE.md` entries are required before any external use.
+The method is therefore not a contribution. The candidate contribution is the measurement in 10.4 to 10.8.
+
+**Strongest alternative.** Body need correlates with time in life and with training progress.
+A need-driven schedule can therefore win as a disguised annealing schedule.
+Section 10.4 makes this alternative the null hypothesis.
+
+**Falsifier.** The body-specific gain of 10.4 is at or below zero on fresh seeds.
+
+### 10.2 The learner and three classes of meta-parameter
+
+An RL algorithm $a$ is an update operator:
+
+$$
+\theta_{k+1} = U_a\big(\theta_k, \mathcal{D}_k;\, h_k\big)
+$$
+
+$\theta_k$ are the parameters at update $k$. $\mathcal{D}_k$ is the data collected for that update. $h_k$ is the vector of meta-parameters.
+
+The task objective $J$ is the same for every arm. An arm may change how the learner reaches $J$. It may not change $J$.
+
+Each algorithm has meta-parameters in three classes:
+
+| Class | What it sets | PPO | Q-learning family | Model-based (Dreamer type) |
+|---|---|---|---|---|
+| Objective | What the critic estimates | $\gamma$, GAE $\lambda$, stream weights | $\gamma$, n-step length | $\gamma$, $\lambda$-return, imagination horizon |
+| Behavior | How the data is collected | Sampling temperature, entropy coefficient | $\epsilon$ or Boltzmann temperature | Actor entropy scale |
+| Optimization | How far each update moves | Learning rate, clip range | Learning rate, target update rate | Learning rates, update ratio |
+
+Doya's (2002) mapping names one member of each class: discount, inverse temperature and learning rate.
+A link from a signal to a class has a counterpart in each algorithm. This makes a comparison across algorithms possible.
+
+### 10.3 The schedule and the genome
+
+Let $z_k$ be the vector of signals at update $k$. A schedule is
+
+$$
+h_{i,k} = h_i^{0}\,\exp\Big(\sum_j W_{ij}\, z_{j,k}\Big), \qquad g_m \in \{0, 1\}
+$$
+
+$h_i^0$ is the base value of meta-parameter $i$. $W_{ij}$ is the link from signal $j$ to meta-parameter $i$. $g_m$ switches module $m$ on or off.
+
+The genome is $(h^0, W, g)$. $W = 0$ gives tuned constants.
+The SPEC_v5 §6.3 table is one point in this space. Its temperature rule $\tau_0/(1 + \lambda/\lambda_{\text{ref}})$ is not exactly log-linear; it is kept as a separate fixed arm.
+The pattern of non-zero entries of $W$ is the formal statement of how the proposed parts interact.
+
+### 10.4 Nested schedule families and estimands
+
+The families differ in which signals may have a non-zero column in $W$:
+
+$$
+\mathcal{F}_{\text{const}} \subset \mathcal{F}_{\text{time}} \subset \mathcal{F}_{\text{generic}} \subset \mathcal{F}_{\text{body}}
+$$
+
+- $\mathcal{F}_{\text{const}}$: $W = 0$.
+- $\mathcal{F}_{\text{time}}$: training progress and time in life.
+- $\mathcal{F}_{\text{generic}}$: adds return statistics, policy entropy and surprise.
+- $\mathcal{F}_{\text{body}}$: adds need, valence, price and safety.
+
+Let $J^*_a(\mathcal{F})$ be the fresh-seed score of the best genome found in $\mathcal{F}$ under algorithm $a$, at a fixed search budget.
+
+$$
+\Delta^{\text{time}}_a = J^*_a(\mathcal{F}_{\text{time}}) - J^*_a(\mathcal{F}_{\text{const}}), \qquad
+\Delta^{\text{body}}_a = J^*_a(\mathcal{F}_{\text{body}}) - J^*_a(\mathcal{F}_{\text{generic}})
+$$
+
+$\Delta^{\text{body}}_a$ is the body-specific gain. **Hypothesis:** $\Delta^{\text{body}}_a > \delta$, where $\delta$ is the smallest useful effect, fixed before the runs.
+The null is $\Delta^{\text{body}}_a \le 0$: given the generic signals, the best schedule does not need the body.
+
+### 10.5 One master signal
+
+**Hypothesis.** One scalar is sufficient to set all the meta-parameters. This is a rank-1 constraint on $W$:
+
+$$
+h_{i,k} = h_i^{0}\,\exp\big(u_i\, m_k\big), \qquad m_k = v^\top z_k
+$$
+
+$m_k$ is the master signal. $v$ gives its content. $u_i$ gives how strongly meta-parameter $i$ follows it.
+SPEC_v5 used the price $\lambda_t$ in this role, with $v$ and $u$ set by hand.
+The rank-1 family is nested in the full family, so the two scores compare directly.
+The learned $v$ shows whether the master signal is need, time or a mix.
+
+### 10.6 Scaling with the task
+
+Let $c$ be a scalar description of the task. **Hypothesis:** the best base values follow a power law,
+
+$$
+h_i^{0}(c) = \alpha_i\, c^{\beta_i}
+$$
+
+The first task axis is the need-pressure multiplier, which earlier runs covered from 0.25× to 24×.
+The test fits $\alpha_i$ and $\beta_i$ on some pressure levels and predicts the best settings at held-out levels.
+The table of exponents $\beta_i$ is the guide named in 10.1.
+One axis in one game supports a guide for that axis only.
+
+### 10.7 The outer search
+
+The search solves a two-level problem:
+
+$$
+(h^0, W)^* = \arg\max_{(h^0, W) \in \mathcal{F}}\ \mathbb{E}_{\text{seed}}\Big[J\big(\theta_N(h^0, W, \text{seed})\big)\Big]
+$$
+
+$\theta_N$ is the result of $N$ inner updates from random initial weights. One such training run is a lifetime.
+Fitness therefore measures learning from scratch, and the result is a schedule that a later run can reuse.
+Random search over the same family, with the same number of trained genomes, is the baseline for the search method.
+
+### 10.8 Transfer
+
+A genome found in one setting is frozen and run in a new setting:
+
+$$
+\rho = \frac{J(\text{frozen genome}) - J(\text{constants})}{J(\text{genome found again in the new setting}) - J(\text{constants})}
+$$
+
+All three terms are measured in the new setting. $\rho = 1$ is full transfer. $\rho = 0$ is no gain over constants.
+The settings are pressure levels, algorithms and tasks.
+A link that transfers across algorithms belongs to the task and the body. A link that does not transfer belongs to the algorithm.
+If the denominator is within seed noise of zero, report the raw differences and no ratio.
+
+### 10.9 Predictions declared before data
+
+1. **Temperature.** The best temperature falls as need rises, because exploration costs more when death is near. The hand rule assumed this sign. R3 leaves it open.
+2. **Discount.** The best $\gamma$ falls as need rises. Doya (2002) maps serotonin to the discount; the direction is our hypothesis.
+3. **Learning rate.** The best slope on need is zero. Stage 0 found an update-size ratio of 1.17 between 24× and 1×, below the declared bar of 1.5.
+
+A slope with the predicted sign on fresh seeds is a confirmed prediction.
+A slope with another sign is a new observation, and it needs its own experiment.
+
+### 10.10 Limits
+
+- A larger family has more dimensions. The same search budget samples it less densely, which works against $\mathcal{F}_{\text{body}}$.
+- Some signals do not exist for some algorithms. An $\epsilon$-greedy learner has no policy entropy. Each such case needs a declared substitute.
+- The Crafter score is a geometric mean. A rare achievement moves it by a large amount, so a search can select seed noise.
+- A fixed set of trajectories removes the behavior class, because the learner cannot change its data. Pre-collected trajectories are therefore not used as the training source.
+- DreamerV3 reports one set of fixed hyperparameters across domains (Hafner et al. 2023, named from memory, not opened). A small gain from schedules on that algorithm is the expected outcome.
 
 ## References
 

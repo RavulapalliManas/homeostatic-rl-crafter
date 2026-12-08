@@ -1,0 +1,36 @@
+# Model-free agent of Dedieu et al. 2025 ("Our best MFRL", Table 1: reward 55.49 +/- 1.33, score 16.77 +/- 1.11,
+# 10 seeds, standard error), run with the patched ITC code at commit 4dfa22a.
+# Each value below is either a Dedieu Table 3 value or a switch that turns the world model off.
+# Values that already equal the ITC defaults (configs.py) are repeated here so that the file is the full record.
+
+total_env_interactions: 1000000   # Dedieu Sec. 4: T_total = 1M. The loop executes 217 rollouts = 999,936 steps.
+batch_size: 48                    # Table 3: N_env = 48
+rollout_horizon: 96               # Table 3: T_env = 96
+max_grad_norm: 0.5                # Table 3: max gradient norm 0.5
+
+# World model off. With these three lines the code never samples the replay buffer, never trains the tokenizer
+# or the transformer, and never trains the policy on imagined rollouts (train.py lines 975, 1243, 1264).
+warmup_interactions: 2000000      # larger than total_env_interactions, so step 4 of the loop never runs
+wm_config:
+  num_updates: 0
+token_config:
+  num_updates: 0
+
+ac_config:
+  learning_rate: 0.00045          # Table 3
+  anneal_lr: true                 # Table 3: "Learning rate annealing (MFRL): True (linear schedule)". Patch.
+  num_real_epochs: 4              # Table 3: epochs (MFRL) 4
+  num_real_minibatches: 8         # Table 3: minibatches (MFRL) 8
+  gamma: 0.925                    # Table 3
+  ld: 0.625                       # Table 3: GAE lambda
+  tgt_discount: 0.95              # Table 3: PPO target discount factor alpha
+  params:
+    eps: 0.2                      # Table 3: clipping
+    td_loss_coef: 1.0             # Table 3: TD-loss coefficient 1.0. The ITC default is 2.0 (configs.py line 9).
+    ent_loss_coef: 0.01           # Table 3
+
+wandb_config:
+  enable: false                   # no outside service; metrics go to the JSONL file
+
+env_config:
+  env_type: "craftax"             # Craftax-Classic-Pixels-v1, 63 x 63 x 3 (train.py line 97)

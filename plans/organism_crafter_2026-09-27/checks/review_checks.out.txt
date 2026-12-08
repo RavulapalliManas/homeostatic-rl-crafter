@@ -1,0 +1,58 @@
+
+== A  v1 per-axis Fourier read-out ==
+phi dim: 16 | rank of phi over all cells: 16 | so W_f (128 x 16) has rank <= 16
+best fit of a one-cell bump: 0.0039 at target, 0.0038 max elsewhere
+interaction contrast f(a,b)-f(a,b')-f(a',b)+f(a',b') = -2.2e-19 (0 = additive)
+
+== B  v2 place code (period 64, 16x16 bumps, kappa 26) and softmax reads ==
+  cosine at distance 0: 1.000  (above tau_same 0.8: same slot)
+  cosine at distance 1: 0.973  (above tau_same 0.8: same slot)
+  cosine at distance 2: 0.792
+  cosine at distance 3: 0.468
+  cosine at distance 4: 0.266
+  read by place, beta_p 10, neighbour slot 1 cell(s) away: weights [0.57 0.43]
+  read by place, beta_p 10, neighbour slot 2 cell(s) away: weights [0.89 0.11]
+  content read 'water' (equal softmax weights), lakes near (11,11) and (51,31): decodes to [63.3 20.8]
+
+== C  torus seam, exhaustive over all position pairs in the 64-cell world ==
+  period 64: wrong on one axis 0.242, wrong on at least one axis 0.426 (n = 4096 pairs per axis)
+  period 128: wrong on one axis 0.000, wrong on at least one axis 0.000 (n = 4096 pairs per axis)
+
+== D  v3 place code: period 128, 32x32 bumps at 4-cell spacing ==
+  kappa for a 2-cell width at period 128: 103.8 (v2: 26 at period 64); place cells: 1024
+  cosine at distance 1: 0.973
+  cosine at distance 2: 0.791
+  cosine at distance 3: 0.465
+  fraction of the period-128 plane one 64x64 life can reach: 0.25
+
+== E  v3 cell-keyed map memory on planted data ==
+  PASS  lakeshore: adjacent water and grass both read back
+  PASS  never-seen cell reads UNKNOWN
+  PASS  two lakes, agent at (12,12): nearest water (12, 11) is in lake 1
+  PASS  two lakes, agent at (49,29): nearest water (50, 30) is in lake 2
+  PASS  seam: target 40 cells right gives offset (40, 0) (want (40, 0))
+  PASS  exhaustive: unwrapped table offset equals true offset for all 4096 pairs (bad = 0)
+
+== F  toy learned price: value of one food unit vs distance to a cow ==
+  gamma 0.9: price at food 4, relative to no cow: d=2: 0.19, d=5: 0.40, d=10: 0.64, d=20: 0.87, d=50: 0.99
+  gamma 0.99: price at food 4, relative to no cow: d=2: 0.02, d=5: 0.05, d=10: 0.10, d=20: 0.19, d=50: 0.44
+
+== G  95% CI for sigma from n pilot seeds, and the seed-count range it implies ==
+  n = 5: sigma in [0.60, 2.87] x estimate; seed count in [0.36, 8.26] x estimate
+  n = 10: sigma in [0.69, 1.83] x estimate; seed count in [0.47, 3.33] x estimate
+
+== H  discount modulation at relu(-valence) = 1 ==
+  gamma0 0.9: horizon 10.0; v2 rule (g_gamma 0.05) -> 6.7 (1.5x cut); v3 rule (g_H 0.5) -> 6.7 (1.5x cut)
+  gamma0 0.99: horizon 100.0; v2 rule (g_gamma 0.05) -> 16.7 (6.0x cut); v3 rule (g_H 0.5) -> 66.7 (1.5x cut)
+
+== I  valence sparsity: steps on which a native drain changes a body unit (awake) ==
+  unit changes per step: 0.118 (about 1 step in 8.5); ignores eating, drinking, health
+  food from full to empty, awake: 9 units x 26 steps = 234 steps
+
+== J  arithmetic ==
+  D_max = 4.0; death value -D_max/(1-gamma): gamma 0.9 -> -40, gamma 0.99 -> -400
+  habituation lifetime total: v1 F0/(1-rho) with rho 0.7 = 3.33 F0; v2/v3 1 + eps = 1.2 F0
+  human reward check 14.3 / 22 = 65.0%
+  Dedieu world-model agent: fast 101.2 H100-h/run, slow 366.5 H100-h/run
+  90 runs (18 arms x 5 seeds): 9,108 to 32,988 H100-h
+  Dedieu model-free baseline: 15 min / 11M steps = 1.36 min per 1M steps (one A100)

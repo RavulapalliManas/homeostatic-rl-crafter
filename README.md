@@ -9,5 +9,12 @@ A record and a formal theory of the Crafter organism experiments (27 Sep to 5 Oc
 | `THEORY.md` | Markdown source. The LaTeX is a format conversion of this file. |
 | `PROVENANCE.md` | Check of each citation, with links and the supporting passage. |
 | `REVIEW_LOG.md` | What each of five independent reviewers found in draft 1, and what changed. |
+| `PROPOSAL.md` | Proposal text for the theory work. |
+| `organism-crafter/` | Code: environment wrapper, trainers, models, tests, and run scripts. |
+| `plans/organism_crafter_2026-09-27/` | Experiment records: `STAGE_REPORT.md` (results), `BUILD_v6.md` (operating plan), `COMPUTE_LOG.md`, specifications, and the system map. |
 
 Status: draft 2, 9 Oct 2026. The numbers trace to the experiment stage report and were not recomputed from raw runs.
+
+Update, 8 Dec 2026: the code and the experiment records moved into this repository. `THEORY.md` section 10 and `BUILD_v6.md` section 13 hold a plan for evolved meta-parameter schedules. That plan has no code and no result yet. `THEORY.tex` and `THEORY.pdf` are still draft 2 and do not include section 10.
+
+Redaction, 8 Dec 2026: this public copy replaces one AWS account number, one security group ID, two instance IDs, and three IP addresses with placeholders such as `<aws-account-id>`. Scripts that name an S3 bucket do not run until you restore the bucket name. No result or number changed.

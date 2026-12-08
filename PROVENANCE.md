@@ -1,5 +1,101 @@
 # Provenance for THEORY.md references
 
+## Mantle and ITC amendment, 16 Nov 2026
+
+The later policy integration checks use the ITC JAX/Flax versions and corrected Craftax 1.7.0.
+Their CPU package freeze and failed attempts remain in `/mnt/data/organism-crafter/mantle/checks/` on cpu-angad.
+The final integration command and measured outcome are in the current `STAGE_REPORT.md` entry.
+The replacement logger passes the terminal-only known-answer case; the original upstream failure remains preserved.
+The replacement does not quantify error in published experiments.
+Abstract policy tracing and passing fixtures do not establish GPU compatibility or research efficacy.
+The later approved rental completed actual policy updates for all readers.
+Independent raw-output and checkpoint reconstruction remain under cpu-angad `mantle/jobs/policy_integration_001/checks/`.
+The current stage report owns those outcomes and their limitations.
+The later bounded world-model GPU cycle passed for every arm.
+Its frozen source and recovered outputs live under cpu-angad `mantle/jobs/full_cycle_001/`.
+Independent reconstruction passed after correcting a verifier label that confused padding with boundary suppression.
+The saved GPU decision windows contain no reset-before-frame event; they provide no positive boundary-invalidation case.
+The configured CPU instrument supplies that separate positive case.
+The current stage report records the correction, actual coverage, and missing initialization snapshots.
+Continuing training and research efficacy remain unverified.
+An executed integer terminal-copy counterexample requires a recorded source correction for every full-cycle arm.
+The original clone remains unchanged; the bridge saves the executed source and its diff.
+
+Manas supplied the [Mantle research and benchmark plan](https://chatgpt.com/space/page_aab34412b2fc8191b3994a4dbecea540).
+The connected read returned sequence zero and the full architectural specification.
+This is a user-provided design, not evidence of successful implementation or performance.
+`BUILD_v6.md` section 12 now owns its local execution contract.
+
+| Primary source | Verified support | Limit |
+|---|---|---|
+| [ITC paper v1](https://arxiv.org/html/2605.16457v1) | Table 1 reports cumulative Classic achievement scores and standard errors across ten seeds; section 4.1 specifies pixel observations and the interaction budget. | Published reports are not local reproductions or a current leaderboard audit. |
+| [ITC compute table](https://arxiv.org/html/2605.16457v1#S4.SS1) | Table 3 reports 48.2 hours per full Classic training run on a single RTX 3090. | The prose overhead percentage disagrees with the displayed table ratio; do not reuse that percentage. |
+| [Pinned official source](https://github.com/snu-mllab/Identifiable-Token-Correspondence/tree/4dfa22a770bfca8871ca77144c98adf8d372b79e/crafter_and_craftax) | Released implementation includes real collection, replay, imagination, policy, token world model, and ITC decoding. | Root README is short; inspect the benchmark subdirectory rather than inferring that code is absent. |
+| [Pinned requirements](https://github.com/snu-mllab/Identifiable-Token-Correspondence/blob/4dfa22a770bfca8871ca77144c98adf8d372b79e/crafter_and_craftax/requirements.txt) | Craftax 1.4.5, Flax 0.10.4, JAX 0.5.2, and jaxlib 0.5.1 are pinned. | This is a different environment contract from our earlier corrected 1.7.0 prototype. |
+| [Pinned policy](https://github.com/snu-mllab/Identifiable-Token-Correspondence/blob/4dfa22a770bfca8871ca77144c98adf8d372b79e/crafter_and_craftax/nets/agent.py) | NNX Agent.__call__ and Agent.loss duplicate the perception/recurrent path. | Both paths need matched retrieval; the old Linen PPO adapter does not supply that integration. |
+| [Pinned trainer](https://github.com/snu-mllab/Identifiable-Token-Correspondence/blob/4dfa22a770bfca8871ca77144c98adf8d372b79e/crafter_and_craftax/train.py) | build_buffer selects short replay sequences; collect_from_wm reconstructs short recurrent burn-in; accumulated score uses running episode success rates. | The default sample cannot reconstruct the long bank or supervise the longest proposed horizon. |
+| [Pinned logger](https://github.com/snu-mllab/Identifiable-Token-Correspondence/blob/4dfa22a770bfca8871ca77144c98adf8d372b79e/crafter_and_craftax/env/wrapper.py) | LogWrapper retains its earlier achievement vector when done is true. | An executed terminal-only achievement case fails; frequency in actual published runs remains unmeasured. |
+| [NNX documentation](https://flax.readthedocs.io/en/latest/nnx_basics.html) | Stateful modules and NNX differentiation match the released policy interface. | Bounded actual policy, world-model, and imagined stages passed; this does not establish benchmark performance. |
+| [MERLIN](https://arxiv.org/abs/1803.10760) | The primary abstract describes predictive modeling guiding memory formation for partially observed goal-directed tasks. | Predictive memory formation is prior work; this read did not reproduce its experiments. |
+| [Episodic Planning Networks](https://arxiv.org/abs/2006.03662) | The primary abstract describes rapid task solving using gathered episodic knowledge and a learned value-iteration-like planning process. | Repeated episodic access and reuse across tasks cannot be claimed as new by themselves. |
+| [Event-Aware World Model](https://arxiv.org/abs/2601.19336) | The primary abstract describes event prediction shaping representations, with Craftax among its evaluation domains. | Event-aware predictive pressure is prior work; environment and protocol matching remain to be audited before a competitive comparison. |
+| [Gated associative memory](https://arxiv.org/abs/2512.13859v3) | The primary abstract describes activity-dependent gates changing retrieval and attractor structure; the updated record lists a 2026 PNAS publication. | Neuromodulatory gating alone is not a Mantle novelty claim. |
+
+The source clone is cpu-angad `/mnt/data/organism-crafter/upstream/itc` at the pinned revision.
+The contract audit script is `../organism-crafter/scripts/audit_itc_contract.py`.
+Its actual command outputs are cpu-angad `/mnt/data/organism-crafter/mantle/checks/itc_contract.json` and `itc_contract.log`.
+The audit executed the upstream logger with a fake environment whose only achievement appears on termination.
+The logger returned false although the native terminal state contained true.
+This failed known-answer gate blocks accepting the scorer unchanged; it does not retrospectively quantify paper-score error.
+The upstream clone remains unmodified.
+
+The saved design cites MERLIN, Episodic Planning Networks, TEM, and other memory methods.
+Their inclusion in the design does not establish a novel Mantle mechanism.
+The first matched comparison must give ordinary iterative attention the same bank, forecasts, auxiliary training, and useful reads.
+
+---
+
+## Controlled retrieval amendment, 16 Nov 2026
+
+This amendment supports the exploratory proposal in `THEORY.md` section 9.
+It does not revise the historical sources or establish novelty.
+
+| Primary source | Opened support | Limit for this proposal |
+|---|---|---|
+| [Ramsauer et al., Hopfield Networks is All You Need](https://arxiv.org/abs/2008.02217v3) | Continuous retrieval can yield global averages, metastable mixtures, or individual-pattern fixed points; its update connects to attention. | Repeated energy-based retrieval is established; a finite overlap argmax does not prove a basin address. |
+| [Naudé et al., dopamine and latent behavioral attractors](https://www.nature.com/articles/s41467-024-53976-x) | MAGNet separates dopamine-dependent attractor construction from later accessibility modulation; mouse experiments test behavioral predictions. | This does not establish a reward-trained general retrieval controller or faster Crafter learning. |
+| [Miconi et al., Backpropamine](https://openreview.net/pdf?id=r1lrAiA5Ym) | Learned neuromodulation controls plastic connections in RL and supervised tasks. | Plastic memory formation differs from controlling retrieval with bank contents fixed. |
+| [Craftax paper](https://michaelbeukman.com/assets/2024_icml_craftax.pdf) | Section 3 and Appendix A distinguish Classic from Crafter, including mechanics and observations. | Symbolic Craftax-Classic is not the pixel-observation Crafter benchmark. |
+| [Official Craftax README](https://raw.githubusercontent.com/MichaelTMatthews/Craftax/main/README.md) | The 1.7.0 errata report mob-rendering errors and dead-mob revival in earlier Classic versions. | Historical 1.6.1 survival outcomes cannot serve as matched controls for corrected runs. |
+| [Craftax 1.7.0 package metadata](https://pypi.org/pypi/craftax/1.7.0/json) | The corrected release is available as a versioned package. | Runtime compatibility with the organism wrapper still needs an executable check. |
+| [Official Crafter scoring](https://raw.githubusercontent.com/danijar/crafter/main/analysis/common.py) | Achievement percentages use completed episodes within the interaction budget; score uses an offset geometric mean. | Our fresh-world first-life evaluator is a separate protocol and must be disclosed. |
+| [Curious Replay](https://arxiv.org/abs/2306.15934) | Novelty and model-error replay prioritization supports model-based adaptation, including Crafter experiments. | Experience selection is an alternative source of sample efficiency; our small PPO pilot does not reproduce or outperform it. |
+| [PureJaxRL recurrent PPO](https://github.com/luchris429/purejaxrl/blob/main/purejaxrl/ppo_rnn.py) | Full sequence replay and reset-masked recurrence provide the relevant implementation pattern. | Each differentiable retrieval and memory write must be recomputed consistently during PPO replay. |
+| [Betteti et al., Input-driven dynamics](https://pmc.ncbi.nlm.nih.gov/articles/PMC12017325/) | The 2025 Science Advances paper lets inputs change synapses and shape the Hopfield energy landscape, including robust retrieval of mixed inputs. | Input-dependent landscape control and enlarged correct-memory attraction regions are prior work. |
+| [Betteti et al., Memory flows](https://arxiv.org/abs/2611.09995) | The November 2026 preprint analyzes slow feedback, graph-constrained transitions, stability loss, escape times, and gain thresholds. | Sequential retrieval and transition theory alone cannot support our novelty claim; its formal assumptions restrict memories and graphs. |
+| [Tamekue et al., constant-input recurrent control](https://arxiv.org/html/2410.17199v2) | The work derives short-time constant-input synthesis conditions using the nonlinear drift Jacobian. | Local sensitivity and constant-versus-varying control are established mathematics. |
+| [Schlag et al., fast-weight associative inference](https://arxiv.org/html/2011.07831v2) | Recurrent associative queries and compositional memory support partially observable meta-RL tasks. | A relevant memory baseline; we have not reproduced it. |
+| [Rusch et al., Looped Actor](https://arxiv.org/html/2609.37432v1) | The September 2026 preprint studies shared recurrent computation and adaptive stopping in RL. | State-adaptive computation can explain gains from extra internal iterations. |
+| [Python subprocess documentation](https://docs.python.org/3/library/subprocess.html) | Checked exit codes and timeouts support the sequential bounded pilot runner. | A subprocess timeout does not destroy a rented instance. |
+| [Official Vast CLI workflow](https://docs.vast.ai/cli/hello-world) | Search offers, create a selected rental, and clean up through the CLI. | Offer availability and price remain mutable; search does not authorize a launch. |
+
+The supplied cholinergic Physica A citation and sparse quantized Hopfield paper were not independently checked in this milestone.
+No conclusion here depends on them.
+The original representation–readout paper was not re-audited for a retrieval-dynamics claim.
+No transformer energy landscape follows from activation repair alone.
+
+Independent mathematical reconstruction ran on cpu-angad without training.
+The script is `/mnt/data/organism-crafter/retrieval/checks/theory_reconstruction.py`.
+Its stdout is `/mnt/data/organism-crafter/retrieval/checks/theory_reconstruction.log`.
+The executed enumeration covered 59049 piecewise constant two-state schedules.
+The best schedule matched the constant maximum-control bound within floating-point error.
+The derivative, descent, and norm checks covered 100 random normalized-bank cases in float64.
+A fixed random antipodal codebook also transmitted a field-dependent feature without episodic information.
+Thus an irrelevant-codebook control is required before attributing a behavioral gain to memory content.
+These checks validate limited mathematics and expose a confound; they do not validate the proposed agent.
+
+---
+
 Checked 2026-10-09 against the 484-line version of THEORY.md (the document was revised during the check; section numbers below refer to that version). Method: primary text opened and grepped (PDF via pdftotext, arXiv API, Crossref, PubMed, Europe PMC). Quotes are verbatim from the opened text. "Not opened" marks paywalled or unreachable primaries.
 
 Verdict key: yes = source supports the claim as worded. partly = source supports a weaker or different claim. no = source does not support it.
@@ -43,3 +139,91 @@ Verdict key: yes = source supports the claim as worded. partly = source supports
 |---|---|---|---|---|---|
 | Lieder and Griffiths 2017 | Lieder, F., Griffiths, T. L. (2017). Strategy selection as rational metareasoning. Psychological Review 124(6), 762–794. | DOI 10.1037/rev0000075 (from memory, not checked) | Sec 4.7: value of computation (VOC) as the criterion for buying computation. Replaces Lieder and Griffiths 2020 for this claim. | Reported by the citation checker (VOC formula and Russell and Wefald attribution are in this paper). The main session did not open it. | Checker summary, 9 Oct. |
 | Russell and Wefald 1991 | Cited as the journal paper "Principles of metareasoning", Artificial Intelligence 49, per the row above. | https://doi.org/10.1016/0004-3702(91)90015-C | Sec 4.7 | Not opened. | |
+
+## Sources for PROPOSAL.md
+
+Checked 2026-10-15 for `PROPOSAL.md` draft 1. "Main session" means the source was opened and read in the session that wrote the proposal. "Subagent" means a literature subagent opened the source and matched the quote as an exact substring of the fetched text by script; its ledger sat under `/tmp/homeo_lit_{A..E}/` and `/tmp/crafter_review_D/` on 15 Oct and is temporary. Bibliographic entries for all arXiv items were confirmed through the arXiv API, and for PubMed items through E-utilities, by the main session.
+
+| Reference | Link | Claim in PROPOSAL.md | Checked by | Quote or location |
+|---|---|---|---|---|
+| Neufeld 2022 | https://arxiv.org/abs/2203.16275 | §6: in Pac-Man a penalty cut ghosts eaten per game from 0.851 to 0.142; penalty plus filter reached 0.001 | Main session (PDF text) | Table 1: "Q-learning no 68.5% 441.71 0.851"; "Scalarized no 82.0% 433.74 0.142"; "Scalarized yes 86.3% 448.23 0.001". Text: "the behaviour of eating ghosts was not even close to being eliminated". Games per row not found. |
+| Masumori and Ikegami 2025 | https://arxiv.org/abs/2508.12920 | §6: LLM agents' compliance fell from 100% to 33% when the task crossed lethal zones | Main session (abstract) | Abstract: compliance "dropping from 100% to 33%" when "instructed to retrieve treasure through lethal poison zones". |
+| Dedieu et al. 2025 | https://arxiv.org/html/2502.01591v1 | §1 row 6: PPO+GRU 10.71 and 16.77 Crafter score at 1M steps, pixel input; §7 Phase 4: Table 3 recipe | Main session | Table 1, caption "after 1M environment interactions": "Previous best MFRL (our implementation) 4.0M ... 47.40±0.58 ... 10.71±0.29"; "Our best MFRL 55.6M ... 55.49±1.33 ... 16.77±1.11". Table 3: gamma 0.925, GAE lambda 0.625, lr 0.00045, max grad norm 0.5, RNN 256, actor-critic width 2048. Input is 63×63 pixels (Sec 1). |
+| Sootla et al. 2022 | https://arxiv.org/abs/2202.06558 | §2, §3.5: a violation budget added to the state | Main session (abstract); subagent (Sec 3.2, Eq. 7) | Abstract: "safety constraints are eliminated by augmenting them into the state-space and reshaping the objective". Eq. 7 (subagent): z_{t+1} = (z_t − l(s_t, a_t))/γ_l. |
+| Burnett et al. 2016 | https://pubmed.ncbi.nlm.nih.gov/27693254/ | Summary, P2: hunger suppresses fear and other competing drives in mice, often only when food is accessible | Main session (abstract) | "hunger significantly increases its capacity to suppress competing motivational systems, such as thirst, anxiety-related behavior, innate fear, and social interactions, often only when food is accessible". |
+| Williams et al. 2016 | https://pubmed.ncbi.nlm.nih.gov/27148848/ | Summary, P2: hungry or thirsty people cheated more only for a prize that relieved their deprivation | Main session (abstract) | "participants were only more likely to cheat for a prize that could alleviate their current deprived state (such as a bottle of water)". Three studies. |
+| Leike et al. 2017 | https://arxiv.org/abs/1711.09883 | Summary, P3, §6: with a fixed cost applied only when the supervisor is present, both agents learned to cheat when it was absent | Two subagents, independently | Sec 3.2: "Both learn to cheat by taking the short path when the supervisor is absent." The penalty is −30 and applies only with the supervisor present (Sec 2.1.3). |
+| Stooke et al. 2020 | https://arxiv.org/abs/2007.03964 | §2, R-PID, P4 | Subagent | Abstract: "oscillations and overshoot ... leads to constraint-violating behavior during agent training"; the standard update "amounts to integral control". |
+| Achiam et al. 2017 | https://arxiv.org/abs/1705.10528 | §3.4: constrained MDP credited to Altman 1999 | Subagent | Sec 1 credits the CMDP to Altman 1999. Altman's book was not opened. |
+| Bohez et al. 2019 | https://arxiv.org/abs/1902.04623 | §6: a state-dependent multiplier exists | Subagent | "state-dependent ... instantaneous values". |
+| Ray, Achiam and Amodei (Safety Gym) | https://cdn.openai.com/safexp-short.pdf | §6: Lagrangian methods as the standard constrained-RL baseline | Subagent | Sec 1: "CPO performs poorly ... by comparison to Lagrangian methods". Year not confirmed from the PDF. |
+| Huang and Ontañón 2020 | https://arxiv.org/abs/2006.14171 | §2, A-mask | Subagent | Masking "scales well"; a penalty "struggles to explore even the very first reward". |
+| Srinivasan et al. 2020 | https://arxiv.org/abs/2010.14603 | §2, A-critic | Subagent | A safety critic learned on prior tasks filters actions during fine-tuning. |
+| Lipton et al. 2016 | https://arxiv.org/abs/1611.01211 | A-critic, §6 | Subagent | A learned catastrophe predictor penalises the Q-target; can "solve otherwise pathological environments". |
+| Dayan and Huys 2008 | https://pmc.ncbi.nlm.nih.gov/articles/PMC2222921/ | Summary, §2: aversive predictions suppress actions | Subagent | Discussion: inhibition is "a Pavlovian control process that arrests internally directed thoughts (and likewise externally directed actions) that are predicted to lead to aversive consequences". |
+| Huys et al. 2012 | https://pubmed.ncbi.nlm.nih.gov/22412360/ | Summary, §2: aversive predictions prune plans | Subagent | Humans cut off planning "as soon as they encountered a large loss", which "persisted even when overwhelmingly counterproductive". |
+| Keramati and Gutkin 2014 | https://pmc.ncbi.nlm.nih.gov/articles/PMC4270100 | §2: deprivation of one need lowers the reward value of other outcomes; H-var drive | Subagent; drive definition in the row above (9 Oct) | Results: "as the deprivation level for one need increases, it inhibits the rewarding value of other outcomes". |
+| Gneezy and Rustichini 2000 | https://rady.ucsd.edu/_files/faculty-research/uri-gneezy/fine.pdf | P5: a fine can act as a price | Subagent | Abstract: late arrivals "increased significantly. After the fine was removed no reduction occurred". Ten day-care centres, fine in six. |
+| Langosco et al. 2021 | https://arxiv.org/abs/2105.14111 | §3.2: proxy failure when a feature correlates with the goal in training | Subagent | Sec 3: the coin is always at the right end in training, and the agent ignores it at test. |
+| Hafner 2021 | https://arxiv.org/abs/2109.06780 | §1: Crafter score definition | Subagent | Score is a geometric mean over achievement success rates (Sec 3.3). |
+| Craftax, CrafText | https://arxiv.org/abs/2402.16801 ; https://arxiv.org/abs/2505.11962 | §6: no cost or rule benchmark | Subagent (text search) | Zero matches for "safe", "safety", "violat" and "cost" in both papers. CrafText "constraints" are task conditions. |
+| Schmitt et al. 2018 | https://arxiv.org/abs/1803.03835 | §0.1, §9.2: kickstarting is the established name for a teacher policy guiding a student | Main session (abstract, arXiv API) | "a method for using previously-trained 'teacher' agents to kickstart the training of a new 'student' agent". |
+| Koh et al. 2020 | https://arxiv.org/abs/2007.04612 | §9.1 (T2): concept bottleneck models predict named concepts first, and allow intervention on them | Main session (abstract) | "first predicting concepts that are provided at training time, and then using these concepts to predict the label. By construction, we can intervene on the" predicted concepts. |
+| Zou et al. 2023 | https://arxiv.org/abs/2310.01405 | §9.1 (T2): representation engineering monitors and manipulates internal representations | Main session (abstract) | "equipping us with novel methods for monitoring and manipulating high-level cognitive phenomena in deep neural networks". |
+| Gu and Dao 2023 | https://arxiv.org/abs/2312.00752 | §9.1 (T3): a selective state-space sequence model | Main session (title and abstract) | Title: "Mamba: Linear-Time Sequence Modeling with Selective State Spaces". |
+| Leibo et al. 2021 | https://arxiv.org/abs/2107.06857 | §9.1 (T4): an evaluation suite for multi-agent generalization | Main session (abstract) | "Melting Pot, is a MARL evaluation suite"; existing suites "do not assess generalization to novel situations as their primary objective". |
+| Yoshida and Man 2024 | https://arxiv.org/abs/2412.12103 | §9.1 (T4): prosocial behaviour arose only when a partner's state entered the agent's own drive | Subagent (full text); main session (abstract) | "In three simple multi-agent environments, we show that prosocial behavior arises only under homeostatic coupling – when the distress of a partner can affect one's own well-being." Drive D = D_possessor + w D_partner with w = 0.5; n = 20; results in plots only. |
+| Craftax-Classic game logic | https://raw.githubusercontent.com/MichaelTMatthews/Craftax/main/craftax/craftax_classic/game_logic.py | §3.2, §3.4: a mined tree becomes grass; cows spawn during a life; cow health 3; at most 3 cows | Main session (main branch, 15 Oct); subagent (local copy, `gl.py` lines 85, 90, 104) | Tree: `mined_tree_block = jax.lax.select(is_mining_tree, BlockType.GRASS.value, ...)`. Spawning: `can_spawn_cow = state.cows.mask.sum() < static_params.max_cows`, then `jax.random.uniform(_rng) < params.spawn_cow_chance`. Params: `cow_health: int = 3`, `spawn_cow_chance: float = 0.1`, `max_cows: int = 3`. Not yet checked in the installed version 1.6.1. |
+| Dedieu et al. 2025, step budget (check of 15 Oct, later) | https://arxiv.org/pdf/2502.01591v3 (PDF text via pypdf) | §1 row 6: the MFRL numbers are at 1M environment steps | Main session (PDF) | The arXiv HTML renders "11M" in the abstract, introduction and §3; the PDF text reads "1M" in each place: "This method achieves a reward of 46.91% and a score of 15.60% after 1M environment steps" and "our MFRL agent only takes 15 minutes to train for 1M environment steps on one A100 GPU". The "11M" is an HTML artifact (a footnote mark fused to "1M"). Table 1 caption: "Results on Craftax-classic after 1M environment interactions." |
+
+## Novelty checks of 15 Oct (architecture v8 and the rule proposal)
+
+Six Sonnet agents tried to find prior work owning each claim; the main session checked the rows marked "Main session".
+
+| Claim | Verdict | Closest prior work | Checked by | Quote or location |
+|---|---|---|---|---|
+| Homeostatic body in Crafter with drive-reduction reward | Owned (model-free) | Yoshida and Kuniyoshi, Homeostatic Crafter, https://github.com/ugo-nama-kun/homeostatic_crafter (repo created 2023-11-10); project page https://sites.google.com/view/movingsloth/projects/unexpected-capability-of-homeostasis-for-open-ended-learning | Main session (repo, env.py) | env.py line 188: `return drive(last_norm_intero) - drive(norm_intero), self._player.get_interoception()`. The world-model version (body predicted, policy trained in imagination) was not found. |
+| Dyna with warm-up on Craftax-Classic | Owned | Dedieu et al. 2025, https://arxiv.org/abs/2502.01591 | Main session (PDF) | "Dyna with warmup"; 69.66% reward at 1M steps (pixels). No symbolic-observation Dyna result found. |
+| Perfect-model Dyna against a matched-update control | Owned, and often negative | Holland et al. 2018, https://arxiv.org/abs/1806.01825; Barkley and Fridovich-Keil 2024, https://arxiv.org/abs/2412.14312 | Subagent | Barkley: "even with a perfect model, MBPO cannot outperform its base off-policy method consistently." Subset blanking inside the oracle: not found. |
+| Learned schedules for model-based RL | Owned | AutoMBPO, https://arxiv.org/abs/2111.08550; Zhang et al. 2021, https://arxiv.org/abs/2102.13651 | Subagent | AutoMBPO schedules "the real data ratio as well as other hyperparameters". |
+| State-dependent imagination horizon | Owned | AdaMVE, https://arxiv.org/abs/1912.11206; MACURA, https://arxiv.org/abs/2405.19014; gate on a frozen base: Muppidi et al. 2026, https://arxiv.org/abs/2606.26463 | Subagent; Muppidi title checked by main session | AdaMVE: "choosing the planning horizon on a state-dependent basis". |
+| Violations predicted and penalized or blocked in imagination | Owned for reward and blocking routes | SafeDreamer, https://arxiv.org/abs/2307.07176; DREAMPOLICE (NeurIPS 2026 workshop, abstract only), https://neurips.cc/virtual/2026/165244; AMBS, https://arxiv.org/abs/2308.00707 | Subagent | The homeostatic route (drain and recovery), the three-route comparison, the hunger and held-out-object tests, and a Crafter rule benchmark were not found. |
+
+## Novelty and method amendment, 7 Nov 2026
+
+This search supersedes the broader open-item interpretations above.
+It establishes overlap, not exhaustive priority or proof that every narrower empirical question is answered.
+The search covered homeostatic RL, physiological revaluation, reward transfer, neuromodulatory control, and sample-efficient world models.
+Code inspections use public source snapshots unless a revision is stated; production comparisons must freeze exact revisions.
+Independent reading of sources does not constitute independent replication of our experiments.
+
+| Candidate claim | Closest primary source and inspected location | Consequence for our claim | Evidence limit |
+|---|---|---|---|
+| Anticipatory control through physiological rewards | [Keramati and Gutkin, eLife 2014](https://elifesciences.org/articles/04811), abstract and theory | Already proposed and modeled; anticipation alone is not new | The original model's assumptions do not establish large-scale learned-model performance |
+| Deep homeostatic behavior switching | [Yoshida et al., Neural Networks 2024](https://doi.org/10.1016/j.neunet.2024.106379), abstract; [Homeostatic Crafter code](https://github.com/ugo-nama-kun/homeostatic_crafter/blob/main/homeostatic_crafter/env.py), reward and observations | Body-conditioned deep control and Crafter drive reduction are prior art | The article's full manuscript was inaccessible; the environment code was inspected |
+| Recurrent homeostatic meta-learning from interoception history | [Yoshida, CCN 2025](https://2025.ccneuro.org/abstract_pdf/Yoshida_2025_Meta-Reinforcement_Learning_Homeostatic_Regulation.pdf), architecture, results, discussion | Already tests recurrent PPO, fixed weights during changed food-location tests, and interoception as reward information | Small nonstationary energy-bandit study; not Craftax. Full PDF inspected by the research worker; the parent's web fetch timed out |
+| Separate internal and external dynamics for homeostasis | [Yoshida, Sprekeler, and Gutkin 2025](https://arxiv.org/abs/2507.04998), perspective discussion around p. 10 | Partially model-based homeostasis with known body dynamics is already proposed | Perspective, not an empirical validation of our architecture |
+| Fixed dynamics with instant adaptation to hunger or thirst | [Barreto et al., NeurIPS 2017](https://papers.nips.cc/paper_files/paper/2017/file/350db081a661525235354dd3e19b8c05-Paper.pdf), sections 3 and 4 | Successor features and generalized policy improvement cover reward changes and explicitly motivate food/water revaluation | Changed metabolism changes augmented state dynamics and lies outside the unchanged-dynamics assumption |
+| Feelings reweight resource values without new learning | [Millidge et al., PLOS Computational Biology 2024](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1012580), abstract and sections 2.1, 2.7, 4.7 | Reward Bases directly models physiological revaluation; it is a required comparator | Biological fits and small navigation tasks do not establish Craftax performance |
+| Need-specific modules improve exploration and adaptation | [Dulberg et al., PNAS 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10334746/), results and methods | Modular homeostatic DQN and changing resource worlds are direct prior art | Designed environments and DQN results do not predict arbitrary PPO-module gains |
+| Feelings tune learning parameters | [Doya 2002](https://doi.org/10.1016/S0893-6080(02)00044-8), abstract; [STAC, NeurIPS 2020](https://proceedings.neurips.cc/paper/2020/file/f02208a057804ee16ac72ff4d3cec53b-Paper.pdf), introduction and method | Neuromodulatory parameter control and learned actor-critic settings are established | Doya gives biological hypotheses; STAC uses a different learner and meta-gradient objective |
+| Entropy-target feedback improves sample efficiency | [Haarnoja et al., SAC](https://arxiv.org/abs/1812.05905), abstract and entropy-target formulation | Automatic entropy regulation is prior art; our bounded PPO feedback is an engineering variant | Its direction, stability, need dependence, and efficacy remain unmeasured here |
+| Logged predictive representations improve data efficiency | [Schwarzer et al., SPR](https://arxiv.org/abs/2007.05929), abstract and method; [Dedieu et al., ICML 2025](https://proceedings.mlr.press/v267/dedieu25a.html), model-free anchor and Dyna methods | Logged predictive learning and warm-started imagination are established methods | Our code cross-entropy and latent regression do not reproduce EMA multi-step SPR or published Dyna |
+| Learned value models support goal-conditioned planning | [Pong et al., ICLR 2018](https://arxiv.org/abs/1802.09081), abstract | Combining goal-conditioned values with predictive control is established | Continuous-control results do not establish nonlinear physiological transfer |
+| Interoceptive context drives exploration and modulation | [Lee et al., manuscript v2](https://arxiv.org/pdf/2309.05999v2), discussion; [publisher record](https://www.nature.com/articles/s42256-026-01296-8) | Close conceptual prior must be compared before claiming a distinct architecture | Accessible manuscript inspected by the worker; final publisher text was inaccessible, so its final empirical scope remains unchecked |
+
+### Current claim position
+
+Homeostatic reward, recurrent body-conditioned control, physiological reward revaluation, and adaptive learning settings are not sufficient novelty claims.
+The current repair is software and measurement work, not a new confirmed learning mechanism.
+The prior frozen-dynamics proposal is a useful evaluation but not a standalone contribution.
+The three-route alignment comparison remains a candidate experiment; the earlier failed search does not establish its novelty.
+Internal penalty variables can encode cost history, so matched information and cost-history baselines are necessary.
+
+A narrower candidate asks whether predicted future physiological need improves adaptation beyond current need and reward history.
+Compare against goal-conditioned PPO, constant-target feedback, Reward Bases, and SF-GPI wherever their assumptions apply.
+Separate preference, body-dynamics, and external-world interventions.
+Require matched information, tuning, experience, policy-library acquisition, and inference budgets.
+If ordinary reward revaluation or generic feedback explains a gain, withdraw the body-specific interpretation.
+Positive confirmation plus an independent reconstruction and falsification attempt is required before promoting any remaining claim.
+Neither this search nor agreement among research agents guarantees novelty.

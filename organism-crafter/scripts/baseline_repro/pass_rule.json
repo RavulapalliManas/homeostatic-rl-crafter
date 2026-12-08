@@ -1,0 +1,37 @@
+{
+  "fixed_on": "2026-12-08",
+  "target": "Dedieu et al. 2025, 'Our best MFRL', Craftax-Classic pixels, 1M environment steps",
+  "source": "https://arxiv.org/html/2502.01591 Table 1, row 'Our best MFRL'; Section 4: 'we report the mean and standard error over 10 seeds'",
+  "n_seeds_required": 10,
+  "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  "min_env_steps_per_seed": 999936,
+  "published": {
+    "reward_pct": {"mean": 55.49, "standard_error": 1.33},
+    "score": {"mean": 16.77, "standard_error": 1.11}
+  },
+  "tolerance_rule": "|our mean - published mean| <= 2 * sqrt(2) * published standard error. This is 2 standard errors of a difference between two 10-seed means that each have the published standard error. The interval does not use our measured spread, so it cannot move after the run.",
+  "primary_metrics": {
+    "reward_pct": {
+      "definition": "100 * (mean episode return) / 22, over the episodes that end in the final 50,000 environment steps, computed per seed, then mean over seeds",
+      "window_basis": "ITC Table 1 caption (arXiv 2605.16457) states this window for its runs of the same agent. Dedieu et al. do not state their window. Assumption.",
+      "final_window_steps": 50000,
+      "interval": [51.73, 59.25]
+    },
+    "score": {
+      "definition": "exp(mean_i ln(1 + s_i)) - 1 with s_i in percent, N = 22, s_i over all training episodes that end within the budget, computed per seed, then mean over seeds",
+      "window_basis": "Crafter paper (arXiv 2109.06780, Sec. 3 'Success rates'); ITC Table 1 caption: 'Score is reported directly, as it is already a cumulative metric.' Dedieu et al. do not state their window. Assumption.",
+      "interval": [13.63, 19.91]
+    }
+  },
+  "verdicts": {
+    "REPRODUCED": "10 finished seeds, reward_pct inside its interval AND score inside its interval",
+    "PARTIAL": "10 finished seeds, exactly one of the two primary metrics inside its interval",
+    "NOT_REPRODUCED": "10 finished seeds, both primary metrics outside their intervals",
+    "INVALID": "fewer than 10 finished seeds, a seed with fewer steps than min_env_steps_per_seed, or a non-finite value"
+  },
+  "rules": [
+    "No seed is dropped or replaced. A crashed seed is rerun with the same seed number and the crash is recorded.",
+    "Secondary metrics (cumulative reward, final-window score, arithmetic mean of success rates) are descriptive. They do not change the verdict.",
+    "A failed verdict is reported as a failure. The interval, the window, and the hyperparameters are not changed after the run."
+  ]
+}

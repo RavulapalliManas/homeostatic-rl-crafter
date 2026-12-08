@@ -1,0 +1,611 @@
+# Compute log: organism-crafter
+
+## Runs stopped at user request, 17 Nov 2026
+
+The user requested stopping the runs.
+The scheduled continuation is disabled; no next run remains armed.
+The original feedback training process received SIGTERM after its PID, start ticks, full command, and process group matched.
+The training process and bootstrap then exited.
+The bootstrap exit marker records failure.
+`feedback_001/results/run.json` records `stopped_after_failure` and the terminated training attempt.
+The stop request occurred at epoch `1794904279.919583`.
+The normal, empty-memory, and zero-control evaluations remain unstarted.
+92,160 acquired interactions appear in the final inspected status for one development seed.
+20 complete cycles appear in that status.
+3,000 imagined-policy updates appear in its counters.
+The interrupted stage is `real_collection`.
+These counters do not establish successful training completion or efficacy.
+Attention remains closed with its prior failures and recovery preserved.
+The existing feedback watcher retains sole ownership of final recovery, verification, teardown, and frozen CPU analysis.
+Those final operations remain pending at this update.
+The live watcher logged repeated status-check failures before the stop request.
+The latest inspected failure occurred at epoch `1794904101.6964118`.
+Rental destruction is not yet verified; billing may continue until provider absence is confirmed.
+No restart, replacement, extension, or source change is authorized.
+Both CPU operations records preserve the stop evidence and prior entries.
+
+Implemented:
+
+- Stopped the active training process and verified its exit.
+- Disabled the existing scheduled continuation.
+- Preserved failed and unstarted branches while leaving recovery ownership unchanged.
+
+---
+
+## Feedback identity and unchanged rate rechecked, 17 Nov 2026
+
+Status: feedback remains running; final recovery and teardown remain pending.
+The unfiltered all-page provider query returned only contract `60971918` near 08:08 UTC.
+US$0.47333333333333333 remains its returned hourly compute-plus-storage rate.
+One hundred gigabytes remains its selected disk allowance.
+US$22.8892708333 remains the projected full-lease cost including declared transfer, not an invoice.
+US$35 remains its separate cap.
+The original guard, watcher, relay, bootstrap, and training process retain their recorded identities.
+The CPU status content matched the GPU status content through the existing relay.
+The stage report records the execution counters and unstarted evaluations.
+
+Attention contract `60911980` remains absent.
+Its original local controllers remain absent.
+Its verified recovery receipt and frozen analyzer accounting remain preserved.
+The failed attention target and unstarted branches remain recorded.
+Actual invoiced charges remain unmeasured.
+
+The feedback shared runner cutoff remains epoch `1795005970.4417331`.
+Its recovery margin remains epoch `1795027305.743412`.
+Its creation-anchored hard deadline remains epoch `1795034505.743412`.
+No new lease, restart, extension, rate increase, source change, or competing backup writer occurred.
+Both approvals remain consumed; no third instance or replacement is authorized.
+The watcher retains sole ownership of recovery, verification, own-instance destruction, and frozen CPU analysis.
+Both CPU operations records preserve the appended checks and every prior entry.
+
+The existing one-shot is rearmed for 17 November at 10:30 UTC.
+Its identifier remains `scheduled-task:1f7432c4-4dcd-49cd-a9f3-9f9bc5b245b1`.
+The next review covers feedback phase progress within the original deadlines.
+No training or model construction ran on the CPU or Mac.
+
+---
+
+## Attention rental closed after timeout; feedback unchanged, 17 Nov 2026
+
+Status: attention timed out, recovered, and was destroyed; the approved feedback rental remains running.
+Contract `60911980` failed its training target at the unchanged shared runner cutoff.
+Its bootstrap exit marker records failure.
+The stage report records retained interactions, incomplete training, and unstarted evaluations and legacy branches.
+The original watcher completed stable size/SHA verification and NPZ CRC checks before destruction.
+`continuing_001/operations/recovery_verified.json` owns the verified inventory.
+`continuing_001/operations/recovered_ops/watch_report.json` records destruction and successful frozen CPU analysis.
+Provider absence passed at epoch `1794897437.666971`.
+An independent unfiltered, all-page provider query confirmed attention absent and only feedback present.
+The attention guard, watcher, and relay ended without a restart.
+Its original spending cap and creation deadline were not extended.
+Actual invoiced attention charges remain unmeasured.
+
+Contract `60971918` retains its recorded L40S and selected storage.
+US$0.47333333333333333 remains its returned hourly compute-plus-storage rate.
+US$22.8892708333 remains its projected full-lease cost including declared transfer, rather than an invoice.
+US$35 remains its separate spending cap.
+Its original guard, watcher, relay, and live bootstrap identity remain verified.
+Its shared runner cutoff remains epoch `1795005970.4417331`.
+Its recovery margin begins at epoch `1795027305.743412`.
+Its creation-anchored hard deadline remains epoch `1795034505.743412`.
+Final stable feedback recovery and teardown remain pending.
+The stage report records its latest execution counters and status-copy limitations.
+
+The CPU `operations/live_continuation_check.json` files preserve appended checks and their earlier fields.
+The corrected raw-command diagnostic supersedes a false feedback identity mismatch caused by stripping the terminal space.
+No new lease, restart, extension, rate increase, architecture change, source change, or competing recovery writer occurred.
+Both approvals remain consumed.
+The same single one-shot is rearmed for 17 November at 08:00 UTC.
+Its identifier is `scheduled-task:1f7432c4-4dcd-49cd-a9f3-9f9bc5b245b1`.
+The next review covers feedback progress and its existing recovery controller within the original limits.
+
+---
+
+## Existing contracts unchanged; automatic sync resumed, 17 Nov 2026
+
+Status: both existing rentals report running at the read-only review near 06:01 UTC.
+The unfiltered all-page listing returned only the approved attention and feedback contracts.
+Contract `60911980` retains its recorded L40 and selected storage.
+US$0.5251851851851851 remains its returned hourly compute-plus-storage rate.
+US$15 remains its spending cap.
+Contract `60971918` retains its recorded L40S and selected storage.
+US$0.47333333333333333 remains its returned hourly compute-plus-storage rate.
+US$22.8892708333 remains its projected full-lease cost including declared transfer, rather than an invoice.
+US$35 remains its separate spending cap.
+Both guards, watchers, relays, and live bootstrap identities match the recorded processes.
+No creation, restart, extension, rate increase, source change, or competing backup writer occurred.
+
+Both automatic watchers resumed completed periodic syncs without controller changes.
+The CPU status contents matched the live GPU status contents through each existing relay.
+The stage report records the current progress, exact sync times, and remaining backup limitations.
+The CPU `operations/live_continuation_check.json` records preserve the appended metadata checks and all prior fields.
+Final stable byte/hash verification and provider absence remain pending.
+Watchers retain sole ownership of backup, destruction, and frozen CPU analysis.
+
+The attention shared runner cutoff remains epoch `1794897129.2674532`.
+Its recovery margin begins at epoch `1794903724.638782`.
+Its hard deadline remains epoch `1794910924.638782`.
+The feedback shared runner cutoff remains epoch `1795005970.4417331`.
+Its hard deadline remains epoch `1795034505.743412`.
+The same single one-shot continuation is rearmed for 17 November at 06:35 UTC.
+It must inspect attention's runner exit and recovery while preserving incomplete and unstarted branches.
+Both approvals are consumed; no third instance or replacement is authorized.
+
+---
+
+## Existing contracts reviewed without new spend authorization, 17 Nov 2026
+
+Status: both existing contracts report running; training continues; final recovery remains unverified.
+The all-page unfiltered provider query returned only contracts `60911980` and `60971918`.
+Their returned compute-plus-storage rates match the existing recorded rates.
+Both selected disks remain one hundred gigabytes.
+Both external guards, watchers, and isolated relays retain their recorded identities.
+Both live bootstrap identities and frozen source bundle hashes matched their saved records.
+`operations/live_continuation_check.json` under each CPU job owner records the live check.
+The stage report owns the current progress counters and unresolved recovery interruption.
+
+The attention shared runner cutoff remains epoch `1794897129.2674532`.
+Its creation-anchored hard deadline remains epoch `1794910924.638782`.
+US$15 remains its spending cap.
+The feedback shared runner cutoff is epoch `1795005970.4417331`, reconstructed from its saved runner start and execution allowance.
+Its creation-anchored hard deadline remains epoch `1795034505.743412`.
+US$35 remains its separate spending cap.
+US$22.8892708333 remains the projected feedback full lease and declared transfer cost, not an invoice.
+The next bounded review is 17 November at 06:00 UTC.
+No creation, restart, extension, rate change, transfer writer, or code optimization occurred.
+Final stable recovery, own-instance destruction, provider absence, and frozen source-row analysis remain pending.
+The two existing approvals provide no authorization for a third instance.
+
+---
+
+## Additional feedback rental running, 17 Nov 2026
+
+Status: created; GPU setup passed; fresh feedback collection started; no optimizer update verified at launch check.
+Manas requested another attempt after approving the separate additional spending cap.
+The unavailable offer's failed requests remain preserved below.
+An all-page provider check prevented a duplicate before the successful request.
+Contract `60971918` uses refreshed offer `57396513` on machine `155008`.
+The instance uses one NVIDIA L40S with the same required resource minima.
+US$0.44 is the actual hourly GPU rate.
+US$0.4733333333 is the actual hourly rate including the selected storage.
+Selected storage remains one hundred gigabytes.
+US$22.89 is the projected full-lease cost including the declared transfer allowance.
+US$35 remains the additional spending cap.
+US$0.0016927083 is the returned upload rate per gigabyte.
+US$0.0015625 is the returned download rate per gigabyte.
+Transfer unit rates exceed the unavailable listing's rates, while the projected total remains below the approved estimate.
+The original aggregate transfer allowance remains one hundred gigabytes.
+These are estimates and provider rates, rather than invoiced costs.
+
+Creation began on 16 November at 20:41:45 UTC.
+The creation-anchored hard deadline is 18 November at 20:41:45 UTC.
+The external guard triggers before that deadline.
+The recovery watcher reserves the final two hours for recovery.
+The training and evaluation runner retains its shared forty-hour execution limit.
+The original attention rental retains its separate spending cap and deadline.
+No replacement, third rental, deadline extension, or source change is authorized.
+
+The CPU job owner remains `/mnt/data/organism-crafter/mantle/jobs/feedback_001/`.
+Its frozen source hash remains `91d945d37ce492319465643c9a0e8eb481ee762b8d2c8711d63e87999a3a91fd`.
+The bootstrap passed the GPU known-answer check and entered the fresh feedback training child.
+`operations/launch_check.json` records collection entry with no completed rounds or optimizer updates.
+The source, schedules, interaction target, and frozen evaluation conditions remain unchanged.
+The factual output directory is `/workspace/mantle-feedback-results` on the rental.
+No completed training comparison is available.
+
+The separate destruction guard armed before source staging.
+The direct backup test passed and the recovery watcher is active.
+`operations/create.json` contains the public success receipt without credentials.
+`operations/guard.json`, `watch_controller.json`, `live_sync_check.json`, and `bootstrap_identity.json` preserve the operational checks.
+Only the watcher writes recovered results and performs final recovery.
+Final byte verification and provider absence remain pending.
+
+---
+
+## Additional feedback rental approved but unavailable, 17 Nov 2026
+
+Status: approved; create requests rejected; no second rental verified.
+Manas approved with the message, "Approve the additional rental within $35."
+This approval is separate from the original attention rental's unchanged limits.
+The prepared job owner is cpu-angad `/mnt/data/organism-crafter/mantle/jobs/feedback_001/`.
+Its source bundle is byte-identical to the original job's frozen bundle.
+The source hash is `91d945d37ce492319465643c9a0e8eb481ee762b8d2c8711d63e87999a3a91fd`.
+`manifest.json`, `commands.json`, `resource_plan.json`, `offer.json`, and `quote.json` define the job.
+The job-specific guard and recovery templates are prepared for the longer lease.
+No production training code or active process was changed.
+
+The quote selects offer `24964701` for one NVIDIA L40S.
+US$0.60 is the quoted hourly GPU rate.
+US$0.618519 is the hourly rate with the selected storage.
+Selected storage is one hundred gigabytes.
+Expected wall time is twenty-four to forty-eight hours.
+The creation-anchored lease limit is forty-eight hours.
+The shared execution limit is forty hours, leaving setup and recovery allowance.
+US$30 is the estimated total.
+US$35 is the additional spending cap.
+The returned transfer rate is US$0.000651042 per gigabyte in each direction.
+The estimate allows one hundred gigabytes of aggregate transfer.
+This uses on-demand pricing because exact trainer resume remains absent.
+
+The fresh feedback agent uses the original training schedules and development seed.
+It trains to the same declared complete-round interaction budget as the attention agent.
+Final evaluation includes normal memory, empty memory, and zero control.
+The completed pilots are not repeated.
+The million-interaction benchmark and new seeds are not included.
+The L40S differs from the attention rental's L40; disclose hardware and wall-time differences.
+This does not establish matched compute or a scientific performance gain.
+
+The listing remained searchable, but the create endpoint rejected it as unavailable.
+CLI failures returned no valid creation receipt.
+The official endpoint returned HTTP 400 with `invalid_args` and `no_such_ask` in its message.
+Provider-state checks found only the existing attention rental before that final diagnostic.
+Preserve public error metadata without API keys in the operations records.
+Verify current provider state before another request; do not infer creation success from a zero CLI exit.
+The same approved job may use a refreshed equivalent L40S listing at the quoted rates or lower.
+Do not increase rates, alter the GPU model, restart the original rental, or extend its deadline.
+Arm the separate creation-anchored destruction guard before staging any newly created rental.
+The final unfiltered provider check found only the original attention rental.
+`availability_state.json` records that no feedback contract was created.
+The approved request remains pending at unchanged terms.
+The stage report owns the earlier scheduled availability review.
+
+---
+
+## Continuing training rental approved and running, 16 Nov 2026
+
+Status: all pilots completed; feedback checkpoint evaluation running; guard and recovery watcher active.
+Manas approved with the message, "Approve this job within the $15 cap."
+Contract `60911980` uses the approved offer and unchanged rates.
+The first availability check found the listing temporarily absent.
+The subsequent same-machine check returned the original approved listing before creation.
+No replacement rental, increased rate, or expanded scope occurred.
+The existing global launch rule requires a fresh quoted yes.
+The previous approved leases remain destroyed.
+The job owner is cpu-angad `/mnt/data/organism-crafter/mantle/jobs/continuing_001/`.
+`manifest.json`, `source.tar.gz`, `commands.json`, `resource_plan.json`, `offer.json`, and `quote.json` define the proposal.
+The source bundle hash is `91d945d37ce492319465643c9a0e8eb481ee762b8d2c8711d63e87999a3a91fd`.
+`BUILD_v6.md` section 12.9 owns its frozen development scope.
+
+The refreshed provider search returned offer `51528883` for one NVIDIA L40.
+The card has the nominal larger-memory configuration required by the continuing allowance.
+US$0.506667 is the hourly GPU rate.
+US$0.525185 is the hourly rate including the selected storage.
+Selected storage is one hundred gigabytes.
+The expected wall time is twelve to twenty-four hours, including setup and recovery.
+The creation-anchored lease limit is twenty-four hours.
+US$13 is the estimated total including storage and transfer.
+US$15 is the proposed spending cap.
+The returned transfer rate is US$0.001302083 per gigabyte in each direction.
+The estimate allows one hundred gigabytes of aggregate transfer.
+Offer availability and rates remain mutable; changed terms require another quote.
+
+Exact trainer recovery is absent.
+That blocks reliable continuation after an interruptible stop.
+This quote therefore uses on-demand pricing.
+The proposed base image remains `nvidia/cuda:12.8.1-base-ubuntu22.04`.
+The full dependency recipe remains pinned to the successful full-cycle environment.
+
+The job first runs the continuing pilot for all four readers.
+Each pilot collects two complete production-batch rounds with the declared debug replay and warmup overrides.
+The feedback pilot must pass fresh-process checkpoint restoration before longer training starts.
+The job then trains fresh attention and feedback-control agents under the original schedules.
+Each learning run has the exact complete-round interaction budget recorded in the protocol.
+Both use development seed zero.
+Final frozen-policy evaluation includes ordinary access, empty memory, and the applicable zero-control intervention.
+The full million-interaction benchmark and later independent training seeds are not included.
+
+The shared runner limit covers all child construction, compilation, training, and evaluation.
+It stops the process group after the first failure or deadline.
+Log-drain cleanup has a separate bounded allowance.
+Setup retains its own earlier limit.
+The external guard must use its checked explicit lease ceiling and arm before staging.
+Its creation-anchored deadline includes readiness, setup, training, evaluation, and recovery.
+The Mac performs provider orchestration because its authenticated CLI is configured there.
+Source, synthetic environment data, and public dependencies are the rental inputs.
+Credentials and datasets of record remain off the rental.
+
+The source-based GPU planning envelope is thirty-four GiB, rather than a measured peak.
+The host planning envelope is twenty-four GiB.
+The continuing CLI requires its declared allocator allowance before construction.
+Compiled world-model gradient accounting must pass before execution.
+The aggregate job artifact cap is separate from its disk reserve.
+The runner bounds each child log and checks aggregate output after every child.
+Archive growth, missing causal views, nonfinite values, invalid counters, and source mismatches stop execution.
+Recover outputs directly to cpu-angad, verify identities, destroy the rental, and verify all-page provider absence.
+The stage report records completed independent CPU checks and the unverified GPU gates.
+
+Source staging and setup passed before the runner started.
+The first copy failed on the missing workspace directory; the corrected copy verified all runtime checksums.
+The GPU arithmetic check passed.
+The first baseline round completed its real-policy and world-model schedules.
+The source-based initialization equality and compiled gradient allowance checks passed on GPU.
+The remaining modes, checkpoint restoration, and learning comparisons remain unverified.
+`operations/` preserves creation, guard, source-transfer, watcher, and failure records.
+Unused instance-credential fields were removed from receipt exports; public contract identity remains preserved.
+The watcher copies model and acquisition outputs directly between the rental and cpu-angad.
+Its live backup check passed before automatic monitoring started.
+The quoted spending cap and creation-anchored deadline remain unchanged.
+The current source bundle is unchanged.
+The scheduled continuation in the stage report will review results without authorizing another lease.
+
+---
+
+## Full-cycle integration rental closed, 16 Nov 2026
+
+Status: destroyed after verified recovery.
+Manas approved the quoted job with the message, "do it dw about money."
+The launch retains the quoted dollar cap and creation-anchored deadline.
+Contract `60897874` uses the same quoted offer and rates.
+The external destruction guard armed before source staging.
+Its provider commands run on the Mac because Vast authentication is configured there.
+Training runs on the rental; outputs belong on cpu-angad.
+The first staging command returned a nonzero status before training; its cause remains unverified.
+The diagnostic found extracted source and a working GPU.
+Every remote source checksum then matched the prepared bundle.
+`staging_diagnostic.json` and `run_started.json` preserve those observations and the subsequent bootstrap start.
+The proposed job owner is cpu-angad `/mnt/data/organism-crafter/mantle/jobs/full_cycle_001/`.
+Its `source.tar.gz`, `manifest.json`, `offer_search.json`, `offer.json`, and `quote.json` define the concrete job.
+The final source bundle hash is `8e0d9b62b5f2d812e557549a724927a55086cbe4102e896feacb27bd8aa0ce0d`.
+The prior prepared bundle remains preserved after a documentation-only memory amendment.
+
+The read-only search returned offer `60278159` for one on-demand RTX 3090.
+GPU memory is twenty-four gigabytes.
+The GPU rate is US$0.18 per hour.
+The selected storage is thirty gigabytes.
+Compute and storage together cost approximately US$0.196667 per hour.
+The expected total wall time is two to four hours, including setup and recovery.
+The creation-anchored lease limit is four hours.
+The estimate is US$0.90, including storage and a conservative transfer allowance.
+The proposed new spending cap is US$1.
+The provider charges at most US$0.00390625 per gigabyte under the returned transfer rates.
+The estimate allows twenty gigabytes of aggregate transfer.
+The current rates remain subject to availability; changed terms require another quote.
+
+Exact trainer recovery is absent.
+That blocks dependable continuation after an interruptible stop.
+The proposed lease therefore uses on-demand pricing.
+The earlier approved rental is destroyed and supplies no authorization for this launch.
+
+Each arm collects ninety-six real interactions from one stream.
+Each arm then completes a real policy update, tokenizer/world-model fitting, and an imagined policy update.
+All update and minibatch counts are one.
+The runner executes arms sequentially and stops after the first failure.
+This gate tests integration and supplies no benchmark or learning claim.
+`BUILD_v6.md` section 12.7 owns its scope.
+The current stage report records completed CPU checks and their limits.
+
+The memory plan permits the exact default shape, not expanded flags or a production batch.
+12 GiB is its prospective envelope, from `mantle/full-cycle/checks/memory_plan.json`.
+Actual full-cycle GPU peak memory remains unmeasured.
+The physical and allocator checks remain mandatory before model construction.
+The existing bootstrap caps setup separately from the runner.
+The existing external guard must arm before staging and destroy within the creation-anchored deadline.
+Recover outputs to cpu-angad before destruction; verify all-page provider absence afterwards.
+No credentials or datasets of record go to the rental.
+`approval.json`, `create.json`, `controller.json`, and `guard.json` record approval and guarded creation.
+No later benchmark, replacement rental, restart, or expanded schedule is included in this launch.
+
+All four arms completed the declared cycle, and the job exited successfully.
+Each arm collected the quoted real-data budget and completed the declared stage counts.
+No real episode completed, so no achievement comparison follows.
+The frozen runtime source remained unchanged throughout execution.
+The current stage report records the independent reconstruction and its coverage limits.
+
+`recovery_manifest.json` verifies every recovered file against the final GPU manifest.
+All NPZ CRC checks passed.
+SSH closures required resumable transfer retries.
+The first staging command failed before training; the later source checksum check passed.
+A transfer-help pipeline failed before copying and remains preserved.
+The initial metadata copy omitted parent logs; the completeness check failed before any destruction request.
+The corrected copy and complete checksum check then passed.
+The earlier proxy-route description was incorrect; `transport_route_correction.json` preserves its withdrawal.
+
+The final transfers ran directly between the rental and cpu-angad through authenticated SSH.
+The temporary agent forwarded authentication to the trusted CPU host, with onward forwarding disabled.
+The private key remained on the Mac.
+The agent stopped after provider absence was verified.
+No private key, provider credential, or dataset of record was staged on the rental.
+Model and dataset transfers created no Mac files.
+Temporary orchestration metadata reached cpu-angad before local cleanup.
+
+`destruction.json` records successful unfiltered all-page absence verification for contract `60897874`.
+`guard_cleanup.json` and `relay_cleanup.json` verify that the associated local processes stopped.
+US$0.131 is the provider charge snapshot reconstructed from `charges_snapshot.json`.
+The final invoice remains unverified.
+The creation-anchored deadline and quoted cap remained unchanged.
+No rental remains active for this gate.
+
+---
+
+## Mantle policy rental closed, 16 Nov 2026
+
+Status: destroyed after verified output recovery.
+The approved restart completed the constant-control and feedback-control checks in new output paths.
+The initial interrupted attempt remains preserved with unknown interaction and update counts.
+Its stop cause remains unverified.
+No replacement rental, bid increase, deadline extension, or benchmark training occurred.
+
+Contract `60886760` used one RTX 3090 under the approved ten-cent GPU-hour ceiling.
+The restart assigned another physical card of the same model.
+The original dollar cap and creation-anchored deadline remained controlling.
+All recovered records live on cpu-angad under `/mnt/data/organism-crafter/mantle/jobs/policy_integration_001/`.
+`recovery_manifest.json` records checksums and completed-arm summaries.
+`destruction.json` records successful unfiltered all-page provider absence verification.
+The guard stopped after that verification.
+Temporary recovered checkpoints and rollouts were removed from the Mac after CPU recovery.
+
+US$0.078 is the provider charge snapshot reconstructed from the returned charge rows in `charges_reconstruction.json`.
+The final invoice remains unverified.
+The first metadata transfer timed out during bulk recovery; its later retry completed.
+Setup, CUDA arithmetic, and each completed policy update passed their recorded checks.
+No episode completed, so the job supplies no achievement or survival comparison.
+The current stage report records independent raw-output and checkpoint reconstruction.
+
+The next proposed job tests a complete bounded scheduler cycle with world-model and imagined policy updates.
+It requires a fresh offer, quote, and explicit yes under the global launch rule.
+No new rental is authorized.
+The earlier quote and continuation record below remain historical.
+
+---
+
+## Mantle policy integration quote, 16 Nov 2026
+
+This entry preserves the original quote and interrupted status; the closure entry above supersedes its open operations.
+
+Status: provider-stopped during the controlled-reader check; recovery is in progress.
+Manas approved the quoted dollar rental before creation.
+Contract `60886760` uses the approved offer and unchanged GPU bid ceiling.
+The provider reports the quoted compute and storage rates.
+The external creation-anchored destruction guard is armed.
+It runs on the Mac because cpu-angad lacks the Vast CLI; no provider authentication goes to the rental.
+Creation, approval, guard, and source receipts live under `/mnt/data/organism-crafter/mantle/jobs/policy_integration_001/` on cpu-angad.
+Setup and the CUDA known-answer operation passed.
+The raw run record marks B0 and ordinary attention complete.
+Constant control remains attempted without a completed checkpoint.
+Feedback control did not start.
+The interrupted arm's interaction and optimizer counts remain unverified.
+The provider stop cause remains unverified.
+The external guard remains armed and did not request this stop.
+Stopped-instance copy recovered the available files without restarting.
+Transfer into cpu-angad remains in progress.
+Measured charges remain pending.
+
+The continuation proposal restarts this same contract with unchanged source, environment, bid ceiling, lease deadline, and total spending cap.
+It retries the interrupted constant-control check and then runs feedback control in new output directories.
+Expected additional wall time is fifteen to thirty minutes.
+The additional estimate is ten cents.
+`continuation_plan.json` records the exact commands under the job owner.
+Manas approved the quoted restart within the original limits.
+The same contract restarted successfully.
+No previous training process survived, so the remaining modes use the recorded new output paths.
+The provider assigned another physical RTX 3090 after restart.
+The GPU count, model, rates, source, and package environment remain unchanged.
+The original creation deadline still controls destruction.
+No bid increase, deadline extension, or replacement rental occurred.
+This quote replaces the symbolic diagnostic proposal for the current request.
+It does not authorize benchmark training or a replacement lease.
+
+The read-only offer search returned Vast offer `20130144` for one RTX 3090.
+Its device memory is twenty-four gigabytes.
+Its minimum GPU bid is nine cents per hour.
+The proposed bid ceiling is ten cents per GPU-hour.
+Selected storage adds approximately half a cent per hour.
+Transfer costs twelve tenths of a cent per gigabyte in either direction.
+The proposed lease lasts at most four hours from the creation request.
+Expected wall time is two to four hours, including installation, execution, and output recovery.
+The estimated total is fifty-five cents with a proposed dollar spending cap.
+The allowance includes a conservative transfer estimate; actual provider charges remain unmeasured.
+
+The job runs four policy-integration modes sequentially, with one real PPO update per mode.
+It uses the corrected scorer across every mode.
+It does not run the full world-model trainer or support an efficacy claim.
+`BUILD_v6.md` section 12.7 owns stop rules and scope.
+`scripts/run_mantle_smoke.py` owns the exact commands and first-failure stop.
+`scripts/bootstrap_mantle_gpu.sh` installs `requirements-mantle-gpu.txt` in a disposable Ubuntu 22.04 CUDA container.
+The proposed base image is `nvidia/cuda:12.8.1-base-ubuntu22.04`.
+The CUDA stack remains unverified until the GPU known-answer operation and smoke execute.
+
+The existing guard is `research/compute/iclr_final/guard_matched_rental.py`.
+Arm it with `--lease-seconds 14400 --action destroy` before setup.
+The guard remains outside the rental and requests destruction before its deadline.
+No credentials or private data go to the rental.
+Outputs belong under cpu-angad `/mnt/data/organism-crafter/mantle/`.
+The required quoted yes was received before launch under `~/.claude/CLAUDE.md` section 6.
+Offer unavailability or changed terms requires another quote.
+
+CPU checks used the existing cpu-angad host without optimizer updates.
+Their environment and outputs live under `/mnt/data/organism-crafter/mantle/`.
+The Mac performed source edits and orchestration only.
+
+---
+
+## Mantle specification change, 16 Nov 2026
+
+Manas did not approve the symbolic-only rental quote and subsequently supplied the combined ITC Mantle blueprint.
+The earlier quote is not current launch authorization and does not cover the pixel benchmark.
+No new instance, training job, or paid compute started.
+The official ITC paper reports a substantially longer full-budget run than the old diagnostic smoke allowance.
+Price integration smoke and later training separately after the scoring, replay, and package gates are resolved.
+Non-training source inspection and component checks ran on cpu-angad.
+New evidence lives under `/mnt/data/organism-crafter/mantle/checks/`.
+
+---
+
+## Controlled retrieval preparation, 16 Nov 2026
+
+No GPU instance was created for this request.
+The Mac performed source edits and orchestration only.
+Non-training checks ran on the existing cpu-angad analysis host.
+Evidence belongs to `/mnt/data/organism-crafter/retrieval/checks/`.
+
+The read-only Vast search initially returned interruptible RTX 3090 offer 20130140.
+That offer disappeared before approval.
+The refreshed search returned equivalent single-GPU offer 20130145 at a minimum GPU bid of $0.08 per hour.
+The final quote search returned offer 20130144 at the same terms; it is the quoted candidate, subject to availability.
+Selected 30 GB storage adds approximately $0.00556 per hour.
+The proposed GPU bid ceiling is $0.10 per hour for a single lease capped at four hours from creation.
+The estimated total is $0.55 including a conservative transfer allowance; the proposed total cap is $1.
+Expected wall time is two to four hours, subject to the first measured compile and training throughput.
+This covers smoke checks and the bounded exploratory screen, not later program milestones or replacement rentals.
+The quote requires an explicit yes before creation; changed rates or scope require a new quote.
+`BUILD_v6.md` section 11.5 owns deadline, allocator, transfer, and destruction conditions.
+No charge or measured GPU usage exists for this preparation.
+
+---
+
+Current status, 7 Nov 2026: benched at Manas's request.
+Vast contracts `59541908` and `59543015` were destroyed; an unfiltered provider listing confirmed both absent.
+The replacement used one on-demand RTX 3090 at $0.1961111111 per hour including storage, with a three-hour guard.
+The project guard was stopped after destruction verification.
+Setup was interrupted before optimizer smoke tests or efficacy experiments completed.
+The stop receipt belongs at cpu-angad `/mnt/data/organism-crafter/vast-pass/user_stop.json`.
+No rental, restart, or experiment remains authorized by this stopped pass.
+
+One row per lease. Historical AWS records below are archival; new work uses the current Vast.ai policy.
+
+## Authorized Vast.ai completion pass, 7 Nov 2026
+
+Manas authorized a total ceiling of $5 for this pass.
+The quoted offer was one RTX 4090 at a GPU bid ceiling of $0.26 per hour, with a four-hour lease limit.
+Observed compute plus storage is $0.27 per hour.
+A conservative transfer allowance put the pre-launch estimate at $2.
+Contract: `59541908`; label: `organism-repair-5usd`; disk: 30 GB.
+The external destruction guard armed successfully before source staging.
+The guard starts its deadline at the creation request and requests destruction early.
+No private keys, provider credentials, or datasets of record are sent to the rental.
+Job inputs, receipts, source hashes, results, and final destruction evidence belong under cpu-angad `/mnt/data/organism-crafter/vast-pass/`.
+The current exploratory design and stop rules are in `BUILD_v6.md` section 10.
+Status: instance created; setup and tests pending. Final usage and destruction must be recorded here before closure.
+
+| Instance | Type | Region/AZ | Launched (UTC) | Rate | Guard | Purpose | Status |
+|---|---|---|---|---|---|---|---|
+| <instance-id-1> (organism-crafter-l40s) | g6e.xlarge, 1x L40S 46 GB, 4 vCPU, 30 GB RAM, 200 GB gp3 | us-east-2a | 2026-09-27 14:12 | $1.861/h | idle auto-stop after 60 min (GPU 0%, no SSH login, load < 0.5); shutdown behavior = stop | Stage 0 and Stage 1 (SPEC_v3.md §10) | running |
+
+Notes:
+- us-east-1 had no g6e.xlarge capacity in any AZ at launch (InsufficientInstanceCapacity in 1a to 1d). Spot in us-east-1 was $1.835/h, so on-demand was chosen.
+- Access: `ssh -i ~/.ssh/preblock_l40s_ed25519 ubuntu@<public IP>`; security group <security-group-id> (organism-crafter-ssh) allows port 22 from <home-ip-1>/32 only. A new network IP needs a new ingress rule.
+- The public IP changes after a stop and start. Look it up with `aws ec2 describe-instances --region us-east-2 --instance-ids <instance-id-1>`.
+- Environment: ~/organism/.venv (Python 3.11, jax 0.10.2 with CUDA 12 wheels, craftax 1.6.1). The venv activate script unsets LD_LIBRARY_PATH, because the AMI's CUDA 13.2 libraries shadow the pip cuDNN 9.26 wheels and break every GPU computation.
+- Code is synced from research/organism-crafter/ to ~/organism/src/ with rsync.
+
+| Instance | Type | Region/AZ | Launched (UTC) | Rate | Guard | Purpose | Status |
+|---|---|---|---|---|---|---|---|
+| <instance-id-2> (organism-crafter-l40s-2) | g6e.xlarge, 1x L40S | us-east-2a | 2026-09-27 19:08 | $1.861/h | same idle auto-stop | Overnight SPEC_v5 Line B arms and Line A extras, in parallel with box 1 | running |
+
+Overnight estimate (27–28 Sep): box 1 about 14 h since launch and box 2 about 8 h, about $41 in total at $1.861/h, against the $60 cap proposed for Stages 0–1 and the overnight work Manas approved ("I'll trust you overnight").
+
+Overnight close (28 Sep, 02:55 UTC): all runs finished. Box 2 idle since about 02:25 UTC and box 1 since about 02:52 UTC; both still `running` at 02:55 and left to the 60-min idle auto-stop (not stopped or terminated by hand). Expected stop times about 03:25 (box 2) and 03:52 (box 1). Expected totals: box 1 13.7 h, box 2 8.3 h, 21.9 h in all, about $40.85 at $1.861/h, against the $41 overnight estimate. Recheck the state with `aws ec2 describe-instances --region us-east-2 --instance-ids <instance-id-1> <instance-id-2>`.
+Side effect on box 2: a `pip install pandas statsmodels` with the system pip wrote packages (including numpy 2.2.6) to ~/.local. The venv does not see them (include-system-site-packages = false, ENABLE_USER_SITE False; venv numpy stays 2.4.6). pandas and statsmodels were then installed into the venv with uv. The ~/.local copies are left in place.
+Confirmed 28 Sep 03:59 UTC: both instances `stopped` (reason "User initiated", which is the in-guest idle shutdown). EBS volumes kept; nothing terminated. Stopped by 03:59 UTC at the latest (polled every 5 min).
+
+## BUILD_v6 (from 4 Oct 2026)
+
+| Instance | Started (UTC) | Rate | Guard | Purpose | Approval |
+|---|---|---|---|---|---|
+| <instance-id-1> (box 1, restarted; EBS kept from 27 Sep) | 2026-10-04 06:36 | $1.861/h | `/etc/cron.d/idle-stop`: every 10 min; 6 idle ticks in a row (GPU 0%, no SSH login, load < 0.5) → shutdown; shutdown behavior = stop (checked 4 Oct) | BUILD_v6 Stages 0 and 1 (`BUILD_v6.md`) | Manas, 4 Oct: "Stages 0 + 1, cap $30" |
+
+- Cap $30 = 16.1 box-hours. Spend before this lease: $40.85.
+- Security group <security-group-id>: added port 22 from <home-ip-2>/32 on 4 Oct (the Mac's address that day). Existing rules kept.
+- Public IP this lease: <instance-public-ip> (changes at each start).
+- 4 Oct 10:59 UTC: Stages 0 + 1 done; spend this lease 06:36–10:59 = 4.38 h, about $8.2.
+- 4 Oct ~11:00 UTC: Manas approved Stage 2 with its own cap of $30. Launched 11:00 UTC on the same box (tmux q1, q2, q3).

@@ -134,6 +134,15 @@ This agrees with the audit. It is not an estimate for a trained policy.
 - The raw results and the saved weights of the earlier stages are not reachable.
 - The baseline reproduction has not run on a GPU. No phase of `BUILD_v6.md` section 13 has started.
 
+### Addendum, 17:20 UTC on 8 Dec 2026: a launch followed this entry
+
+- The subsections "Vast.ai" and "State" give the state before the launch. Their lines are unchanged.
+- Manas approved a Vast.ai quote for seeds 0, 1 and 2 of the baseline reproduction between 16:55 and 16:59.
+- The instance started at 17:01. The job started at 17:02:55.
+- `COMPUTE_LOG.md`, section "Baseline reproduction lease, 9 Dec 2026", holds the record of this lease.
+- This lease gives no verdict, because the fixed rule needs 10 seeds.
+- This entry does not hold the results of the lease.
+
 ---
 
 ## Evolved meta-parameter schedules recorded, 7 Dec 2026

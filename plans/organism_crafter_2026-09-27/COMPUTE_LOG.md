@@ -1,5 +1,49 @@
 # Compute log: organism-crafter
 
+## Baseline reproduction lease, 9 Dec 2026
+
+The times in this entry are UTC on 8 Dec 2026. That day is 9 Dec 2026 on the laptop clock.
+
+**Record before the launch.**
+
+| Field | Value |
+|---|---|
+| Experiment | `baseline_repro_dedieu_mfrl`: reproduction of one published 1M-step Craftax-Classic baseline |
+| Run | `baseline_repro_2026-12-09`: seeds 0, 1 and 2 |
+| Question | Does the pinned ITC code in the model-free configuration reach the values of Dedieu et al. 2025, Table 1, "Our best MFRL"? |
+| Owner | Manas |
+| Comparison | This code against the published row: 55.49 ± 1.33 % reward and 16.77 ± 1.11 score, mean and standard error over 10 seeds |
+| Primary metrics | Reward % over the final 50,000 steps and the cumulative Crafter score, both from the ITC logger counts |
+| Data | Craftax-Classic 1.4.5, pixels, 1M environment steps for each seed. No held-out split applies |
+| Selection rule | None. `pass_rule.json` is fixed. This lease runs 3 of the 10 seeds of the rule |
+| Verdict from this lease | None. The rule returns INVALID below 10 seeds. The lease measures time and memory and can show a gross miss |
+| Code | Repository commit `ba8b7f6`; `organism-crafter/scripts/baseline_repro/run_repro.sh`; ITC commit `4dfa22a` |
+| Command | `CONFIRM_LAUNCH=yes SEEDS="0 1 2" bash run_repro.sh /workspace/repro_out` |
+| Image | `nvidia/cuda:12.8.1-base-ubuntu22.04`, the image of the earlier leases |
+| Memory | GPU: estimate 10.3 GB on a 24 GB card. Host RAM: not measured on a GPU; the instance must have 90 GB or more |
+| Disk | 40 GB. The run writes no checkpoints |
+| Outputs | Metrics, logs and memory traces, under 5 MB. They go to Contabo, `~/organism/results/baseline_repro_2026-12-09/`. Nothing goes to the RunPod volume |
+| Time limits | 5 hours for each seed, in the script. 15.3 hours for the lease, in the watch unit on Contabo |
+| Credentials on the instance | None. The instance clones the public repository. Contabo holds an SSH key for this instance only |
+
+**Quote and approval.**
+
+- Quote at 16:54: 1 RTX 3090, on-demand, $0.1871 for each hour at that time, price cap $0.35 for each hour, 90 GB of RAM or more.
+- Estimate for 3 seeds: 1.5 to 5.2 hours and $0.28 to $0.97. The estimate comes from published times. It is not a measurement.
+- Hard stop: 15.3 hours, which is $5.35 at the price cap. Bandwidth: up to $0.52.
+- Manas approved the 3-seed run in the chat between 16:55 and 16:59.
+- A run of seeds 3 to 9 needs a new quote and a new yes.
+
+**Launch.**
+
+- Vast offer `64481451` became contract `64795700`: 1 RTX 3090 with 24,576 MiB, on-demand, Oman, $0.1871 for each hour ($0.1760 for the GPU and $0.0111 for 40 GB of storage). Bandwidth costs $0.0521 for each GB.
+- The contract was created at 17:01:11. The instance ran at 17:01:43. The job started at 17:02:55.
+- The container memory limit is 397.6 GB. The driver version is 580.126.09.
+- The watch unit `organism-repro-watch` on Contabo pulls the outputs every 5 minutes. It destroys the instance when the launcher ends and the final pull is verified. Hard stop: 9 Dec 2026, 08:19:15 UTC.
+- Teardown: pending at the time of this record.
+
+---
+
 ## Runs stopped at user request, 17 Nov 2026
 
 The user requested stopping the runs.

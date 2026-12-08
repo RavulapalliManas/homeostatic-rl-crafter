@@ -164,6 +164,36 @@ This agrees with the audit. It is not an estimate for a trained policy.
   Logs: `repair_lineB_v7_2026-12-09_test1.log` and `repair_lineB_v7_2026-12-09_test2.log`.
 - The other 282 tests did not run again after the repairs. No other test calls `validate_model_planning`.
 
+### Addendum, 20:08 UTC on 8 Dec 2026: results of seeds 0 to 2
+
+- The lease for seeds 0 to 2 ended. Each seed ran 999,936 steps and ended with exit code 0.
+- `score.py` returns INVALID for the logger counts and for the native counts. The rule needs 10 seeds, and 3 exist. No verdict exists.
+- Seeds 3 to 9 were running on two other machines at the time of this addendum.
+
+| Seed | Reward %, final 50,000 steps | Score, logger counts | Score, native counts | Episodes in the final window | Training episodes |
+|---|---|---|---|---|---|
+| 0 | 56.57 | 17.90 | 18.03 | 221 | 5,663 |
+| 1 | 55.24 | 17.52 | 17.66 | 209 | 5,398 |
+| 2 | 54.29 | 16.15 | 16.25 | 203 | 5,199 |
+| Mean ± standard error, 3 seeds | 55.37 ± 0.66 | 17.19 ± 0.53 | 17.31 ± 0.54 | | |
+| Dedieu et al. 2025, Table 1, 10 seeds | 55.49 ± 1.33 | 16.77 ± 1.11 | | | |
+
+- The 3-seed mean reward is 0.12 points below the published mean. The 3-seed mean score is 0.42 above the published mean.
+- The 3-seed means are inside both intervals of `pass_rule.json`, [51.73, 59.25] and [13.63, 19.91]. The rule does not apply to 3 seeds.
+- BUILD_v6 section 13.7 records a score 3.02 below the published value for the ITC model-based reproduction. The same difference gives 13.75 for this baseline.
+  The 3-seed mean score is 3.44 above 13.75.
+- The standard deviation over the 3 seeds is 1.14 for the reward and 0.92 for the score. The published standard errors over 10 seeds imply standard deviations of 4.21 and 3.51.
+  Under a normal model, a 95% interval for a standard deviation from 3 values is 0.52 to 6.28 times the estimate. Both intervals include the implied values.
+  The 3 seeds therefore do not show a different spread.
+- The native counts hold 542, 629 and 439 more unlocks than the logger counts, over all training episodes. The values are float sums, rounded to whole numbers.
+  The mean score from the native counts is 0.12 higher. The scorer statement in `pass_rule.json` describes the two counts.
+- Exploratory, after the run: the other window for each metric gives 36.32 % for the cumulative reward and 28.05 for the final-window score.
+  These means are 19.17 below and 11.28 above the published means. Both are outside the intervals of the rule.
+  This comparison is post hoc. It does not identify the windows that Dedieu et al. used.
+- Limits: 3 of 10 seeds, one machine, and the ITC code instead of our trainer. The limits in BUILD_v6 section 13.7 apply.
+- Source: `result.json` in `~/organism/results/baseline_repro_2026-12-09/pull/` on Contabo. Recount: `python3 score.py --runs <pull>/metrics --pass-rule pass_rule.json`.
+- COMPUTE_LOG holds the time, the memory, the charge and the teardown of the lease.
+
 ---
 
 ## Evolved meta-parameter schedules recorded, 7 Dec 2026

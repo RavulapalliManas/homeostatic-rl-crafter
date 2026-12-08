@@ -95,6 +95,26 @@ The times in this entry are UTC on 8 Dec 2026. That day is 9 Dec 2026 on the lap
 - The watch unit `organism-repro-watch` on Contabo pulls the outputs every 5 minutes. It destroys the instance when the launcher ends and the final pull is verified. Hard stop: 9 Dec 2026, 08:19:15 UTC.
 - Teardown: pending at the time of this record.
 
+**Result and teardown.** Added at 20:08 UTC. The lines above are unchanged.
+
+- The launcher ended at 19:48:48 with exit code 0. Each of the 3 seeds ran 999,936 steps and ended with exit code 0.
+- Setup time: 1,144 s. This value is the launcher time of 9,953 s minus the 3 seed times.
+- Seed times: 2,963 s, 2,993 s and 2,853 s for seeds 0, 1 and 2. Source: `timing.txt`.
+- Mean time for each cycle after cycle 2: 12.05 s, 12.26 s and 11.61 s. Source: `measure_run.py`, from the progress bar in each seed log.
+- GPU memory: the process held 16,744 MiB at most in 294 `nvidia-smi` samples, which is 17.56 GB. The estimate before the launch was 10.3 GB. The measured value is 7.3 GB above the estimate. The cause was not tested.
+- Host RAM: the maximum resident set size was 5.34 GiB, 5.07 GiB and 5.09 GiB. In each seed, the value at cycle 217 equals the value at cycle 4.
+- The CPU smoke run with 8 environments showed a rise of 0.24 GiB for each cycle (`run_repro.sh` header). That rise did not occur in this run. The cause was not tested.
+- The record above requires 90 GB of RAM or more. The training process used 5.34 GiB at most.
+- Final pull: at 19:51:42, the hash of the outputs on the instance equalled the hash of the copy on Contabo. The copy holds 18 files.
+- Teardown: the watch unit requested the destroy after the verified pull. At 19:52:17, the provider listed 0 instances with this id.
+- Contabo no longer holds the SSH key of this instance. The deletion was at 20:06.
+- Lease time: 2.85 hours from the creation to the check at 19:52:17. The provider charged 2.857 hours.
+- Charge: $0.704 for `instance-64795700`, from the provider's charge record at 20:06. GPU $0.503, storage $0.032, download $0.164, upload $0.005. The run folder holds the record as `charge_record.json`.
+- The quote gave 1.5 to 5.2 hours, $0.28 to $0.97, and up to $0.52 for bandwidth. The lease used 2.85 hours, $0.535 for the GPU and the storage, and $0.169 for bandwidth.
+- Scores: the STAGE_REPORT addendum of 20:08 UTC holds the 3-seed values. `score.py` returns INVALID, because the rule needs 10 seeds.
+- The outputs are on Contabo only, in `~/organism/results/baseline_repro_2026-12-09/pull/`. No second copy existed at the time of this record.
+- Recount: `python3 score.py --runs <pull>/metrics --pass-rule pass_rule.json` and `python3 measure_run.py <pull>`, both in `organism-crafter/scripts/baseline_repro/`.
+
 ---
 
 ## Runs stopped at user request, 17 Nov 2026

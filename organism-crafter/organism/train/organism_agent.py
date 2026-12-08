@@ -760,7 +760,7 @@ def make_train(cfg: AgentConfig):
         start_sha = code_sha()
         for world in confirm:
             obs, state = env.reset(jax.random.PRNGKey(int(world)))
-            batch = lambda tree: jax.tree.map(lambda value: value[None], tree)
+            batch = lambda tree: jax.tree.map(lambda value: jnp.asarray(value)[None], tree)
             ag = init_agent(batch(obs))
             prefix_failed = False
             for step_index, action in enumerate(prefix):

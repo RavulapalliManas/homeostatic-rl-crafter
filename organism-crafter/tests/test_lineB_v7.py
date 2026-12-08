@@ -5,7 +5,7 @@ python -m pytest tests/test_lineB_v7.py (CPU is enough; the two training smoke t
 """
 import pathlib
 import re
-from dataclasses import fields
+from dataclasses import fields, replace
 
 import jax
 import jax.numpy as jnp

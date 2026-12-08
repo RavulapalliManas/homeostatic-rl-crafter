@@ -143,6 +143,27 @@ This agrees with the audit. It is not an estimate for a trained policy.
 - This lease gives no verdict, because the fixed rule needs 10 seeds.
 - This entry does not hold the results of the lease.
 
+### Addendum, 19:09 UTC on 8 Dec 2026: test part 2 and two repairs
+
+- Part 2 completed its 112 tests in 7,827 s: 110 passed and 2 failed. Log: `full_suite_2026-12-08_part2.log`.
+- The suite of 284 tests therefore gave 276 passed, 6 skipped and 2 failed on Contabo, before the repairs.
+- Both failures are in `tests/test_lineB_v7.py`. Neither one depends on the host.
+- `test_planning_identity_includes_evaluation_and_input_controls` failed with `NameError: name 'replace' is not defined`.
+  The file imported `replace` inside one other test only.
+- `test_unknown_training_exposure_keeps_validation_diagnostic_only` failed with `TypeError: 'int' object is not subscriptable`.
+  The failure is at line 763 of `organism/train/organism_agent.py`, in `validate_model_planning`.
+  That function adds a batch axis to each leaf of a reset state.
+  A reset without `jit` returns 23 of the 63 state leaves as Python scalars. Diagnostic: `diag_state_leaves_2026-12-09.txt`.
+  `world_gen.py` of Craftax 1.4.5 and of Craftax 1.7.0 both set these start values as Python literals.
+- Before the repair, `validate_model_planning` failed for each call with a non-empty `prefix_actions`.
+- A search of the project records found no earlier result for the two tests.
+- Repair 1: the test file imports `replace` at module level.
+- Repair 2: the validator converts each leaf with `jnp.asarray` before it adds the batch axis.
+- No assertion changed.
+- After the repairs, each of the two tests passed alone, in 1.81 s and in 184.48 s.
+  Logs: `repair_lineB_v7_2026-12-09_test1.log` and `repair_lineB_v7_2026-12-09_test2.log`.
+- The other 282 tests did not run again after the repairs. No other test calls `validate_model_planning`.
+
 ---
 
 ## Evolved meta-parameter schedules recorded, 7 Dec 2026

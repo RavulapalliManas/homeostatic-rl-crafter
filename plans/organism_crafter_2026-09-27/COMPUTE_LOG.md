@@ -1,5 +1,58 @@
 # Compute log: organism-crafter
 
+## Baseline reproduction leases for seeds 3 to 9, 9 Dec 2026
+
+The times in this entry are UTC on 8 Dec 2026. That day is 9 Dec 2026 on the laptop clock.
+
+**Record before the launch.**
+
+| Field | Value |
+|---|---|
+| Experiment | `baseline_repro_dedieu_mfrl`, the experiment of the lease for seeds 0 to 2 |
+| Runs | `baseline_repro_2026-12-09_s3-6`: seeds 3, 4, 5 and 6. `baseline_repro_2026-12-09_s7-9`: seeds 7, 8 and 9 |
+| Question | The question of the lease for seeds 0 to 2. These seeds complete the 10 seeds of `pass_rule.json` |
+| Owner | Manas |
+| Comparison, metrics, data | As in the lease for seeds 0 to 2 |
+| Selection rule | None. No seed is dropped or replaced. The 10 metrics files go into one folder, and `score.py` gives the verdict |
+| Evidence known at approval | Seeds 0 and 1 were finished: 56.57 % and 55.24 % reward, 17.90 and 17.52 score. Seed 2 was running. The rule, the seeds and the windows did not change |
+| Code | Repository commit `ba8b7f6`, the commit of seeds 0 to 2. `git diff ba8b7f6 f6d6d43 -- organism-crafter/scripts/baseline_repro` is empty |
+| Command | `CONFIRM_LAUNCH=yes SEEDS="3 4 5 6" bash run_repro.sh /workspace/repro_out` on one instance; `SEEDS="7 8 9"` on the other |
+| Image | `nvidia/cuda:12.8.1-base-ubuntu22.04` |
+| Offer rule | 1 RTX 3090, on-demand, verified, reliability above 0.98, 32 GB of RAM or more, 8 CPU cores or more, 40 GB of disk, at most $0.35 for each hour, not in China. The rule takes the two offers with the lowest estimated cost on two different machines. The offer with the lower hourly price runs 4 seeds |
+| Reason for "not in China" | An assumed risk for the access to GitHub and PyPI. The risk was not tested |
+| Memory | Measured in seeds 0 and 1: GPU 16,744 MiB at most on a 24,576 MiB card; host RAM 5.34 GiB at most, with no rise. Each instance must have 32 GB of RAM or more |
+| Disk | 40 GB. The run writes no checkpoints |
+| Outputs | Metrics, logs and memory traces. They go to Contabo, `~/organism/results/baseline_repro_2026-12-09_s3-6/` and `~/organism/results/baseline_repro_2026-12-09_s7-9/`. Nothing goes to the RunPod volume |
+| Time limits | 5 hours for each seed, in the script. 8 hours for each lease, in its watch unit on Contabo |
+| Pricing type | On-demand. The run writes no checkpoint, so an interruptible instance cannot resume a seed |
+| Credentials on the instances | None. Each instance clones the public repository. Contabo holds one SSH key for each instance |
+
+**Quote and approval.**
+
+- Quote at 19:14: 2 instances with 1 RTX 3090 each, on-demand, in parallel, with 4 and 3 seeds. The offers at that time cost $0.16 to $0.26 for each hour. Price cap: $0.35 for each hour.
+- Estimate: 3.7 hours of waiting and $1.60 in total. The estimate uses the mean time of seeds 0 and 1 (2,978 s), the setup time of the first lease (1,144 s) and the prices of the first lease.
+- Hard stop: 8 hours for each instance, which is $5.60 at the price cap in total.
+- Manas approved the option "7 seeds, 2 instances" in the chat between 19:14 and 19:34.
+- The other options were 1 instance (6.2 hours, $0.99 to $1.65) and no more seeds.
+
+**Launch.**
+
+- The offer rule ran three times, at 19:34, 19:38 and 19:41, because the offers changed within minutes.
+  Two selected offers were gone before the creation. No contract exists for them, and they cost nothing.
+  A search by offer id returned no row, so the launch script selects the offer by machine id.
+- Seeds 7 to 9: contract `64815110` on machine `35768`, Quebec. 1 RTX 3090 with 24,576 MiB, on-demand, $0.1978 for each hour with 40 GB of storage ($0.1867 for the GPU). A download costs $0.0065 for each GB.
+  CPU: Xeon E5-2690 v4. Container memory limit: 168.9 GB. Driver: 570.169.
+  The contract was created at 19:38:51. The instance ran at 19:41:32. The job started at 19:41:51. Hard stop: 9 Dec 2026, 03:38:51 UTC.
+- Seeds 3 to 6: contract `64815377` on machine `144797`, Vietnam. 1 RTX 3090 with 24,576 MiB, on-demand, $0.1951 for each hour with 40 GB of storage ($0.1840 for the GPU). A download costs $0.0013 for each GB.
+  CPU: Xeon E3-1245 V2 with 8 logical cores. Container memory limit: 32.3 GB. Driver: 595.91.07.
+  The contract was created at 19:41:14. The instance ran at 19:44:17. The job started at 19:44:55. Hard stop: 9 Dec 2026, 03:41:14 UTC.
+- The machine with the lower hourly price runs 4 seeds, as the offer rule requires.
+- Both machines differ from the machine of seeds 0 to 2 (EPYC 7352). The estimate of 3.7 hours uses the seed time of that machine. The seed time on the two new machines was not measured at the time of this record.
+- The watch units `organism-repro-watch-s7-9` and `organism-repro-watch-s3-6` on Contabo pull the outputs every 5 minutes. Each unit destroys its instance when the launcher ends and the final pull is verified, or at the hard stop.
+- Teardown: pending at the time of this record.
+
+---
+
 ## Baseline reproduction lease, 9 Dec 2026
 
 The times in this entry are UTC on 8 Dec 2026. That day is 9 Dec 2026 on the laptop clock.

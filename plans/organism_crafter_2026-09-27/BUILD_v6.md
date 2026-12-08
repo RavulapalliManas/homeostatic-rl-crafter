@@ -1,5 +1,10 @@
 # BUILD_v6: making the whole organism work, stage by stage
 
+Status, 9 Dec 2026: the project moved to the repository `homeostatic-rl-crafter`. Contabo is the host for code and CPU checks.
+AWS, `cpu-angad` and `t3-hub` are gone. The raw results of the earlier runs are not reachable.
+Section 13.7 records the decisions of 7 to 9 Dec and the protocol of the first run, the reproduction of one published 1M baseline.
+No GPU launch is authorized. A launch needs a Vast.ai quote and an explicit yes.
+
 Status, 7 Dec 2026: Manas recorded a new line, evolved meta-parameter schedules. Section 13 owns it.
 It is a plan only. No code, run or launch follows from it.
 
@@ -1173,3 +1178,65 @@ The runtime of one population on the organism track is not measured. Time one po
 - **Full Craftax.** The installed package contains it. The organism wrapper does not support it.
 - **Dreamer-type agent.** The repository holds a design note only (`DREAMERV3_HOMEOSTASIS.md`). Its runtime on Craftax is not measured.
 - **Prior work.** The citations in THEORY 10.1 and 10.10 that were named from memory need a `verified-research` pass.
+
+### 13.7 Amendment, 9 Dec 2026
+
+Manas gave these decisions in the chat of 7 to 9 Dec 2026.
+This section adds to sections 13.1 to 13.6. It does not delete them.
+
+| Item | Decision | Source |
+|---|---|---|
+| Step budget | 1M environment steps for each lifetime | Manas, that chat |
+| 10M steps | Confirmation runs only, after a 1M result exists | Proposed in that chat; Manas agreed |
+| Second task | Full Craftax | Manas, that chat |
+| First run | Reproduce one published 1M baseline before any new method | Manas, that chat |
+| Comparators | Every 1M comparison that the published tables list | Manas, that chat |
+| Repository | `RavulapalliManas/homeostatic-rl-crafter` | Manas, that chat |
+| Hosts | Contabo for code and CPU checks. Vast.ai for training, after a quote and an explicit yes | Manas, that chat; global compute rule |
+
+The comparator values are in `PROVENANCE.md`: the Dedieu tables, the ITC tables and the Craftax scoreboard, all read on 9 Dec.
+
+**Open decisions.** Each one needs an answer from Manas before the phase that uses it.
+
+- **Seeds.** Manas asked for at most 3 seeds for each arm. Rule 3 of this file asks for 20 seeds for a claim and 10 for a screen. The published baseline uses 10 seeds.
+  The published standard error of 1.11 score points over 10 seeds gives a seed SD of about 3.5 points.
+  With that SD, 3 seeds for each arm detect a difference of about 8.0 score points at 80% power. Ten seeds detect about 4.4 points. Both values use a two-sided 5% test and a normal approximation.
+  Recompute: `python3 -c "import math; sd=1.11*math.sqrt(10); print([round(2.8016*sd*math.sqrt(2/n), 1) for n in (3, 10, 20)])"`.
+  Proposal: 3 seeds for screening inside the search, and 10 seeds for the baseline and for each schedule that a report names.
+- **Lifetime.** Section 13.1 trains each lifetime from random initial weights. In that chat Manas proposed a genetic search that passes the end-of-cycle weights to the next generation.
+  With inherited weights, the fitness of a genome depends on its ancestors. The comparison with a fixed schedule at equal steps is then no longer direct.
+  Proposal: keep training from random weights as the primary design, and run inheritance as a separate, labelled arm.
+- **Learned process reward.** In that chat Manas proposed a dense reward from a contextual model that has its own policy, as in the math-proof project.
+  Three definitions are missing: the input of that model, the signal that trains it, and the choice that its policy makes.
+  No design work starts before Manas gives these definitions.
+
+**First run: reproduction of one published 1M baseline.** The package is `organism-crafter/scripts/baseline_repro/`.
+
+- Target: Dedieu et al. 2025, Table 1, "Our best MFRL". The published values are 55.49 ± 1.33 % reward and 16.77 ± 1.11 score, mean and standard error over 10 seeds.
+- Code: the pinned ITC code in a model-free configuration. A patch adds the learning-rate schedule of Dedieu Table 3 and a metrics file.
+- Rule: `pass_rule.json`, fixed on 8 Dec. With 10 finished seeds, the reward must be in [51.73, 59.25] and the score in [13.63, 19.91]. An amendment of 9 Dec added descriptive outputs only.
+- Order: the historical recipe (Craftax 1.4.5) first. The corrected-environment arm (Craftax 1.7.0, section 12.2) is a separate, labelled run.
+
+Limits of this run, stated before it starts:
+
+1. The run tests the ITC code. It does not test our trainer, and the schedule search will use our trainer. A later step must run the Dedieu recipe in our trainer and compare it with this run.
+2. The ITC code differs from the paper text in four places: the CNN normalization, the advantage recursion at an episode end, the hidden state at collection, and the parameter count (54,535,896 against 55.6 M). `run_repro.sh` lists them.
+   A REPRODUCED verdict shows that this code reaches the published values. It does not show that the two implementations are equal. A different verdict cannot name the cause.
+3. The paper does not state its metric windows. The rule uses the windows of the ITC paper: the return over the final 50,000 steps, and a cumulative score.
+4. The logger of Dedieu et al. is unknown. The ITC logger drops an achievement that first occurs on the terminal transition. The scorer reports the verdict for both counts. If the two verdicts differ, the result depends on the counting method.
+5. Three seeds cannot give a verdict. The rule returns INVALID below 10 seeds.
+
+One prior observation exists. The ITC authors reproduced the Dedieu model-based agent with this code (ITC Table 1).
+Their return is 0.72 points above the published value. Their score is 3.02 points below it.
+If the model-free mode has the same score difference, its score is 13.75. That value is 0.12 above the lower limit of the interval.
+
+If the verdict is not REPRODUCED, the follow-up arms are, in order of code-change size: the advantage recursion with the cut of the paper; batch normalization in the CNN; the burn-in at collection.
+Each arm changes one item and needs its own quote.
+
+**Prior work to check.** That chat named OPEN (Goldie et al., 2024) as a comparator. This amendment did not verify it from the primary source. The citations of THEORY 10.1 and 10.10 still need a `verified-research` pass.
+
+**Blockers of section 13.6, updated.**
+
+- Analysis host: resolved. Contabo runs the CPU checks. It has 8 cores, 23 GiB of RAM and no GPU.
+- Historical artifacts: not reachable. The AWS key is invalid, and `cpu-angad` and `t3-hub` do not answer (checked on 8 Dec 2026, 16:08 UTC). Phase 1 must run the fixed-temperature baseline again. The saved-weight evaluation of R3 is not possible.
+- Full Craftax, the Dreamer-type agent and the prior-work check: unchanged.

@@ -1,5 +1,8 @@
 {
   "fixed_on": "2026-12-08",
+  "amended_on": "2026-12-09",
+  "amendment": "Added the scorer statement, the native-count score, and the native-count verdict as descriptive outputs. The published values, intervals, windows, seeds, and verdicts did not change. No outcome data existed at the time of the amendment.",
+  "scorer": "The verdict uses the upstream ITC logger counts (ach_counts). The numbers of the ITC paper use that logger. The logger of Dedieu et al. is unknown, because we found no public code for it. The ITC logger drops an achievement that first occurs on the terminal transition; ach_counts_native keeps it. The report gives the score and the verdict for the native counts beside the primary verdict. If the two verdicts differ, the result depends on the counting method, and the report must say so.",
   "target": "Dedieu et al. 2025, 'Our best MFRL', Craftax-Classic pixels, 1M environment steps",
   "source": "https://arxiv.org/html/2502.01591 Table 1, row 'Our best MFRL'; Section 4: 'we report the mean and standard error over 10 seeds'",
   "n_seeds_required": 10,
@@ -31,7 +34,7 @@
   },
   "rules": [
     "No seed is dropped or replaced. A crashed seed is rerun with the same seed number and the crash is recorded.",
-    "Secondary metrics (cumulative reward, final-window score, arithmetic mean of success rates) are descriptive. They do not change the verdict.",
+    "Secondary metrics (cumulative reward, final-window score, arithmetic mean of success rates, score from the native episode-end counts) are descriptive. They do not change the verdict.",
     "A failed verdict is reported as a failure. The interval, the window, and the hyperparameters are not changed after the run."
   ]
 }

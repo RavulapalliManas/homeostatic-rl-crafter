@@ -16,6 +16,8 @@ from organism.train.itc_training import (ArtifactBudget, EpisodeMetrics, FrameTo
     learn_policy, lossless_half, main, reclaim_journal, run_training, save_journal_delta, wm_gradients)
 from organism.train.itc_world_model import PolicyBatch
 
+ITC_SOURCE = Path.home() / 'organism/upstream/itc'   # scripts/setup_test_sources.sh creates it
+
 
 def test_budget_remainder_is_explicit_and_requires_acknowledgement(tmp_path):
     plan = budget_plan(1000000, 48, 96)
@@ -43,7 +45,7 @@ def test_checkpoint_provenance_binds_the_run_before_any_weights_write(tmp_path):
 
 
 def test_actual_source_tokenizer_frame_mapping_and_ties():
-    path = Path('/mnt/data/organism-crafter/upstream/itc/crafter_and_craftax/nets/nnt.py')
+    path = ITC_SOURCE / 'crafter_and_craftax/nets/nnt.py'
     assert path.is_file(), "the pinned primary tokenizer source is required for this instrument"
     spec = importlib.util.spec_from_file_location('tiny_primary_nnt', path)
     module = importlib.util.module_from_spec(spec)
@@ -60,7 +62,7 @@ def test_actual_source_tokenizer_frame_mapping_and_ties():
 
 
 def test_frame_tokenizer_reuses_trace_without_caching_codebook_values(monkeypatch):
-    path = Path('/mnt/data/organism-crafter/upstream/itc/crafter_and_craftax/nets/nnt.py')
+    path = ITC_SOURCE / 'crafter_and_craftax/nets/nnt.py'
     spec = importlib.util.spec_from_file_location('tiny_primary_nnt_cache', path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -371,7 +373,7 @@ def test_driver_dry_run_and_cpu_guard_precede_trainer_construction(tmp_path, cap
 def test_primary_world_model_initialization_abstract_shapes_ignore_batch():
     from dataclasses import asdict
     from organism.train.itc_world_model import load_upstream
-    source = Path('/mnt/data/organism-crafter/upstream/itc')
+    source = ITC_SOURCE
     upstream = load_upstream(source)
     cfg = upstream.TrainConfig()
     parameters = asdict(cfg.wm_config.params)

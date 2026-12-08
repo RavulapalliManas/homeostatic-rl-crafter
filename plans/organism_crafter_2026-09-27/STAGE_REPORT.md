@@ -1,5 +1,141 @@
 # Stage report: organism-crafter
 
+## Repository move, AWS state and baseline package, 9 Dec 2026
+
+Manas asked for three things: a check that the work continues without AWS, a corrected baseline reproduction package, and a statement of the current state.
+The times in this entry are UTC on 8 Dec 2026. That day is 9 Dec 2026 on the laptop clock.
+No GPU run was started. This entry holds no training result and makes no benchmark claim.
+The check outputs are on the Contabo host under `~/organism/results/checks/`. They are not in the repository.
+
+### Repository and hosts
+
+- The code and these records are in the public repository `RavulapalliManas/homeostatic-rl-crafter`. Commit `c3c9b73` added them.
+- The public copy replaces one AWS account number, one security group ID, two instance IDs and three IP addresses with placeholders such as `<aws-account-id>`.
+- The working copy is on the Contabo host. That host has 8 cores, 23 GiB of RAM and no GPU. It runs the CPU checks.
+- The older copy under `Mantle_work/research/` on the laptop is stale.
+
+### AWS and the old hosts
+
+Checked at 16:08.
+
+- The AWS key on the laptop is invalid. The identity call returns `InvalidClientTokenId`.
+- `cpu-angad` and `t3-hub` do not answer. Each SSH connection times out.
+- The earlier results and weights were on S3 and on `cpu-angad` (`BUILD_v6.md` section 13.6). Neither location is reachable. The laptop holds no raw results of these runs.
+- 35 lines of the earlier entries in this report name `cpu-angad`, an S3 path or `/mnt/data`. Those locations are not reachable.
+  Recount: `awk '/^## Evolved meta-parameter schedules recorded/{p=1} p' STAGE_REPORT.md | grep -c -iE "cpu-angad|s3://|/mnt/data"`.
+- The RunPod volume was not inspected.
+
+Three things are blocked:
+
+1. A recount of the numbers in the earlier entries from raw data. Those numbers stay as recorded.
+2. A new score for the earlier logs with the corrected wrapper `organism/envs/itc.py`.
+3. The saved-weight evaluation of R3 (`BUILD_v6.md` section 13.6). Phase 1 must run the fixed-temperature baseline again.
+
+### Source inventory
+
+Counted at 16:24 over the 101 `.py` and `.sh` files of `organism-crafter/`, with `grep -rlE`.
+
+- 9 files match `s3://|aws s3|aws ec2|boto3|AWS_[A-Z]`. They are five run scripts and four analysis scripts in `scripts/`. They need the S3 bucket.
+- 3 files match `cpu-angad|t3-hub|/mnt/data`. Each match is in a comment or a docstring.
+- 22 files match `~/organism|HOME/organism|home\(\) */ *.organism|expanduser\(.~/organism`. They read `~/organism`, which exists on Contabo.
+- 28 files match one pattern or more.
+- 0 files of the package `organism/` match the first two patterns.
+
+### Code changes outside the baseline package
+
+- `tests/test_itc_training.py`: three `/mnt/data` paths now point to `~/organism/upstream/itc`.
+- `scripts/setup_test_sources.sh` is new. It fetches the pinned ITC and Crafter sources that the tests read. It uses no credentials.
+
+### Tests on Contabo
+
+The suite has 284 tests.
+
+- Part 1 completed 172 tests: 166 passed, 6 skipped, 0 failed. The operator stopped the unit at 16:15 to free the host for the smoke. Log: `full_suite_2026-12-08.log`.
+- Part 2 holds the other 112 tests. It started at 16:49. Its result is not in this entry.
+
+### ITC logger audit, repeated
+
+`scripts/audit_itc_contract.py` ran on Contabo against the pinned ITC source. Output: `itc_contract_2026-12-09.json`.
+The case is one achievement that first occurs on the terminal transition.
+The expected value is true. The logged value is false. The field `passes` is false.
+This repeats the earlier audit result on the new host.
+
+### Baseline package `scripts/baseline_repro/`
+
+Changes against the version of commit `c3c9b73`:
+
+- Each seed has a hard time limit, `MAX_SEED_SECONDS`, with a default of 5 hours. The committed version read the time only after seed 0, against a limit of 90 minutes.
+- The header gives 0.4 to 1.6 hours for each seed on one RTX 3090. This range is an estimate from published times. It is not a measurement. The committed version assumed 15 to 60 minutes and gave no source.
+- Each line of a metrics file holds the maximum resident set size of the process. Each rollout line also holds the total size of the live JAX arrays. The committed version recorded no host memory.
+- A sampler records the GPU memory every 30 seconds. The committed version read the GPU memory after the process ended.
+- The script reports an exit status of 137 before the time limit as a failure. It reports the same status at the time limit as the time limit.
+- The scorer gives a second verdict from the native achievement counts. `pass_rule.json` records this as a descriptive output. The intervals, seeds, windows and verdicts of the rule did not change.
+- The header names arXiv versions. The committed version named conference venues that were not verified.
+- The header requires 60 GB of host RAM and prefers 90 GB. The committed version required 32 GB from an estimate of 16 GB. The smoke below gives the reason.
+
+Checks:
+
+- `test_score.py` passes 8 of 8 tests.
+- `bash -n run_repro.sh` passes.
+- The patch applies to a fresh clone of the pin.
+- The seed loop of `run_repro.sh` passes 6 of 6 cases with stub commands.
+  The cases are two good seeds, a failed seed, the time limit, a kill before the limit, an existing output file, and a kill at the limit.
+- `run_repro.sh` as a whole has never run. Its package install and its GPU path are not checked.
+- 140 of the 141 pinned ITC requirements have a binary wheel for Python 3.10 and glibc 2.35. `gym==0.26.2` has a source distribution only.
+
+The pinned ITC code differs from the text of Dedieu et al. (arXiv 2502.01591v3) in four places. `PROVENANCE.md` holds the paper passages.
+
+| Item | Pinned ITC code | Paper text |
+|---|---|---|
+| CNN normalization | Group normalization with one channel for each group | Batch normalization (Appendix A.1.1) |
+| Advantage at an episode end | The recursion continues across the end. Only the terminal step is corrected | The recursion stops at the end (Appendix A.1.2) |
+| Hidden state at collection | It continues from the previous rollout | A burn-in over the last 5 observations refreshes it (Appendix A.3.1, Table 5) |
+| Agent parameters | 54,535,896 | 55.6 M (Table 1) |
+
+A REPRODUCED verdict shows that this code reaches the published values. It does not show that the two implementations are equal. A different verdict cannot name the cause.
+
+### CPU smoke of the patched training path
+
+The smoke applies the patch to a fresh clone, runs `train.py` with `mfrl_dedieu.yaml` on the CPU, and runs `score.py` on the output.
+It uses 8 environments and 8 training cycles (6,144 environment steps). The real run uses 48 environments and 217 cycles.
+The smoke is a software check. It is not a learning result.
+
+| Attempt | Memory limit | Result | Folder |
+|---|---|---|---|
+| 1 | 8 GiB | Failed. The OOM killer stopped the unit in cycle 2, 17.6 minutes after the start | `mfrl_smoke_2026-12-09/` |
+| 2 | 16 GiB | Passed. 8 of 8 cycles in 1,032 s, exit status 0 | `mfrl_smoke_2026-12-09_run2/` |
+| 3 | 16 GiB | Passed with the final patch. 8 of 8 cycles in 603 s, exit status 0 | `mfrl_smoke_2026-12-09_run3/` |
+
+Attempts 2 and 3 use the same seed. Their metrics lines are identical apart from the memory fields.
+The scorer read the output of both attempts. Its verdict is INVALID, as the rule requires for one seed.
+
+Memory in attempt 3, from `max_rss_kb` and `live_array_bytes` in `seed0.jsonl`:
+
+- The maximum resident set size rose from 7.46 GiB at cycle 2 to 8.89 GiB at cycle 8. The mean increase is 0.24 GiB for each cycle.
+- The live JAX arrays stayed at 0.97 GiB from cycle 2 to cycle 8.
+- The cause of the increase is not known. It is not in the live JAX arrays.
+- With the same increase over 217 cycles, the value reaches 58.8 GiB (63 GB). No check shows whether the increase continues or whether a GPU run has it.
+- The launch therefore needs an instance with 60 GB of RAM or more, and 90 GB is preferred. Read `max_rss_kb` after the first 10 cycles of the first seed. Stop the seed if the trend passes the RAM of the instance.
+
+Logger observation in attempts 2 and 3: the policy at the start of training finished 41 episodes.
+The ITC logger counted 118 achievement unlocks. The native Craftax counts gave 125.
+The 7 missing unlocks are 6 of `wake_up` and 1 of `place_table`.
+This agrees with the audit. It is not an estimate for a trained policy.
+
+### Vast.ai
+
+- At 16:26 the account showed 0 instances.
+- The entry of 17 Nov 2026 left the teardown of the feedback rental pending. This check does not show whether the results of that run were recovered.
+- No launch is authorized. A launch needs a quote and an explicit yes from Manas.
+
+### State
+
+- The completed tests, the ITC audit and the CPU smoke of the baseline package ran on Contabo without AWS.
+- The raw results and the saved weights of the earlier stages are not reachable.
+- The baseline reproduction has not run on a GPU. No phase of `BUILD_v6.md` section 13 has started.
+
+---
+
 ## Evolved meta-parameter schedules recorded, 7 Dec 2026
 
 Manas asked to record a plan for a search over the links between internal signals and meta-parameters.

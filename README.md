@@ -17,4 +17,6 @@ Status: draft 2, 9 Oct 2026. The numbers trace to the experiment stage report an
 
 Update, 8 Dec 2026: the code and the experiment records moved into this repository. `THEORY.md` section 10 and `BUILD_v6.md` section 13 hold a plan for evolved meta-parameter schedules. That plan has no code and no result yet. `THEORY.tex` and `THEORY.pdf` are still draft 2 and do not include section 10.
 
+Update, 9 Dec 2026: AWS and the earlier analysis host are gone, and the raw results of the earlier stages are not reachable. On a new host, run `organism-crafter/scripts/setup_test_sources.sh` before the tests. `organism-crafter/scripts/baseline_repro/` holds a package that reproduces one published baseline. It has not run on a GPU. The stage report entry of 9 Dec 2026 gives the details.
+
 Redaction, 8 Dec 2026: this public copy replaces one AWS account number, one security group ID, two instance IDs, and three IP addresses with placeholders such as `<aws-account-id>`. Scripts that name an S3 bucket do not run until you restore the bucket name. No result or number changed.

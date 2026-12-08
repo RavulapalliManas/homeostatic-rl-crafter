@@ -10,6 +10,12 @@ The patch adds two things and changes no default behaviour:
      lr * (1 - (count // (minibatches * epochs)) / n_rollouts).
   2. metrics_jsonl (default None). One JSON line for each rollout that ends an episode, plus a final
      "finished" line. The ITC code logs these values to Weights & Biases only; this run disables that service.
+     Every line holds max_rss_kb, the maximum resident set size of the process up to that line (Linux, kB).
+     A rollout line also holds live_array_bytes, the total size of the live JAX arrays at that time.
+     Each line holds two sets of achievement counts. ach_counts comes from the upstream logger, which is the
+     contract of the published ITC numbers. ach_counts_native comes from the Craftax episode-end info.
+     The upstream logger drops an achievement that first occurs on the terminal transition
+     (scripts/audit_itc_contract.py). The native counts measure how much that changes the score.
 
 Every replacement must match exactly once. A different upstream commit makes this script fail, not guess.
 Memory: reads two source files of about 60 kB. No JAX import.
@@ -46,7 +52,7 @@ def main(root):
 
     tr_path = root / "train.py"
     tr = tr_path.read_text()
-    tr = replace_once(tr, "import functools\n", "import functools\nimport json\n", "import json")
+    tr = replace_once(tr, "import functools\n", "import functools\nimport json\nimport resource\n", "imports")
     tr = replace_once(
         tr,
         "        tx = optax.chain(\n"
@@ -77,8 +83,13 @@ def main(root):
         "                    _f.write(json.dumps({\n"
         "                        \"step\": int(step),\n"
         "                        \"n_episodes\": int(num_episode_ends),\n"
+        "                        \"max_rss_kb\": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,\n"
+        "                        \"live_array_bytes\": int(sum(_a.nbytes for _a in jax.live_arrays())),\n"
         "                        \"return_sum\": float(avg_episode_returns * num_episode_ends),\n"
         "                        \"ach_counts\": [float(x) for x in (avg_episode_achievements * num_episode_ends)],\n"
+        "                        \"ach_counts_native\": [\n"
+        "                            float((info[f\"Achievements/{a.name.lower()}\"] * info[\"returned_episode\"]).sum()) / 100.0\n"
+        "                            for a in sorted(self.Achievement, key=lambda a: a.value)],\n"
         "                    }) + \"\\n\")\n",
         "jsonl rollout line")
     tr = replace_once(
@@ -92,6 +103,7 @@ def main(root):
         "            _f.write(json.dumps({\n"
         "                \"event\": \"finished\",\n"
         "                \"env_steps\": _step_size * len(range(_step_size, cfg.total_env_interactions, _step_size)),\n"
+        "                \"max_rss_kb\": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,\n"
         "            }) + \"\\n\")\n",
         "jsonl finished line")
 
@@ -99,7 +111,7 @@ def main(root):
         ast.parse(text, filename=name)      # syntax check only; nothing is imported or executed
     cfg_path.write_text(cfg)
     tr_path.write_text(tr)
-    print("patched configs.py and train.py (5 replacements, syntax check passed)")
+    print("patched configs.py and train.py (6 replacements, syntax check passed)")
 
 
 if __name__ == "__main__":

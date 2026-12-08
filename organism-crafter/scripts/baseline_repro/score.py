@@ -11,6 +11,12 @@ Formulas
 Input: one file seed<k>.jsonl for each seed. Each rollout line holds
   {"step": env steps at the end of the rollout, "n_episodes": int, "return_sum": float, "ach_counts": [22 floats]}
 and the last line is {"event": "finished", "env_steps": int}.
+A rollout line can also hold "ach_counts_native": [22 floats], the counts from the Craftax episode-end info.
+A line can also hold the memory fields max_rss_kb and live_array_bytes. The scorer does not read them.
+ach_counts is the upstream ITC logger. The numbers of the ITC paper use it, and it sets the verdict.
+The logger of Dedieu et al. is unknown, because we found no public code for it.
+When every line has the native counts, the report adds score_native, the count difference, and
+verdict_native_counts: the verdict that the same rule gives with the native score. All three are descriptive.
 
 Windows
   cumulative   : all episodes that end within the budget (the Crafter definition).
@@ -84,10 +90,10 @@ def load_seed(path):
     return rows, env_steps
 
 
-def aggregate(rows):
+def aggregate(rows, key="ach_counts"):
     n = sum(r["n_episodes"] for r in rows)
     ret = sum(r["return_sum"] for r in rows)
-    counts = [sum(r["ach_counts"][i] for r in rows) for i in range(N_ACHIEVEMENTS)]
+    counts = [sum(r[key][i] for r in rows) for i in range(N_ACHIEVEMENTS)]
     return n, ret, counts
 
 
@@ -101,6 +107,10 @@ def seed_metrics(rows, env_steps, final_window_steps):
         out[name] = dict(n_episodes=n, score=crafter_score(rates),
                          reward_pct_return=reward_pct_from_return(ret, n),
                          reward_pct_rates=reward_pct_from_rates(rates), success_rates=rates)
+        if all("ach_counts_native" in r for r in sel):
+            native = aggregate(sel, "ach_counts_native")[2]
+            out[name]["score_native"] = crafter_score(success_rates(native, n))
+            out[name]["native_minus_logger_unlocks"] = sum(native) - sum(counts)
     return out
 
 
@@ -143,7 +153,10 @@ def main():
 
     summary = {"n_seeds": len(vals), "per_seed": per_seed, "summary": {}}
     for win in ("cumulative", "final"):
-        for key in ("score", "reward_pct_return", "reward_pct_rates"):
+        keys = ["score", "reward_pct_return", "reward_pct_rates"]
+        if all("score_native" in v[win] for v in vals):
+            keys += ["score_native", "native_minus_logger_unlocks"]
+        for key in keys:
             m, se = mean_se([v[win][key] for v in vals])
             summary["summary"][f"{win}.{key}"] = {"mean": m, "standard_error": se}
     reward_mean = summary["summary"]["final.reward_pct_return"]["mean"]      # primary, pass_rule.json
@@ -153,6 +166,11 @@ def main():
                               published=rule["published"],
                               reward_interval=rule["primary_metrics"]["reward_pct"]["interval"],
                               score_interval=rule["primary_metrics"]["score"]["interval"])
+    if "cumulative.score_native" in summary["summary"]:
+        native_mean = summary["summary"]["cumulative.score_native"]["mean"]
+        summary["primary"]["score_native"] = native_mean
+        summary["primary"]["verdict_native_counts"] = verdict(
+            reward_mean, native_mean, len(vals), min(v["env_steps"] for v in vals), rule)[0]
     if args.out:
         json.dump(summary, open(args.out, "w"), indent=1)
     print(json.dumps({k: summary[k] for k in ("n_seeds", "summary", "primary")}, indent=1))

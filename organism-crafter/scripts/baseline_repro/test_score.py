@@ -7,6 +7,8 @@ Usage: python test_score.py
 import json
 import math
 import os
+import subprocess
+import sys
 import tempfile
 
 import score as sc
@@ -107,6 +109,52 @@ def test_end_to_end_windows():
             pass
         else:
             raise AssertionError("an unfinished run was scored")
+
+
+def test_native_counts():
+    # One rollout, 10 episodes. Upstream logger: achievements 0..10 in all 10 episodes, 11..21 in none.
+    #   score = sqrt(101) - 1 = 9.049876.
+    # Native counts: the same, plus achievement 11 in 1 episode (10%). That is one unlock on a terminal transition.
+    #   score = sqrt(101) * 11^(1/22) - 1.  11^(1/22) = exp(2.397895 / 22) = exp(0.108995) = 1.115157.
+    #   10.049876 * 1.115157 = 11.207190. Score = 10.207190.
+    logger = [10.0] * 11 + [0.0] * 11
+    native = [10.0] * 11 + [1.0] + [0.0] * 10
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, "seed0.jsonl")
+        write_seed(p, [dict(step=999936, n_episodes=10, return_sum=110.0, ach_counts=logger, ach_counts_native=native)])
+        m = sc.seed_metrics(*sc.load_seed(p), 50000)
+        assert close(m["cumulative"]["score"], 9.049876, 1e-5), m["cumulative"]["score"]
+        assert close(m["cumulative"]["score_native"], 10.207190, 1e-5), m["cumulative"]["score_native"]
+        assert close(m["cumulative"]["native_minus_logger_unlocks"], 1.0)
+        # A file without the native counts must not report a native score.
+        q = os.path.join(d, "seed1.jsonl")
+        write_seed(q, [dict(step=999936, n_episodes=10, return_sum=110.0, ach_counts=logger)])
+        assert "score_native" not in sc.seed_metrics(*sc.load_seed(q), 50000)["cumulative"]
+
+
+def test_native_verdict_beside_primary():
+    # 10 seeds, each with one rollout of 10 episodes and return sum 122: reward = 100 * 12.2 / 22 = 55.454545.
+    # Upstream logger: achievements 0..12 in all 10 episodes, 13..21 in none.
+    #   score = 101^(13/22) - 1 = exp(13/22 * 4.615121) - 1 = exp(2.727117) - 1 = 14.288741. Inside [13.63, 19.91].
+    # Native counts: the same, plus achievements 13..21 in 1 episode each (10%).
+    #   score = 101^(13/22) * 11^(9/22) - 1 = 15.288741 * 2.667008 - 1 = 39.775191. Outside the interval.
+    # The primary verdict is REPRODUCED. The verdict with the native counts is PARTIAL.
+    logger = [10.0] * 13 + [0.0] * 9
+    native = [10.0] * 13 + [1.0] * 9
+    with tempfile.TemporaryDirectory() as d:
+        for k in range(10):
+            write_seed(os.path.join(d, f"seed{k}.jsonl"), [dict(
+                step=999936, n_episodes=10, return_sum=122.0, ach_counts=logger, ach_counts_native=native)])
+        out = os.path.join(d, "result.json")
+        subprocess.run([sys.executable, os.path.join(HERE, "score.py"), "--runs", d,
+                        "--pass-rule", os.path.join(HERE, "pass_rule.json"), "--out", out],
+                       check=True, capture_output=True)
+        primary = json.load(open(out))["primary"]
+        assert close(primary["reward_pct"], 55.454545, 1e-5), primary["reward_pct"]
+        assert close(primary["score"], 14.288741, 1e-5), primary["score"]
+        assert close(primary["score_native"], 39.775191, 1e-5), primary["score_native"]
+        assert primary["verdict"] == "REPRODUCED", primary["verdict"]
+        assert primary["verdict_native_counts"] == "PARTIAL", primary["verdict_native_counts"]
 
 
 def test_mean_se():

@@ -1363,7 +1363,7 @@ The outputs are on Contabo in `~/organism/results/checks/drive_reward_checks_202
 - The trainer on a machine with 2 GPUs. The launcher gives each run one GPU, and the scorer rejects a run that reports more than one device.
 - Whether the CPU overhead of the body log is material. The four short runs shared the CPU with the dry run, so their times are not comparable.
 
-**Outcome.** Added at 22:55 UTC on 9 Dec 2026, after the run. The lines above are unchanged.
+**Outcome.** Added at 22:44 UTC on 9 Dec 2026, after the run. The lines above are unchanged.
 
 - Label: `NULL_DRIVE_FELL`. Drive minus Plain on the score: −0.24 points, 95% interval −2.74 to 2.26, p = 0.840, n = 10 + 10. The manipulation check passes.
 - `STAGE_REPORT.md`, entry "Drive-reward screen: result, 9 Dec 2026", holds the values, the secondary metrics and the second calculation.

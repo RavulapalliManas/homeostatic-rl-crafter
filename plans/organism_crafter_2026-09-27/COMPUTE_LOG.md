@@ -46,7 +46,7 @@ The times in this entry are UTC on 9 Dec 2026.
 
 **Checks before the launch.** `BUILD_v6.md` section 13.8, "Checks before the launch", holds the results. They ran on the Contabo CPU. No check ran on a GPU.
 
-**Launch.** Written at 22:55 with the result. The launch itself was at 05:15:49.
+**Launch.** Written at 22:44 with the result. The launch itself was at 05:15:49.
 
 - Code: commit `50f8966`. The push to the public repository was at 05:14:24, before the launch.
 - The quote named machine `140986`. The launch used machine `27657`, which passed the offer rule. The offer listing of 05:14:46 was not saved to a file. `offer_record.json` in the run folder holds the selected offer.
@@ -59,7 +59,7 @@ The times in this entry are UTC on 9 Dec 2026.
 - The watch unit `organism-drive-watch` on Contabo pulled the outputs every 5 minutes. Its rule: destroy the instance when the launcher ends and the final pull is verified, or at the hard stop.
 - At the launch, the account listed one more instance, id `64875533`, label `suw-pilot-1-try4`. This work did not create it and did not change it.
 
-**Result and teardown.** Added at 22:55. The lines above the launch record are unchanged.
+**Result and teardown.** Added at 22:44. The lines above the launch record are unchanged.
 
 - The launcher ended at 18:25:26 with exit code 0. Each of the 31 runs ran 999,936 steps and ended with exit code 0. Each run reports 1 device.
 - Launcher time: 47,271 s, which is 13.13 hours. The quote estimated 10.62 to 13.79 hours with 600 s for the teardown.

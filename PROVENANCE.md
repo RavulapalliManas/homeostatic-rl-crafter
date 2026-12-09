@@ -227,3 +227,34 @@ Require matched information, tuning, experience, policy-library acquisition, and
 If ordinary reward revaluation or generic feedback explains a gain, withdraw the body-specific interpretation.
 Positive confirmation plus an independent reconstruction and falsification attempt is required before promoting any remaining claim.
 Neither this search nor agreement among research agents guarantees novelty.
+
+## Homeostatic Crafter source reading, 9 Dec 2026
+
+The main session read these sources at 2026-12-09T03:46:35Z, before the drive-reward run of `BUILD_v6.md` section 13.8.
+The copies are on Contabo in `~/organism/results/checks/papers/homeostatic_crafter_2026-12-09/`. The sha256 values identify them.
+This reading adds to the row "Homeostatic body in Crafter with drive-reduction reward" of 15 Oct. It does not replace that row.
+
+| Source | Link | Location | Quote or value | sha256 of the copy |
+|---|---|---|---|---|
+| Environment code, `env.py` | https://raw.githubusercontent.com/ugo-nama-kun/homeostatic_crafter/main/homeostatic_crafter/env.py | Line 37 | `homeostatic=True,` (the default of the constructor) | `e434db00cc729be468dc44bcc70c54199c953e9be87d0b41f89ed75ed0d742bd` |
+| The same file | The same link | Lines 144 to 148 | `if self._homeostatic:` / `reward, intero_now = self.get_reward()` / `else:` / `_, intero_now = self.get_reward()` / `reward = (self._player.health - self._last_health) / 10  # original reward` | The same value |
+| The same file | The same link | Lines 158 to 159 | `if not self._homeostatic:` / `reward += 1.0  # original reward` | The same value |
+| The same file | The same link | Lines 182 to 188 | `r += constants.homeostasis['scale'][val] * (x[i] - constants.homeostasis['target'][val]) ** 2` over `['health', 'food', 'drink', 'energy']`, then `return drive(last_norm_intero) - drive(norm_intero), self._player.get_interoception()` | The same value |
+| Constants, `data.yaml` | https://raw.githubusercontent.com/ugo-nama-kun/homeostatic_crafter/main/homeostatic_crafter/data.yaml | Lines 58 to 59 | `scale: {health: 100, food: 50, drink: 50, energy: 50}` and `target: {health: 0.9, food: 0.8, drink: 0.8, energy: 0.5}` | `d10a811ea06aa8807a615704bb74519822da71571b609d98f025037ec90eb092` |
+| Project page | https://sites.google.com/view/movingsloth/projects/unexpected-capability-of-homeostasis-for-open-ended-learning | Visible text | "We used Asynchronous PPO to optimize the training for 5B steps, and obtained an agent that could survive for up to 10,000 steps (right panel, red lines), the maximum number of steps for Crafter." | `72c25ae64e4af4e7d9fc0913d77b2c01709248c89db3c10d5b96d61b0ff01052` |
+| The same page | The same link | Reference line | "Yoshida, N. & Kuniyoshi, Y. (2025) Unexpected Capability of Homeostasis for Open-ended Learning, 2025 IEEE International Conference on Development and Learning (ICDL) (accepted)" | The same value |
+| Repository history | https://api.github.com/repos/ugo-nama-kun/homeostatic_crafter/commits?per_page=1 | Newest commit | `ea058425301f`, committer date 2025-01-20T10:04:47Z | `7e57a63e2bdb07042cebc04c528b2e99dad50a858b4d86aff19b75f5a364ee24` |
+
+What the reading shows:
+
+- With the default `homeostatic=True`, their reward is the drive reduction alone. The game reward is paid only when `homeostatic` is false. The drive-reward run of section 13.8 adds a drive-reduction term to the game reward.
+- Their drive includes health, and its targets are 0.9, 0.8, 0.8 and 0.5 of the normalized value. The drive of section 13.8 excludes health and uses the full bar as the target.
+- A text extraction of the saved page (tags, scripts and styles removed; 3,323 characters) holds 0 matches for "score", "achievement", "seed" and "baseline", without regard to letter case.
+
+Limits of the reading:
+
+- The figures of the project page were not read. A Crafter score can be in a figure.
+- The paper was not read. The page gives a reference line and no link to a full text that this session opened.
+- The training repository `ugo-nama-kun/openended_homeostatic_rl` was not read.
+- The files were read from the `main` branch at the time above. No revision was pinned in the link. The newest commit at that time is in the table.
+- "Not found" in section 13.8 means not found in these three sources. It is not a statement about the paper.

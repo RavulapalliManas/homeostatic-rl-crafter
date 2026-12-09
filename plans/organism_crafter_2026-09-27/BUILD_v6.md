@@ -1240,3 +1240,125 @@ Each arm changes one item and needs its own quote.
 - Analysis host: resolved. Contabo runs the CPU checks. It has 8 cores, 23 GiB of RAM and no GPU.
 - Historical artifacts: not reachable. The AWS key is invalid, and `cpu-angad` and `t3-hub` do not answer (checked on 8 Dec 2026, 16:08 UTC). Phase 1 must run the fixed-temperature baseline again. The saved-weight evaluation of R3 is not possible.
 - Full Craftax, the Dreamer-type agent and the prior-work check: unchanged.
+
+### 13.8 Drive-reduction reward in the reproduced baseline, 9 Dec 2026
+
+Manas asked for the homeostatic work to run beside the reproduced baseline on two rented GPUs. Manas approved this run in the chat of 9 Dec 2026.
+This section is the protocol record. It was written before the launch.
+The machine-readable protocol is `organism-crafter/scripts/drive_reward/protocol.json`. If this section and that file differ, the file governs.
+This run is a screen under rule 3 of this file: 10 seeds for each arm. A screen picks a candidate and does not support a claim.
+
+| Field | Value |
+|---|---|
+| Experiment | `drive_reward_itc_mfrl` |
+| Question | Does a drive-reduction reward on food, drink and energy change the Crafter score of the reproduced model-free baseline at 1M environment steps? |
+| Owner | Manas |
+| Code | The pinned ITC code and the configuration of the baseline reproduction (`organism-crafter/scripts/baseline_repro/`), with a second patch, `organism-crafter/scripts/drive_reward/apply_drive_patch.py`. One item differs between the arms: the reward that the learner receives |
+| Reward | Training reward = game reward + w × [D(b_t) − D(b_{t+1})]. D(b) = Σ (1 − b_k / 9)² over food, drink and energy. w = 1. The term is 0 on the last step of a life. Health is not in D: the game reward already pays 0.1 for each health point |
+| Arms | Plain: no term. Drive: the term of the agent's own body. Yoked: the term of the neighbor environment, which does not depend on the agent's actions in its own environment |
+| Seeds | 10 to 19 in each arm. The baseline reproduction used seeds 0 to 9 |
+| Replay | One more run of the Plain arm on seed 0. It is descriptive and enters no test |
+| Primary metric | Crafter score over all training episodes of a seed, from the upstream logger counts. This is the score of the baseline verdict |
+| Primary contrast | Drive minus Plain. Welch t-test, two-sided, α = 0.05 |
+| Manipulation check | Mean drive over the steps at life ages 100 to 199, Drive minus Plain. It passes when the difference is below 0 with p < 0.05 |
+| Metrics | Every metric uses the game reward only. The added term enters no logged return |
+| Selection rule | None. No seed is dropped or replaced. A crashed seed is rerun with the same seed number, and the crash is recorded |
+| Data | Each run writes a metrics file in the baseline format and a body file with one line for each rollout |
+| Scorer | `organism-crafter/scripts/drive_reward/score_arms.py`. It imports the scorer of the baseline reproduction |
+| Resource limits | `COMPUTE_LOG.md`, entry "Drive-reward lease, 9 Dec 2026" |
+
+**Why this learner.** Our PPO trainer scores 5.89 ± 0.51 on the unmodified game (10 seeds; `STAGE_REPORT.md`, "Final control"; the raw files are not reachable).
+The reproduced baseline scores 16.13 ± 0.61 (10 seeds; `~/organism/results/baseline_repro_2026-12-09_all10/result.json` on Contabo).
+A body reward that is tested in the weaker trainer cannot be compared with a published number. The term therefore goes into the reproduced code.
+
+**Labels.** `score_arms.py` returns exactly one. `protocol.json` holds the full text.
+
+| Label | Condition | What it changes |
+|---|---|---|
+| `INVALID` | An arm does not have 10 valid seeds | No result. The missing seeds are rerun |
+| `HARM` | Score, Drive minus Plain: below 0, p < 0.05 | The term lowers the score in this learner at this weight |
+| `GAIN_SUPPORTED` | Score, Drive minus Plain: above 0, p < 0.05. Score, Drive minus Yoked: above 0, p < 0.05. Score over the 18 achievements that are not need achievements, Drive minus Plain: above 0 | The term is a candidate. A confirmation with 20 new seeds for each arm is registered before it runs. Only that run can support a claim |
+| `GAIN_NOT_SEPARATED` | The first condition of `GAIN_SUPPORTED` holds and one of the two others fails | The gain is not specific to the body signal, or it is in the four need achievements only. No statement about a body-specific effect follows |
+| `NULL_DRIVE_FELL` | Score, Drive minus Plain: p ≥ 0.05. The manipulation check passes | The agent lowered its drive and the score did not change by a detectable amount. This form of the reward stops at this weight |
+| `NO_CONCLUSION` | Score, Drive minus Plain: p ≥ 0.05. The manipulation check fails | The term did not lower the drive, so the run does not test the hypothesis |
+
+**Alternative explanations and their controls.**
+
+1. An added reward stream of any content changes learning. Control: the Yoked arm.
+   Limit: the Yoked stream comes from the Yoked agent's own policy in the neighbor environment. Its distribution is not forced to equal the stream of the Drive arm. The scorer reports the mean and the SD of the added term in each arm.
+2. The term pays directly for the behaviors of 4 of the 22 achievements: eat a cow, drink, eat a plant, and sleep (the achievement `WAKE_UP`). A gain in the 22-achievement score can come from those 4 alone. Control: the score over the 18 other achievements.
+3. A change in life length changes the number of episodes and the time that each episode has for achievements. Control: the scorer reports the life length and the episode count of each arm.
+4. The bars are full at the start of every life, so the mean drive over all steps rises with the life length. Control: the manipulation check compares the drive at equal life ages.
+   Limit: the lives that reach age 100 are a selected set in each arm.
+5. The machine and the date differ from the baseline runs. Control: the Plain arm runs on the same machine at the same time as the other arms. The comparison of the Plain arm with the 10 stored baseline seeds is descriptive.
+
+**Properties of the term.**
+
+- A refill of one empty bar to full pays 1 in total, the pay of one achievement. One point of refill from an empty bar pays 17/81 = 0.21. One point of loss from a full bar costs 1/81 = 0.012.
+- Over one life, the undiscounted sum of the term equals −D of the state before the last step. Test 6 of `test_drive_reward.py` checks this on the real environment.
+- `THEORY.md` section 4.3 gives the split of a drive-reduction reward under a discount γ. With the γ = 0.925 of this configuration, the term equals a potential-shaping term minus 0.075 × D(b_{t+1}) for each step.
+
+**Design inputs.** The logs of the 10 baseline seeds shaped this design. They are exploratory. No outcome of an arm of this run existed when the protocol was fixed.
+
+- In the final 50,000 steps, a baseline life lasts 241.67 ± 3.34 steps (n = 10 seeds).
+- In that window, the baseline agent eats a cow in 93.03 ± 0.62 % of its lives and drinks in 56.74 ± 4.01 % (range over seeds: 39.19 to 75.73). It eats a plant in 0.00 %.
+- Source: `~/organism/results/checks/homeostatic_design_inputs_2026-12-09/baseline_need_stats.json` on Contabo, written by `baseline_need_stats.py` in that folder.
+- Power: with the between-seed SD of 1.935 of the baseline score, 10 seeds against 10 detect a difference of 2.58 score points at 80% power (Welch, two-sided 5%, Monte Carlo with 400,000 draws; `power.json` in that folder). The SD of a new arm is unknown.
+
+**Changes after the approval.** Manas approved the design in the chat before these five changes. None of them changes the arms, the seeds, the reward, the primary metric or the cost.
+
+1. The manipulation check uses the drive at life ages 100 to 199. The approved text named the mean drive over all steps. Reason: alternative 4 above.
+2. The approved text said that the Yoked term has the same distribution as the Drive term. That statement was too strong. See the limit of alternative 1.
+3. The replay run is not expected to repeat the stored seed 0 exactly. The run does not set deterministic GPU operations, to match the baseline runs.
+4. The body log has its own file with one line for each rollout. The upstream logger writes a line only for a rollout in which a life ends. A body log in that line would drop the rollouts with no life end, which are the rollouts with the longest lives.
+5. The last line of the metrics file records the number of GPUs that the run saw, and the scorer rejects a run that saw more than one. The upstream trainer takes a multi-GPU path when it sees 2 GPUs. The baseline runs did not use that path.
+
+**Closest prior work.** Yoshida and Kuniyoshi own the homeostatic agent on Crafter with a drive-reduction reward (`PROVENANCE.md` at the repository root, entries of 15 Oct and 9 Dec 2026).
+By default, their environment pays the drive reduction on health, food, drink and energy in place of the game reward. Their project page reports 5B training steps and survival for up to 10,000 steps.
+Not found in the visible text of their project page or in their environment code on 9 Dec 2026: an arm with the game reward plus the term, a yoked control, a Crafter score, and a result at 1M steps. The figures of the page, the paper and the training repository were not read.
+This run makes no novelty claim. A `verified-research` pass is necessary before any external statement.
+
+**Limits, stated before the run.**
+
+1. The run tests one weight, one form of the drive, one learner, one step budget and Craftax-Classic 1.4.5.
+2. Ten seeds for each arm are a screen. No label of this run supports a claim.
+3. A null result does not exclude a difference below 2.58 score points.
+4. The pixel observation shows the four body numbers in every arm. The run does not test what the agent can observe.
+5. The Yoked limit of alternative 1 holds.
+6. Limits 1 to 4 of the baseline reproduction in section 13.7 hold for all arms.
+
+**Checks before the launch.** All checks ran on the Contabo CPU on 9 Dec 2026 UTC. No check ran on a GPU.
+The outputs are on Contabo in `~/organism/results/checks/drive_reward_checks_2026-12-09/`. Attempt 2 is the passing attempt (04:06 to 05:11 UTC).
+
+1. Reward module, `test_drive_reward.py`: 8 of 8 tests passed (`test_drive_reward.log`). Each expected value was computed by hand.
+   Tests 6 and 7 use the real environment. In test 6, an agent that does nothing for 100 steps has the bars 6, 5 and 6, and the sum of the term is −34/81.
+   In test 7, the last step of a life pays 0. Without that rule, the reset would pay 149/81.
+2. Scorer, `test_score_arms.py`: 7 of 7 tests passed (`test_score_arms.log`). Inputs with a chosen answer give each of the six labels. Test 5 holds the inputs that the scorer must reject.
+3. Patched trainer, four short runs of `train.py` with one seed, 8 environments and 4 rollouts of 768 steps: the baseline code, and the patched code in the modes plain, own and yoked.
+   `compare_smoke.py` passed 8 of 8 checks (`compare.json`).
+   - Plain equals the baseline code on every key of every metrics line, without the two memory keys. The patch does not change a run with no term.
+   - Own and Yoked differ from Plain in rollouts 3 and 4, and Own differs from Yoked in those rollouts. The term reaches the learner, and the Yoked term is not the Own term.
+   - The body lines of rollout 2 are equal in the three modes. The cause was not tested. Rollout 2 follows the first policy update.
+   - The sum of the added term is 0 in Plain. It equals the sum of the own term in Own (exact) and in Yoked (gap 5.6e-17 at most).
+   - Each body file holds one line for each rollout. The ended lives of each rollout are equal in the body file and the metrics file.
+   - Each run reports 1 device. Peak host memory: 8.02 to 9.02 GiB (`max_rss_kb` of the four finished lines).
+   - Longest body line: 787 bytes. A full run writes 217 lines, which is under 1 MB for each run.
+4. Launcher, `run_arms.sh` with stand-ins for the GPU tools, the package installer and `train.py`: `dryrun_check.py` passed 9 of 9 checks (`dryrun/dryrun_check.json`).
+   The dry run clones the pinned code from GitHub, applies both patches, runs the three self-tests, and runs 31 stand-in jobs in two queues.
+   One stand-in job fails on purpose. The launcher records it, renames its two files, ends with exit code 6, and the scorer returns `INVALID`.
+
+**Failures that the checks found.** Each one was found before the launch.
+
+1. The flag `--drive_mode=off` stopped the plain run of attempt 1 at its start (exit code 1 after 32 s). `train.py` reads each flag value as YAML, and YAML reads `off` as the boolean `False`.
+   On the instance, this failure stops the 10 Plain runs and the replay. Fix: the mode name is `plain`. Test 8 of `test_drive_reward.py` reads the flags of each arm with the parser of `train.py`.
+   The dry run of attempt 1 passed 9 of 9 checks with this failure present, because its stand-in for `train.py` does not use that parser. The record is in `attempt1_failed/`.
+2. The upstream logger writes a metrics line only for a rollout in which a life ends. A body log in that line drops the other rollouts. Fix: change 4 above.
+3. The first version of test 6 expected that no idle life ends in 100 steps. A zombie ended the life in 3 of 8 environments. The test now handles an ended life. Its known answer, −34/81, did not change.
+4. The first self-check of `power.py` tested the wrong property. It was replaced before the power value was used.
+
+**Not checked before the launch.**
+
+- No run of the patched code on a GPU. The run time of one seed with the patch is not measured.
+- The speed of two runs at the same time on one host.
+- The trainer on a machine with 2 GPUs. The launcher gives each run one GPU, and the scorer rejects a run that reports more than one device.
+- Whether the CPU overhead of the body log is material. The four short runs shared the CPU with the dry run, so their times are not comparable.

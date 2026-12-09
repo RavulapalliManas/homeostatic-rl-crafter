@@ -1,5 +1,53 @@
 # Compute log: organism-crafter
 
+## Drive-reward lease, 9 Dec 2026
+
+The times in this entry are UTC on 9 Dec 2026.
+
+**Record before the launch.**
+
+| Field | Value |
+|---|---|
+| Experiment | `drive_reward_itc_mfrl`. Protocol: `BUILD_v6.md` section 13.8 and `organism-crafter/scripts/drive_reward/protocol.json` |
+| Runs | `drive_reward_2026-12-09`: 31 runs on one instance. Plain, Drive and Yoked on seeds 10 to 19, and one replay of the Plain arm on seed 0 |
+| Question | Does a drive-reduction reward on food, drink and energy change the Crafter score of the reproduced model-free baseline at 1M environment steps? |
+| Owner | Manas |
+| Comparison | Drive minus Plain on the cumulative Crafter score (primary). Drive minus Yoked and the manipulation check decide the label. Section 13.8 holds the label rules |
+| Baseline | The Plain arm of this run. The 10 stored seeds of the baseline reproduction (16.13 ± 0.61 score) are a descriptive reference |
+| Selection rule | None. No seed is dropped or replaced. A crashed seed is rerun with the same seed number, and the crash is recorded |
+| Code | The repository commit that adds this entry. The launch record below names its hash. The instance clones the public repository at that commit |
+| Command | `CONFIRM_LAUNCH=yes bash organism-crafter/scripts/drive_reward/run_arms.sh /workspace/drive_out` |
+| Queues | Two queues, one for each GPU. Each run sees one GPU through `CUDA_VISIBLE_DEVICES`. Each queue holds 5 Plain, 5 Drive and 5 Yoked runs. The second queue ends with the replay |
+| Image | `nvidia/cuda:12.8.1-base-ubuntu22.04` |
+| Offer rule | 2 RTX 3090 on one machine, on-demand, verified, reliability above 0.98, 32 GB of RAM or more, 8 CPU cores or more, 60 GB of disk, at most $0.42 for each hour, not in China. `launch_drive.sh` takes a machine id and refuses an offer that fails the rule |
+| Reason for "not in China" | An assumed risk for the access to GitHub and PyPI. The risk was not tested |
+| Memory | Measured in the 10 baseline seeds: GPU 16,753 MiB at most for one run on a 24,576 MiB card; host RAM 5.34 GiB at most for one run. Two runs at a time need 10.7 GiB of host RAM. The instance must have 32 GB of RAM or more. The patch adds body arrays of 48 × 96 values for each rollout, which is under 1 MB |
+| Disk | 60 GB. The run writes no checkpoints |
+| Outputs | Metrics files, body files, logs, a GPU memory trace, timing files and `result.json`. They go to Contabo, `~/organism/results/drive_reward_2026-12-09/`. Nothing goes to the RunPod volume. Nothing on the instance is kept after the destroy request |
+| Time limits | 7,200 s for each run, in the script. For the lease: 18 hours after the creation, or the time at which the cost reaches $7.02, whichever is earlier, minus 10 minutes. The watch unit on Contabo holds this limit |
+| Pricing type | On-demand. The run writes no checkpoint, so an interruptible instance cannot resume a seed |
+| Credentials on the instance | None. The instance clones the public repository. Contabo holds one SSH key for this lease |
+
+**Quote and approval.**
+
+- Quote at about 03:01 (the time of `quote.json`): one instance with 2 RTX 3090, on-demand, $0.39 for each hour, 31 runs.
+- Estimate: 10.62 to 13.79 hours of wall-clock time. The estimate uses the range of the 10 baseline seed times (2,338 to 2,993 s) for the 16 runs of the longer queue, a setup time of 209 to 1,144 s and 600 s for the teardown. Source: `~/organism/results/checks/homeostatic_design_inputs_2026-12-09/quote.json` on Contabo, written by `quote.py` in that folder.
+- Quoted: 14 hours and $5.46. Hard stop: 18 hours and $7.02.
+- Price rule of the quote: no launch above $0.42 for each hour. A higher price needs a new quote.
+- Manas approved the option "3 arms x 10 seeds" in the chat between 03:01 and 03:05.
+- The other options were 2 arms with 10 seeds (10 hours, $3.90) and 3 arms with 3 seeds (5 hours, $1.95).
+- The speed of two runs at the same time on one host was not measured. The estimate assumes the speed of one run.
+- The run time of a seed with the patch was not measured on a GPU before the launch. If a run takes more than about 3,900 s, the 16 runs of the longer queue pass the hard stop, and the lease needs a new quote.
+
+**Account key removed before the launch.**
+
+- The Vast.ai account held an SSH key of the evicted host `cpu-angad` (key id `1816002`). Each new instance accepts every account key.
+- Manas approved the removal in that chat. The key was deleted at 03:05:32. After the deletion, the account lists 1 key (id `1653035`).
+
+**Checks before the launch.** `BUILD_v6.md` section 13.8, "Checks before the launch", holds the results. They ran on the Contabo CPU. No check ran on a GPU.
+
+**Launch.** Pending at the time of this record.
+
 ## Baseline reproduction leases for seeds 3 to 9, 9 Dec 2026
 
 The times in this entry are UTC on 8 Dec 2026. That day is 9 Dec 2026 on the laptop clock.

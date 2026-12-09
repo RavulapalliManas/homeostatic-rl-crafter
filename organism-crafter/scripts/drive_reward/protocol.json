@@ -1,0 +1,83 @@
+{
+  "fixed_on": "2026-12-09",
+  "status": "Fixed before any run of this experiment. No outcome data of an arm existed at that time. The 10 baseline seeds of 8 Dec 2026 existed, and their logs shaped the design (BUILD_v6.md section 13.8).",
+  "question": "Does a drive-reduction reward on food, drink and energy change the Crafter score of the reproduced model-free baseline at 1M environment steps?",
+  "approval": "Manas approved the design, the size and the quote in the chat of 9 Dec 2026: 3 arms x 10 seeds and one replay run.",
+  "code": {
+    "upstream": "github.com/snu-mllab/Identifiable-Token-Correspondence, commit 4dfa22a770bfca8871ca77144c98adf8d372b79e, folder crafter_and_craftax",
+    "patches": ["../baseline_repro/apply_mfrl_patch.py", "apply_drive_patch.py"],
+    "config": "../baseline_repro/mfrl_dedieu.yaml",
+    "environment": "craftax 1.4.5, Craftax-Classic-Pixels-v1"
+  },
+  "reward": {
+    "drive": "D(b) = sum over food, drink, energy of (1 - b_k / 9)^2, with b_k the bar value from 0 to 9",
+    "own_term": "D(b_t) - D(b_{t+1}) inside a life; 0 on the last step of a life",
+    "training_reward": "game reward + drive_weight * term. The term is the own term (mode own), the own term of the neighbor environment (mode yoked), or nothing (mode plain).",
+    "weight_basis": "With weight 1 the refill of one empty bar pays 1, the pay of one achievement. The run tests this one weight.",
+    "metrics_use": "Every metric uses the game reward only. The added term never enters a logged return."
+  },
+  "arms": {
+    "plain": {"drive_mode": "plain", "drive_weight": 0.0},
+    "drive": {"drive_mode": "own", "drive_weight": 1.0},
+    "yoked": {"drive_mode": "yoked", "drive_weight": 1.0}
+  },
+  "seeds": [10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+  "replay": {
+    "arm": "plain",
+    "seed": 0,
+    "purpose": "Descriptive. It shows how far a second run of baseline seed 0, on another machine and with the new logging code, is from the stored log of 8 Dec 2026. The run does not set deterministic GPU operations, so an exact repeat is not expected. The replay does not enter a test or a label."
+  },
+  "files": {
+    "metrics": "metrics/<arm>/seed<k>.jsonl: the log format of the baseline run. One line for each rollout in which a life ends, and a last 'finished' line with the step count, the mode, the weight and the number of devices.",
+    "body": "body/<arm>/seed<k>.jsonl: one line for each rollout, with the sums of drive_reward.rollout_stats. Every body metric comes from this file, so a rollout with no life end is not lost."
+  },
+  "n_seeds_required": 10,
+  "min_env_steps_per_seed": 999936,
+  "steps_per_rollout": 4608,
+  "body_lines_required": 217,
+  "final_window_steps": 50000,
+  "alpha": 0.05,
+  "test": "Welch t-test, two-sided, on the per-seed values of two arms",
+  "need_achievements": {"EAT_COW": 2, "COLLECT_DRINK": 4, "EAT_PLANT": 11, "WAKE_UP": 15},
+  "age_edges": [0, 50, 100, 150, 200, 300, 500],
+  "manipulation_age_bins": [2, 3],
+  "primary": {
+    "metric": "score",
+    "definition": "Crafter score over all training episodes of a seed, upstream logger counts, computed by ../baseline_repro/score.py (cumulative.score)",
+    "contrast": "drive minus plain"
+  },
+  "manipulation_check": {
+    "metric": "drive_age_100_199",
+    "definition": "Mean drive over the training steps at life ages 100 to 199 (steps since the start of the life), all rollouts of a seed",
+    "contrast": "drive minus plain",
+    "passes_when": "the difference is below 0 and the Welch p-value is below alpha",
+    "reason": "Bars are full at the start of every life, so the mean drive over all steps rises with the life length. The comparison at one life age does not have that artifact. Limit: the lives that reach age 100 are a selected set in each arm."
+  },
+  "controls": {
+    "score18": "Crafter-score formula over the 18 achievements that are not need achievements. The term pays for eating, drinking and sleeping, so a gain in the 22-achievement score can come from those 4 achievements alone.",
+    "yoked": "An added reward stream of the same form with no link to the agent's own body. Limit: the stream comes from the Yoked agent's own policy in the neighbor environment, so its distribution is not forced to equal the stream of the Drive arm. The report gives the mean and the SD of the added term in each arm.",
+    "restarts": "Life length and episode count in each arm. Shorter lives give more episodes."
+  },
+  "labels": {
+    "INVALID": "An arm does not have exactly 10 finished seeds; a seed has fewer steps than min_env_steps_per_seed; the body file of a seed does not hold one valid line for each of the 217 rollouts; the two files of a seed disagree on the number of ended lives of a rollout; a run saw more than one GPU; or the mode and weight in a seed file differ from its arm.",
+    "HARM": "score: drive minus plain is below 0 and p < alpha.",
+    "GAIN_SUPPORTED": "score: drive minus plain is above 0 and p < alpha; AND score: drive minus yoked is above 0 and p < alpha; AND score18: drive minus plain is above 0. Next step: a registered confirmation with 20 new seeds for each arm.",
+    "GAIN_NOT_SEPARATED": "score: drive minus plain is above 0 and p < alpha, and one of the two other conditions of GAIN_SUPPORTED fails. The report names the failed condition.",
+    "NULL_DRIVE_FELL": "score: drive minus plain has p >= alpha, and the manipulation check passes. The agent lowered its drive and the score did not change by a detectable amount. Stop this form of the reward at this weight.",
+    "NO_CONCLUSION": "score: drive minus plain has p >= alpha, and the manipulation check fails. The agent did not lower its drive, so the run does not test the hypothesis."
+  },
+  "secondary": [
+    "reward_pct (final 50,000 steps, game reward)", "score_native", "score18", "final_score", "life_length",
+    "final_life_length", "n_episodes", "drive_all_steps", "empty_bar_share", "sleeping_share",
+    "end_empty_bar_share", "need achievement success rates", "added-term mean and SD for each step",
+    "contrasts yoked minus plain and drive minus yoked on every metric"
+  ],
+  "power": "10 seeds against 10 detect a score difference of 2.58 points or more at 80% power, with the between-seed SD of 1.935 of the 10 baseline seeds (results/checks/homeostatic_design_inputs_2026-12-09/power.json on Contabo). The SD of a new arm is unknown.",
+  "rules": [
+    "No seed is dropped or replaced. A crashed seed is rerun with the same seed number, and the crash is recorded.",
+    "One primary test. Every other number is descriptive and is reported with its interval.",
+    "A label is reported as computed. The metric, the windows, the weight and the arms are not changed after the run.",
+    "The Plain arm is compared with the 10 stored baseline seeds as a descriptive consistency check. A difference is reported and does not change a label.",
+    "A result of this run is exploratory for every question other than the primary contrast."
+  ]
+}

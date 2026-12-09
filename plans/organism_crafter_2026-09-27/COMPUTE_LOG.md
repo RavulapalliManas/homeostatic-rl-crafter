@@ -46,7 +46,52 @@ The times in this entry are UTC on 9 Dec 2026.
 
 **Checks before the launch.** `BUILD_v6.md` section 13.8, "Checks before the launch", holds the results. They ran on the Contabo CPU. No check ran on a GPU.
 
-**Launch.** Pending at the time of this record.
+**Launch.** Written at 22:55 with the result. The launch itself was at 05:15:49.
+
+- Code: commit `50f8966`. The push to the public repository was at 05:14:24, before the launch.
+- The quote named machine `140986`. The launch used machine `27657`, which passed the offer rule. The offer listing of 05:14:46 was not saved to a file. `offer_record.json` in the run folder holds the selected offer.
+- A dry run of `launch_drive.sh` for machine `27657` passed at 05:15:33.
+- Contract `64877415` on machine `27657`, Oman. 2 RTX 3090 with 24,576 MiB each, on-demand, $0.3687 for each hour with 60 GB of storage ($0.3520 for the GPUs). A download or an upload costs $0.0521 for each GB.
+  CPU: EPYC 7352. The container sees 96 cores. Container memory limit: 562.2 GB. Driver: 580.126.09.
+  The contract was created at 05:15:49. The instance ran at 05:16:18. The job started at 05:17:35.
+- The price is below the $0.39 of the quote and below the price rule of $0.42.
+- Hard stop: 23:05:49, which is 64,200 s after the creation and $6.57 at this hourly price.
+- The watch unit `organism-drive-watch` on Contabo pulled the outputs every 5 minutes. Its rule: destroy the instance when the launcher ends and the final pull is verified, or at the hard stop.
+- At the launch, the account listed one more instance, id `64875533`, label `suw-pilot-1-try4`. This work did not create it and did not change it.
+
+**Result and teardown.** Added at 22:55. The lines above the launch record are unchanged.
+
+- The launcher ended at 18:25:26 with exit code 0. Each of the 31 runs ran 999,936 steps and ended with exit code 0. Each run reports 1 device.
+- Launcher time: 47,271 s, which is 13.13 hours. The quote estimated 10.62 to 13.79 hours with 600 s for the teardown.
+- Setup time: 1,231 s. This value is the launcher time minus the 46,040 s of the longer queue. The estimate assumed 209 to 1,144 s.
+- Run times: 2,787 s to 3,222 s for the 31 runs, median 2,890 s. Source: `timing_gpu0.txt` and `timing_gpu1.txt`. The queue of GPU 0 held 15 runs and 44,972 s. The queue of GPU 1 held 16 runs and 46,040 s.
+  The 3 baseline seeds on a machine with the same CPU model took 2,853 s to 2,993 s with one run at a time (entry below).
+- GPU memory: 16,744 MiB at most in the 3,070 samples of `gpu_memory_trace.csv`, for each card.
+- Host RAM: the maximum resident set size of a run was 4.96 GiB to 5.16 GiB over the 31 runs.
+
+Failure of the watch unit:
+
+- From 10:56:01, each SSH connection from Contabo to the stored address of the instance timed out. The last good pull was at 10:50:21. 123 polls in a row failed.
+- The watch unit holds the address of the launch. It does not read the provider's record again.
+- At 22:30, the provider's record of contract `64877415` held a different public address and the same SSH port. The ed25519 host key at the new address equals the key that Contabo stored at the launch. The cause of the address change was not tested.
+- The instance stayed up with no job from 18:25:26 to the destroy request at 22:33:39. That is 4.14 idle hours and $1.53 at the hourly price.
+- At the last good pull, Contabo held the complete outputs of 12 of the 31 runs. The outputs of the other 19 runs were on the instance only. The hard stop at 23:05:49 destroys the instance without a verified pull. The operator found the problem 35 minutes before that time.
+- 4 more pulls failed while the instance answered (07:51:03, 08:37:04, 08:42:10 and 08:57:28). The next pull passed in each case. The cause was not tested.
+- Required change before the next lease: the watch script reads the address from the provider's record at each poll.
+
+Recovery and teardown:
+
+- At 22:33:24, the operator stopped the unit and started the same watch script with the new address. `watch.log` holds a note at that time.
+- Final pull: at 22:33:39, the hash of the outputs on the instance equalled the hash of the copy on Contabo (`650930a8…6805`). The copy holds 108 files and 12,973,404 bytes.
+- Teardown: the script requested the destroy after the verified pull. At 22:34:15, the provider listed 0 instances with this id.
+- Lease time: 17.31 hours from the creation to that check. The provider charged 17.227 GPU hours and 17.227 storage hours.
+- Charge: $6.528, from the provider's charge rows at 22:39:22 and at 22:41:09. The two reads are identical. GPU $6.064, storage $0.287, download $0.164 for 3.140 GB, upload $0.013 for 0.243 GB. The run folder holds the reads as `charge_reads.json`. The provider can still change a charge after these reads.
+- Against the quote: the quote gave 14 hours and $5.46. The charge is $1.07 above the quote and $0.49 below the hard stop of $7.02. The idle time accounts for $1.53.
+- Keys: the lease key was attached to the instance only. At 22:41:00, the account listed 1 key (id `1653035`). Contabo no longer holds the key files of the lease. They were deleted at 22:39.
+- At 22:41:27, the account listed 3 instances (ids `65002763`, `65002784`, `65002797`, each with 1 RTX 4090, started at 22:38). This work did not create them and did not change them. None has the id or the label of this lease.
+- Outputs: `~/organism/results/drive_reward_2026-12-09/` on Contabo holds `pull/` (the verified copy), `result.json`, `independent_recount.json`, `charge_reads.json`, `watch.log` and the lease scripts. The outputs are on Contabo only. No second copy existed at the time of this record.
+- Scores: the STAGE_REPORT entry "Drive-reward screen: result, 9 Dec 2026" holds the label and the values.
+- Recount: `python3 score_arms.py --runs <pull> --protocol protocol.json --baseline-result <all10>/result.json --baseline-seeds <all10>/metrics` and `python3 independent_recount.py <pull> <result.json> <out.json>`, both in `organism-crafter/scripts/drive_reward/`.
 
 ## Baseline reproduction leases for seeds 3 to 9, 9 Dec 2026
 

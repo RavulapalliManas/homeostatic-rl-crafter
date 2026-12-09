@@ -1,5 +1,100 @@
 # Stage report: organism-crafter
 
+## Drive-reward screen: result, 9 Dec 2026
+
+The times in this entry are UTC on 9 Dec 2026.
+This entry holds the result of the screen that `BUILD_v6.md` section 13.8 registered before the launch.
+The run is a screen with 10 seeds for each arm. A screen picks a candidate and does not support a claim.
+No human reviewed this result.
+
+### Label
+
+The label is `NULL_DRIVE_FELL`. The agent lowered its drive, and the score did not change by a detectable amount.
+
+- Each arm has 10 valid seeds (seeds 10 to 19). The scorer reports 0 problems. No seed was dropped, replaced or rerun.
+- Primary contrast: −0.24 score points, Drive minus Plain, cumulative Crafter score, n = 10 + 10. Welch t = −0.205, df = 16.07, p = 0.840.
+- The 95% interval of that difference is −2.74 to 2.26 score points.
+- Plain: 15.25 ± 0.97 (mean ± standard error, n = 10). Drive: 15.01 ± 0.67 (n = 10).
+- Manipulation check: −0.133, Drive minus Plain, mean drive at life ages 100 to 199, p = 4.7e-10. It passes.
+- Plain: 0.599 ± 0.008 mean drive at those ages. Drive: 0.466 ± 0.008.
+- Source: `result.json` in `~/organism/results/drive_reward_2026-12-09/` on Contabo, from `score_arms.py` at commit `50f8966`. The result that the instance wrote equals this result on the label, the seed values, the arm values and the contrasts.
+
+Protocol consequence: this form of the reward stops at this weight. No confirmation run follows from this label.
+
+### What the label does not establish
+
+- The run does not exclude a difference inside the interval of −2.74 to 2.26 score points. A gain of 2.26 is 15% of the Plain mean.
+- The seed-to-seed SD is 2.64 score points (pooled over Drive and Plain). At this SD, 10 seeds for each arm give 80% power for a difference of 3.50 points. 20 seeds give 80% power for 2.40 points. These two values are post hoc.
+- The run tests one weight, one form of the drive, one learner, one step budget and Craftax-Classic 1.4.5.
+- The limits of section 13.8, "Limits, stated before the run", hold.
+
+### Yoked arm
+
+- Yoked: 15.72 ± 0.81 score (n = 10).
+- Drive minus Yoked: −0.71 score points, p = 0.511. Yoked minus Plain: +0.47 score points, p = 0.716.
+- Yoked minus Plain on the mean drive at life ages 100 to 199: −0.017, p = 0.227. Yoked: 0.582 ± 0.011.
+- The added term has a mean of −0.0035 for each step in the Drive arm and −0.0046 in the Yoked arm. Its SD is 0.026 in the Drive arm and 0.029 in the Yoked arm.
+
+### Secondary values
+
+These values are exploratory. The scorer computes 25 metrics and 3 contrasts for each. No correction for the number of tests was applied. Each value is Drive against Plain, n = 10 + 10.
+
+| Metric | Plain | Drive | Difference | p |
+|---|---|---|---|---|
+| Score over the 18 achievements that are not need achievements | 14.61 | 13.94 | −0.67 | 0.630 |
+| Final-window score | 24.49 | 23.59 | −0.90 | 0.713 |
+| Final-window reward, percent of 22 | 52.62 | 51.97 | −0.64 | 0.747 |
+| Life length, steps | 183.8 | 178.8 | −5.0 | 0.231 |
+| Share of steps asleep | 0.089 | 0.127 | +0.038 | 0.0004 |
+| Share of steps with an empty bar | 0.078 | 0.050 | −0.028 | 0.0003 |
+| Share of lives that end with an empty bar | 0.285 | 0.179 | −0.107 | 0.0001 |
+| Success rate of `WAKE_UP`, percent | 62.7 | 76.1 | +13.4 | 0.002 |
+| Success rate of `EAT_COW`, percent | 54.7 | 60.2 | +5.5 | 0.049 |
+| Success rate of `COLLECT_DRINK`, percent | 44.1 | 49.1 | +5.0 | 0.084 |
+
+- In the Yoked arm, none of the six body and need rows differs from Plain with p < 0.2.
+- The Drive agent slept more and had an empty bar less often. Its lives were not longer, and its score over the 18 other achievements was not higher.
+- The run does not test why the fuller bars did not lengthen the lives.
+
+### Variation between two runs of one seed
+
+- The replay of the Plain arm on seed 0 scores 15.18. The stored baseline run of seed 0 scores 17.90. The difference is 2.72 score points.
+- The two runs have the same first rollout line. They differ from step 9,216.
+- The stored run used a machine in Oman with the same CPU model and the same driver version as this lease. The machine id of the stored run was not recorded. The replay shared its host with a second run on the other GPU. The cause of the difference was not tested.
+- This is one pair of runs. It gives no estimate of a spread.
+- Over the seeds 10 to 19, the correlation between the Drive score and the Plain score is −0.30 (n = 10). A seed number does not pair the arms.
+- Plain on seeds 10 to 19 scores 15.25 ± 0.97. The stored baseline on seeds 0 to 9 scores 16.13 ± 0.61. The difference is −0.88 score points, 95% interval −3.32 to 1.56, p = 0.454. This comparison is descriptive.
+
+### Second calculation
+
+- `independent_recount.py` computes the per-seed values and the Welch tests again from the raw files. It imports no project code and uses `scipy.stats.ttest_ind`.
+- It returns the same label. Over 6 metrics, the largest absolute gap to `result.json` is 3.0e-14.
+- Three tests of the primary contrast that the protocol does not register give the same reading. Exact permutation test over 184,756 splits: p = 0.837. Mann-Whitney test: p = 0.910. Paired t-test over the seeds: p = 0.860.
+- Drive scores above Plain in 6 of the 10 seeds.
+- Limit: the recount reads the same raw files as the scorer. It does not check the trainer or the logging. The author of the scorer wrote the recount.
+- Output: `independent_recount.json` in the run folder.
+
+### Run and lease
+
+- The 31 runs ended with exit code 0. `COMPUTE_LOG.md`, entry "Drive-reward lease, 9 Dec 2026", holds the lease record.
+- Failure: the watch unit lost the instance for 11.7 hours after the provider changed the public address. The instance stayed up for 4.14 hours with no job, which cost $1.53. No output was lost. The compute log holds the details and the required change.
+- Charge: $6.528 against a quote of $5.46 and a hard stop of $7.02.
+
+### Open
+
+- In the short CPU runs before the launch, the body lines of rollout 2 were equal in the three modes (section 13.8). The cause was not tested.
+- The outputs are on Contabo only.
+- Next step: Manas decides. No further run is registered.
+
+### Recount
+
+Run in `organism-crafter/scripts/drive_reward/` with the pulled copy of the outputs:
+
+- `python3 score_arms.py --runs <pull> --protocol protocol.json --baseline-result <all10>/result.json --baseline-seeds <all10>/metrics --out result.json`
+- `python3 independent_recount.py <pull> result.json independent_recount.json`
+
+---
+
 ## Repository move, AWS state and baseline package, 9 Dec 2026
 
 Manas asked for three things: a check that the work continues without AWS, a corrected baseline reproduction package, and a statement of the current state.

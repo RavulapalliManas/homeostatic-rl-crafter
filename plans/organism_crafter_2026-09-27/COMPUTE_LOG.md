@@ -51,6 +51,50 @@ The times in this entry are UTC on 8 Dec 2026. That day is 9 Dec 2026 on the lap
 - The watch units `organism-repro-watch-s7-9` and `organism-repro-watch-s3-6` on Contabo pull the outputs every 5 minutes. Each unit destroys its instance when the launcher ends and the final pull is verified, or at the hard stop.
 - Teardown: pending at the time of this record.
 
+**Result and teardown.** Added at 01:55 UTC on 9 Dec 2026. The lines above are unchanged.
+
+Seeds 7 to 9, contract `64815110`:
+
+- The launcher ended at 21:54:25 with exit code 0. Each of the 3 seeds ran 999,936 steps and ended with exit code 0.
+- Setup time: 361 s. This value is the launcher time of 7,954 s minus the 3 seed times.
+- Seed times: 2,771 s, 2,385 s and 2,437 s for seeds 7, 8 and 9. Source: `timing.txt`.
+- Mean time for each cycle after cycle 2: 10.71 s, 9.80 s and 9.83 s. Source: `measure_run.py`, from the progress bar in each seed log.
+- GPU memory: the process held 16,753 MiB at most in 254 `nvidia-smi` samples, which is 17.57 GB.
+- Host RAM: the maximum resident set size was 4.88 GiB, 4.63 GiB and 4.60 GiB. In each seed, the value at cycle 217 equals the value at cycle 4.
+- Final pull: at 21:59:40, the hash of the outputs on the instance equalled the hash of the copy on Contabo. The copy holds 18 files.
+- Teardown: the watch unit requested the destroy after the verified pull. At 22:00:17, the provider listed 0 instances with this id.
+- Lease time: 2.36 hours from the creation to that check. The provider charged 2.268 GPU hours and 2.304 storage hours.
+  Failed check: the record script expects storage hours within 0.05 hours of the lease time. The lease time is 2.357 hours and the charged storage time is 2.304 hours, a difference of 0.053 hours. The cause was not tested.
+- Charge: $0.468 for `instance-64815110`, from the provider's charge record at 01:52:29 on 9 Dec 2026. GPU $0.423, storage $0.026, download $0.019, upload $0.000. The run folder holds the record as `charge_record.json`.
+
+Seeds 3 to 6, contract `64815377`:
+
+- The launcher ended at 22:24:50 with exit code 0. Each of the 4 seeds ran 999,936 steps and ended with exit code 0.
+- Setup time: 209 s. This value is the launcher time of 9,595 s minus the 4 seed times.
+- Seed times: 2,366 s, 2,342 s, 2,340 s and 2,338 s for seeds 3, 4, 5 and 6. Source: `timing.txt`.
+- Mean time for each cycle after cycle 2: 9.61 s, 9.61 s, 9.60 s and 9.59 s. Source: `measure_run.py`, from the progress bar in each seed log.
+- GPU memory: the process held 16,744 MiB at most in 313 `nvidia-smi` samples, which is 17.56 GB.
+- Host RAM: the maximum resident set size was 4.33 GiB, 4.08 GiB, 4.08 GiB and 4.07 GiB. In each seed, the value at cycle 217 equals the value at cycle 4.
+- Final pull: at 22:29:25, the hash of the outputs on the instance equalled the hash of the copy on Contabo. The copy holds 20 files.
+- Teardown: the watch unit requested the destroy after the verified pull. At 22:30:09, the provider listed 0 instances with this id.
+- Lease time: 2.82 hours from the creation to that check. The provider charged 2.754 GPU hours and 2.801 storage hours.
+- Charge: $0.542 for `instance-64815377`, from the provider's charge record at 01:52:29 on 9 Dec 2026. GPU $0.507, storage $0.031, download $0.004, upload $0.000. The run folder holds the record as `charge_record.json`.
+
+Both leases:
+
+- Contabo no longer holds the SSH keys of the two instances. The deletion was at 01:26:04 on 9 Dec 2026.
+- At 01:22:02 on 9 Dec 2026, the account listed 0 instances.
+- Charge reads: the charge rows of the two contracts were identical at 01:22:16 on 9 Dec 2026 and at 01:52:29 on 9 Dec 2026.
+  An earlier read at 22:01:59, 102 s after the 0-instance check of contract `64815110`, gave $0.457 and 2.247 storage hours for that contract.
+  The provider can still change a charge after these reads.
+- The quote gave 3.7 hours of waiting and $1.60 in total. The longer lease took 2.82 hours. The two charges add up to $1.010.
+- The estimate of 3.7 hours used the seed time of the first machine. The seeds on the two later machines took 2,338 s to 2,771 s. The seeds on the first machine took 2,853 s to 2,993 s.
+- The three leases of this experiment ran the 10 seeds. Their charges add up to $1.714.
+- Scores: the STAGE_REPORT addendum of 01:55 UTC on 9 Dec 2026 holds the 10-seed values and the verdict.
+- The 10 metrics files are in `~/organism/results/baseline_repro_2026-12-09_all10/metrics/` on Contabo. `manifest.json` in that folder holds the source folder and the SHA-256 of each file.
+- The outputs are on Contabo only. No second copy existed at the time of this record.
+- Recount: `python3 score.py --runs <all10>/metrics --pass-rule pass_rule.json` and `python3 measure_run.py <pull>` for each lease, both in `organism-crafter/scripts/baseline_repro/`.
+
 ---
 
 ## Baseline reproduction lease, 9 Dec 2026

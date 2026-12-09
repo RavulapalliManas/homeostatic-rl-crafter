@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Reproduction of one published 1M-step Craftax-Classic baseline.
 #
-# STATUS: PREPARED, NOT LAUNCHED. This script has never been executed. It needs an explicit yes to a Vast.ai quote.
-#         Checked on the CPU on 8 Dec 2026 UTC: the patch, the training command with 8 environments and 8 cycles,
-#         the scorer, and the seed loop with stub commands. Not checked: the package install and the GPU path.
+# STATUS: EXECUTED for seeds 0 to 9 on 8 Dec 2026 UTC, on three rented instances with one RTX 3090 each, from
+#         commit ba8b7f6. COMPUTE_LOG.md holds the leases, and STAGE_REPORT.md holds the values and the verdict.
+#         A new run needs a new Vast.ai quote and an explicit yes.
 #
 # Target    Dedieu et al. 2025 (arXiv 2502.01591v3), Table 1, row "Our best MFRL":
 #           PPO, ImpalaCNN + GRU, Craftax-Classic pixels (63 x 63 x 3), 1M environment steps,
@@ -47,7 +47,12 @@
 # Exact command for seed k, run from crafter_and_craftax/ in the patched clone:
 #   python train.py --config_path=$PKG/mfrl_dedieu.yaml --seed=k --metrics_jsonl=$OUT/metrics/seedk.jsonl
 #
-# Peak memory, estimated from the code and the configuration. None of these values is measured.
+# Peak memory. Measured on 8 Dec 2026 UTC in the 10 seeds, on three machines:
+#   GPU       The process held 16,744 to 16,753 MiB at most (nvidia-smi, one sample every 30 seconds).
+#             That is 7.3 GB above the estimate below. The cause was not tested.
+#   Host RAM  The maximum resident set size was 4.07 to 5.34 GiB. It did not rise after cycle 4.
+#             The rise of the CPU smoke below did not occur. The cause was not tested.
+# The estimate before the first run follows. It came from the code and the configuration.
 #   GPU, total estimate 10.3 GB. Required card: 24 GB.
 #     replay buffer   48 envs x 2,666 steps x 11,907 floats x 2 B (float16)   = 3.05 GB
 #                     (train.py build_buffer; the model-free mode still fills it and never samples it)
@@ -74,7 +79,9 @@
 # One writer per output file: seeds run one after another, and each seed writes its own file.
 # A seed file that already exists stops the script. It does not append to an old run.
 #
-# Time      Not measured on a GPU. Estimate from published times: 0.4 to 1.6 hours for each seed on one RTX 3090.
+# Time      Measured on 8 Dec 2026 UTC: 2,338 to 2,993 s for each seed, on three machines with one
+#           RTX 3090 each. The setup took 209, 361 and 1,144 s on the three machines.
+#           Estimate before the first run, from published times: 0.4 to 1.6 hours for each seed on one RTX 3090.
 #           Upper end, ITC Table 4 (arXiv 2605.16457v3): the model-based baseline with the ITC hyperparameters
 #           takes 46.3 hours end to end on one RTX 3090. World-model training takes 8.08 minutes and imagination
 #           takes 4.48 minutes. Two assumptions: each value is the time of one training cycle, and the row uses

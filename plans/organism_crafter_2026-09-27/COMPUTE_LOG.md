@@ -1,5 +1,52 @@
 # Compute log: organism-crafter
 
+## Life-end diagnostic lease, 10 Dec 2026
+
+The times in this entry are UTC on 10 Dec 2026.
+
+**Record before the launch.** Written at 07:24.
+
+| Field | Value |
+|---|---|
+| Experiment | `life_ends_itc_mfrl`. Protocol: `BUILD_v6.md` section 13.9 and `organism-crafter/scripts/drive_reward/protocol_life_ends.json` |
+| Runs | `life_ends_2026-12-10`: 10 runs on one instance. Plain and Drive on seeds 20 to 24, each with the life log |
+| Question | In the reproduced model-free baseline at 1M environment steps, what takes the health of the agent and what ends its lives? Does the drive-reduction reward change the share of lives that end while the agent sleeps? |
+| Owner | Manas |
+| Comparison | Primary value: `needs_loss_share` in the Plain arm, 95% t interval over 5 seeds. Registered contrast: `end_asleep_share`, Drive minus Plain. Section 13.9 holds the label rules |
+| Baseline | The Plain arm of this run |
+| Selection rule | None. No seed is dropped or replaced. A crashed seed is rerun with the same seed number, and the crash is recorded |
+| Code | Repository commit `21f599fc1977c3d5ace244a074aceaedada2e892`. The instance clones the public repository at that commit |
+| Command | `PLAN=life_ends CONFIRM_LAUNCH=yes bash organism-crafter/scripts/drive_reward/run_arms.sh /workspace/life_out` |
+| Queues | Two queues, one for each GPU. Each run sees one GPU through `CUDA_VISIBLE_DEVICES`. Each queue holds 5 runs |
+| Image | `nvidia/cuda:12.8.1-base-ubuntu22.04` |
+| Offer rule | 2 RTX 3090 on one machine, on-demand, verified, reliability above 0.98, 32 GB of RAM or more, 8 CPU cores or more, 60 GB of disk, at most $0.42 for each hour, not in China. `launch_life.sh` takes a machine id and refuses an offer that fails the rule |
+| Memory | Measured in the 31 runs of 9 Dec 2026: GPU 16,744 MiB at most on a 24,576 MiB card; host RAM 5.16 GiB at most for one run. Two runs at a time need 10.3 GiB of host RAM. The instance must have 32 GB of RAM or more. The life log adds 6 arrays of 48 × 96 values for each rollout, which is under 1 MB |
+| Disk | 60 GB. The run writes no checkpoints |
+| Outputs | Metrics files, body files, logs, a GPU memory trace, timing files and `result.json`. They go to Contabo, `~/organism/results/life_ends_2026-12-10/`. Nothing goes to the RunPod volume. Nothing on the instance is kept after the destroy request |
+| Time limits | 7,200 s for each run, in the script. For the lease: 6 hours after the creation, or the time at which the cost reaches $2.52, whichever is earlier, minus 10 minutes. The watch unit on Contabo holds this limit |
+| Watch unit | `lease_watch.sh`. It reads the address of the instance from the provider before each poll. This is the required change of the entry "Drive-reward lease, 9 Dec 2026". Its stub test passed, 2 of 2 cases |
+| Pricing type | On-demand. The run writes no checkpoint, so an interruptible instance cannot resume a seed |
+| Credentials on the instance | None. The instance clones the public repository. Contabo holds one SSH key for this lease |
+
+**Quote and approval.**
+
+- Offer read at 07:23: machine 27657, Oman, 2 RTX 3090, on-demand, $0.4033 for each hour with 60 GB of disk. That is $0.202 for each GPU-hour.
+- Estimate: 4.36 hours and $1.76. It uses 5 rounds at the median run time of the lease of 9 Dec 2026 (2,890 s) and the setup time of that lease (1,231 s). With the longest run time of that lease (3,222 s) the estimate is 4.82 hours.
+- Quoted: 4.4 hours and $1.76. Hard stop: 6 hours and $2.52. No launch above $0.42 for each hour.
+- An earlier message of this session gave 0.3881 USD for each hour and $1.70. That read did not set the disk size. The approved quote uses the price with 60 GB of disk. The cause of the difference was not tested.
+- Manas approved the option "Machine 27657 (Recommended)" in the chat after the quote of 07:23.
+- Not measured: the run time with the life log on a GPU. The hard stop leaves 3,954 s for each of the 5 rounds. A round above that time loses runs at the hard stop.
+
+**Launch.** Added after the launch. Source: `launch.log` and `offer_record.json` in the lease folder.
+
+- Dry run before the creation: offer on machine 27657, Oman, $0.4033 for each hour with 60 GB of disk (GPUs $0.3867). Transfer from the instance: $0.0521 for each GB.
+- Contract `65065277`. Created at 07:25:15. Running at 07:25:54. The job started at 07:26:21.
+- Machine check: 2 RTX 3090 with 24,576 MiB each, driver 580.126.09, Ubuntu 22.04.5, 60 GB of disk, container memory limit 562.2 GB.
+- Hard stop of the watch unit: 13:15:15, which is 21,000 s after the creation.
+- First poll of the watch unit at 07:26:37: the launcher runs, and the pull passed.
+- Lease folder on Contabo: `~/organism/results/life_ends_2026-12-10/`. Its `endpoint` file has mode 600. This record holds no address.
+- The account listed one other instance at 07:23, `suw-confirm-1-seed1-try2`. This lease did not create or change it.
+
 ## Drive-reward lease, 9 Dec 2026
 
 The times in this entry are UTC on 9 Dec 2026.

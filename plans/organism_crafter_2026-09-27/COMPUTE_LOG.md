@@ -47,6 +47,36 @@ The times in this entry are UTC on 10 Dec 2026.
 - Lease folder on Contabo: `~/organism/results/life_ends_2026-12-10/`. Its `endpoint` file has mode 600. This record holds no address.
 - The account listed one other instance at 07:23, `suw-confirm-1-seed1-try2`. This lease did not create or change it.
 
+**Result and teardown.** Added at 12:11. The lines above are unchanged.
+
+- The launcher ended at 11:52:59 with exit code 0. Each of the 10 runs ran 999,936 steps and ended with exit code 0. Each run reports 1 device.
+- Launcher time: 15,998 s, which is 4.44 hours. The quote estimated 4.36 hours.
+- Setup time: 636 s. This value is the launcher time minus the 15,362 s of the longer queue. The estimate used 1,231 s.
+- Run times: 2,932 s to 3,224 s for the 10 runs, median 2,970 s. Source: `timing_gpu0.txt` and `timing_gpu1.txt`. The queue of GPU 0 held 14,773 s. The queue of GPU 1 held 15,362 s.
+- The estimate used a run time of 2,890 s. The median with the life log is 80 s above that value. The comparison is not controlled: the two leases ran on different days.
+- GPU memory: 16,746 MiB at most in the 1,026 samples of `gpu_memory_trace.csv`.
+- Host RAM: the maximum resident set size of a run was 5.17 GiB to 5.29 GiB over the 10 runs.
+
+Watch unit:
+
+- 53 polls. 0 polls could not reach the instance, and the provider reported 0 address changes. The address read at each poll was not exercised by a real address change in this lease.
+- 3 pulls failed while the instance answered. Each has the message `tar: … file changed as we read it` on a file that a run was writing (3 messages). The next pull passed in each case.
+- This message is a candidate cause for the 4 failed pulls of the lease of 9 Dec 2026. That lease did not record the message, so the cause of those 4 stays untested.
+
+Teardown:
+
+- Final pull: at 11:57:13, the hash of the outputs on the instance equalled the hash of the copy on Contabo (`992db9c4…32a8`). The copy holds 46 files and 5,681,496 bytes.
+- The script requested the destroy after the verified pull. At 11:57:49, the provider listed 0 instances with this id. The hard stop was 13:15:15.
+- Lease time: 4.54 hours from the creation to that check. The provider charged 4.509 GPU hours and 4.514 storage hours.
+- Charge: $1.99, from the provider's charge rows at 12:01:49 and at 12:06:50. The 2 reads are identical. GPU $1.744, storage $0.075, download $0.161 for 3.090 GB, upload $0.010 for 0.200 GB. The run folder holds the reads as `charge_reads.json`. The provider can still change a charge after these reads.
+- Against the quote: the charge is $0.23 above the estimate of $1.76 and $0.53 below the hard stop of $2.52. The estimate missed.
+- The estimate held no transfer charge. Transfer accounts for $0.171. The GPU and storage charge is $1.819 for 4.514 hours against 4.36 estimated hours.
+- A status message during the run projected about 3,590 s for each run and a charge near $2.1. That projection used the first 1,224 s of the first runs. Its run time was wrong: the longest run took 3,224 s. Source of this line: the session record, not a file.
+- Keys: the lease key was attached to the instance only. At 12:06:53, the account listed 1 key (id `1653035`). Contabo no longer holds the key files of the lease.
+- At 12:06:53, the account listed 36 instances. None has the id of this lease. This work did not create them and did not change them.
+- Outputs: `~/organism/results/life_ends_2026-12-10/` on Contabo holds `pull/` (the verified copy), `result.json`, `independent_recount.json`, `life_end_extra.json`, `charge_reads.json`, `account_read.json`, `watch.log` and the lease scripts. The outputs are on Contabo only. No second copy existed at the time of this record.
+- Result: the STAGE_REPORT entry "Life-end diagnostic: result, 10 Dec 2026" holds the label and the values.
+
 ## Drive-reward lease, 9 Dec 2026
 
 The times in this entry are UTC on 9 Dec 2026.

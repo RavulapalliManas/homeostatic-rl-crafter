@@ -1443,3 +1443,12 @@ The stored logs do not hold the cause of a life end, and they do not hold whethe
 - No run with the life log on a GPU. The replay adds game stages to each step, and its run-time cost on a GPU is not measured.
 - In the tests with random play, no life ended by the needs rule, by lava or at the step limit. Those causes are covered by the hand-built cases of test 1 only.
 - The short runs hold few life ends, so the cause counts of a trained agent are not known.
+
+**Outcome.** Added on 10 Dec 2026 after the run. The lines above are unchanged.
+
+The label is `NEEDS_MINOR`. `needs_loss_share` in the Plain arm is 0.0452 ± 0.0034 (n = 5), with a 95% interval of 0.0358 to 0.0546.
+Registered contrast: +0.0362 `end_asleep_share`, Drive minus Plain, p = 0.0046, 95% interval +0.0149 to +0.0574 (n = 5 + 5).
+The "Not tested before the launch" items now have measured values: the 10 runs took 2,932 s to 3,224 s on the GPU, and a trained Plain agent has 0.0673 of its life ends by the needs rule and 0.0220 in lava.
+`STAGE_REPORT.md`, entry "Life-end diagnostic: result, 10 Dec 2026", holds the values, the limits and the second calculation. `COMPUTE_LOG.md` holds the lease.
+The resource-limits row above keeps the first quote of $1.70. The approved quote was $1.76 with a hard stop of $2.52, and the charge was $1.99.
+No human reviewed this result. A screen supports no claim.

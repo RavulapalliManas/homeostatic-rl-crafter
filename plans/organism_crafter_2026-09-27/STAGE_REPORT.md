@@ -1,5 +1,140 @@
 # Stage report: organism-crafter
 
+## Life-end diagnostic: result, 10 Dec 2026
+
+The times in this entry are UTC on 10 Dec 2026.
+This entry holds the result of the diagnostic that `BUILD_v6.md` section 13.9 registered before the launch.
+The run is a screen with 5 seeds for each arm. A screen picks the next experiment and does not support a claim.
+No human reviewed this result.
+
+### Label
+
+The label is `NEEDS_MINOR`. In the Plain arm, the needs rule takes a small part of the health that the agent loses.
+
+- Each arm has 5 valid seeds (seeds 20 to 24). The scorer reports 0 problems. No seed was dropped, replaced or rerun.
+- Primary value: 0.0452 ± 0.0034 `needs_loss_share` in the Plain arm (mean ± standard error, n = 5).
+- The 95% interval of that value is 0.0358 to 0.0546. The label needs an upper end below 0.25.
+- The five Plain seeds give 0.0411, 0.0360, 0.0436, 0.0497, 0.0554.
+- Plain: creatures take 60.58 health for each 1,000 steps. The needs rule takes 2.86.
+- Drive: 0.0327 ± 0.0024 `needs_loss_share` (n = 5). Drive minus Plain: −0.0125, p = 0.019. This contrast is exploratory.
+- Source: `result.json` in `~/organism/results/life_ends_2026-12-10/` on Contabo, from `score_life_ends.py` at commit `21f599f`. The result that the instance wrote is equal to this result.
+
+Protocol consequence: a reward on the three need bars has little room to change survival at this step budget. The next variant addresses the creature risk, or the work moves to another setting.
+
+### Registered contrast
+
+- +0.0362 `end_asleep_share`, Drive minus Plain, n = 5 + 5. Welch t = 3.967, df = 7.55, p = 0.0046. The registered level is 0.05.
+- The 95% interval of that difference is +0.0149 to +0.0574.
+- Plain: 0.1584 ± 0.0072 (n = 5). Drive: 0.1946 ± 0.0056 (n = 5).
+- Plain seeds: 0.1528, 0.1642, 0.1714, 0.1330, 0.1707. Drive seeds: 0.1814, 0.1938, 0.1943, 0.1883, 0.2150.
+- More of the Drive lives end while the agent sleeps. The difference is 3.6 of each 100 life ends.
+
+Values that bound the reading of this contrast (exploratory, from `life_end_extra.json`, n = 5 + 5):
+
+- The Drive agent sleeps on more steps. Share of steps asleep: 0.1346 against 0.0984 in Plain (p = 0.0003).
+- For each step asleep, the Drive agent does not have a higher end rate. Life ends for each step asleep: 0.0078 ± 0.0003 against 0.0088 ± 0.0001 in Plain (p = 0.012).
+- The higher share of life ends asleep goes with more sleep, not with a higher risk for each step of sleep.
+- In both arms, a step asleep has a higher end rate than a step awake. Plain: 0.0088 ± 0.0001 asleep against 0.0051 ± 0.0001 awake. The ratio is 1.73 ± 0.04 in Plain and 1.56 ± 0.07 in Drive.
+- The light level is a second channel. A dark step (light level below 0.5) has 3.66 ± 0.24 times the end rate of another step in Plain. 36% of the Plain steps asleep are dark steps.
+- If each step asleep had the end rate of its light class and sleep changed nothing, the Plain end rate asleep would be 0.0065 ± 0.0004. The measured rate is 0.0088 ± 0.0001. This reference value is descriptive.
+- The log holds no joint count of sleep and light level for the life ends. The run does not separate the two channels for the life ends, and it tests no cause.
+- Share of life ends with a creature hit of 7 or more on the last step: 0.1884 in Drive against 0.1530 in Plain (p = 0.0032). A zombie takes 7 health from a sleeping agent and 2 from an agent that is awake (`game_logic.py`, craftax 1.4.5).
+
+### What the label does not establish
+
+- The primary value measures what takes health. It does not measure the life length that an agent with no needs rule would gain.
+- The cause of a life end is the cause of the last loss. In Plain, 0.2106 of the life ends have the cause creature and an empty bar before the last step. With the 0.0673 of life ends by the needs rule, 0.2780 of the life ends have a needs cause or an empty bar at the end. A life that lost health to the needs rule and then filled the bar again is not in this value.
+- The label holds for 1M steps. The needs rule ends no life before life age 200 in the 10 runs, and the lives become longer during training (Plain life length: 181.1 steps over the run, 228.3 steps in the last 250,000 steps). In the last 250,000 steps of Plain, `needs_loss_share` is 0.0734 (95% interval 0.0516 to 0.0953) and the share of life ends by the needs rule is 0.1482. No test compared the last window with the full run. A longer step budget was not run.
+- 5 seeds for each arm. The thresholds 0.25 and 0.50 have no external calibration.
+- The scorer computes 47 contrasts. No correction for the number of tests was applied. At a level of 0.05, 47 tests with no effect give 2.4 values below 0.05 on average.
+- One weight, one form of the drive, one learner, one step budget, Craftax-Classic 1.4.5.
+- The limits of section 13.9, "Limits, stated before the run", hold.
+
+### Secondary values
+
+These values are exploratory. Each value is the mean over 5 seeds, Drive against Plain.
+
+| Metric | Plain | Drive | Difference | p |
+|---|---|---|---|---|
+| Share of life ends by a creature | 0.9107 | 0.9342 | +0.0235 | 0.065 |
+| Share of life ends by the needs rule | 0.0673 | 0.0488 | −0.0185 | 0.057 |
+| Share of life ends in lava | 0.0220 | 0.0170 | −0.0050 | 0.268 |
+| Share of life ends in the dark | 0.5486 | 0.5565 | +0.0079 | 0.765 |
+| Share of life ends with an empty bar | 0.2839 | 0.2064 | −0.0775 | 0.021 |
+| Share of life ends by a creature with an empty bar | 0.2106 | 0.1544 | −0.0563 | 0.020 |
+| Share of life ends on a step with a loss by the needs rule | 0.0786 | 0.0567 | −0.0219 | 0.040 |
+| Share of dark steps asleep | 0.1456 | 0.2003 | +0.0547 | 0.055 |
+| Health that creatures take, for each 1,000 steps | 60.58 | 62.43 | +1.85 | 0.212 |
+| Health that the needs rule takes, for each 1,000 steps | 2.855 | 2.101 | −0.754 | 0.012 |
+| Life length, steps | 181.1 | 184.9 | +3.7 | 0.461 |
+| Life ends in a run | 5489.4 | 5377.2 | −112.2 | 0.465 |
+| Cumulative Crafter score | 15.84 | 15.62 | −0.22 | 0.885 |
+
+- No life ended at the step limit, and no life end has the cause `other`, in the 10 runs (54,333 life ends).
+- The Drive agent loses less health to the needs rule, and fewer of its lives end with an empty bar. Its life length and its score do not differ from Plain by a detectable amount.
+- Score: Plain 15.84 ± 1.17, Drive 15.62 ± 0.88 (n = 5 + 5). The screen of 9 Dec 2026 gave −0.24 score points (n = 10 + 10). Neither run detects a score difference.
+
+Life ends for each step, by life-age bin (exploratory):
+
+| Life age | All causes, Plain | All causes, Drive | p | Needs rule, Plain | Needs rule, Drive | p |
+|---|---|---|---|---|---|---|
+| 0 to 49 | 0.0009 | 0.0009 | 0.997 | 0.0000 | 0.0000 | no end |
+| 50 to 99 | 0.0033 | 0.0031 | 0.590 | 0.0000 | 0.0000 | no end |
+| 100 to 149 | 0.0047 | 0.0049 | 0.827 | 0.0000 | 0.0000 | no end |
+| 150 to 199 | 0.0082 | 0.0087 | 0.468 | 0.0000 | 0.0000 | no end |
+| 200 to 299 | 0.0185 | 0.0174 | 0.191 | 0.0019 | 0.0012 | 0.018 |
+| 300 to 499 | 0.0142 | 0.0092 | 0.0001 | 0.0066 | 0.0034 | 7.4e-06 |
+| 500 and above | 0.0107 | 0.0084 | 0.229 | 0.0034 | 0.0014 | 0.029 |
+
+- At life ages 300 to 499, the Drive agent has a lower end rate (p = 0.0001). Few lives reach that age: 93.3% of the Plain life ends are before age 300.
+
+Last 250,000 steps of each run (exploratory):
+
+| Metric | Plain | Drive | Difference | p |
+|---|---|---|---|---|
+| `needs_loss_share` | 0.0734 | 0.0351 | −0.0384 | 0.0057 |
+| Share of life ends by a creature | 0.8057 | 0.9017 | +0.0961 | 0.015 |
+| Share of life ends by the needs rule | 0.1482 | 0.0696 | −0.0786 | 0.0083 |
+| Share of life ends asleep | 0.1851 | 0.2362 | +0.0512 | 0.215 |
+| Share of life ends with an empty bar | 0.4763 | 0.2246 | −0.2517 | 0.0025 |
+| Life length, steps | 228.3 | 234.0 | +5.7 | 0.493 |
+
+### Against the life-age addendum of 10 Dec 2026
+
+The addendum used the stored logs of seeds 10 to 19 and a model. This run counts the life ends of seeds 20 to 24 directly.
+
+- Plain life ends before life age 150: 0.3616 ± 0.0202 of the life ends (n = 5). The addendum estimated 0.346, with bounds of 0.270 and 0.455.
+- Plain life ends before life age 300: 0.9334 ± 0.0058. The addendum estimated 0.934.
+- The addendum reported a higher end rate for Drive at life ages 150 to 199: 0.0094 against 0.0077 (p = 0.024, n = 10 + 10). This run does not repeat it: 0.0087 against 0.0082 (p = 0.468, n = 5 + 5).
+
+### Second calculation
+
+- `independent_recount_life.py` computes the label, the primary value and the registered contrast again from the raw body files. It imports no project code.
+- It returns the same label. The largest absolute gap to `result.json` is 0.
+- Three tests of the registered contrast that the protocol does not register give the same reading. Exact permutation test over 252 splits: p = 0.0079, which is the smallest value that 5 + 5 seeds can give. Mann-Whitney test: p = 0.0079. Welch test on the logit scale: p = 0.0070.
+- 5 of the 5 Drive seeds are above the largest Plain seed.
+- `life_end_extra.py` computes the end rates by sleep and by light level, and the exact shares of life ends before a life age. It imports no project code.
+- Limit: both scripts read the same raw files as the scorer. They do not check the trainer or the life log. The author of the scorer wrote them. Section 13.9 holds the checks of the life log.
+- Outputs: `independent_recount.json` and `life_end_extra.json` in the run folder.
+
+### Run and lease
+
+- 10 runs on one instance with 2 RTX 3090, contract `65065277`. Each run has 999,936 steps, exit code 0 and 1 device.
+- Run times: 2,932 s to 3,224 s, median 2,970 s. The 31 runs of 9 Dec 2026, with no life log, had a median of 2,890 s. This comparison is not controlled.
+- Charge: $1.99. The quote was $1.76, and the hard stop was $2.52. `COMPUTE_LOG.md`, entry "Life-end diagnostic lease, 10 Dec 2026", holds the record.
+
+### Open
+
+- No human reviewed the code, the protocol or this result.
+- The outputs are on Contabo only.
+- The life log has no joint count of sleep and light level for the life ends.
+- The next experiment is a decision for Manas. The label sends the work to the creature risk or to another setting. Section 13.7 holds the earlier open decisions.
+
+### Recount
+
+- `python score_life_ends.py --runs <pull> --protocol protocol_life_ends.json --out result.json`, in `organism-crafter/scripts/drive_reward/`.
+- `python independent_recount_life.py <pull> <result.json> <out.json>` and `python life_end_extra.py <pull> <out.json>`, in the run folder.
+
 ## Drive-reward screen: result, 9 Dec 2026
 
 The times in this entry are UTC on 9 Dec 2026.

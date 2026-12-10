@@ -1370,3 +1370,76 @@ The outputs are on Contabo in `~/organism/results/checks/drive_reward_checks_202
 - Limit 3 gave 2.58 score points before the run. The measured half-width of the 95% interval is 2.50 points.
 - The run time is now measured: one run takes 2,787 s to 3,222 s with two runs at a time on one host (`COMPUTE_LOG.md`).
 - By the label rule, this form of the reward stops at this weight.
+
+### 13.9 Life-end diagnostic, 10 Dec 2026
+
+This section is the protocol record of a diagnostic. It was written at 07:22 UTC on 10 Dec 2026, before any GPU run with the life log.
+No approval for a launch exists at the time of this record. A launch needs a quote and a yes from Manas (`COMPUTE_LOG.md`).
+The machine-readable protocol is `organism-crafter/scripts/drive_reward/protocol_life_ends.json`. If this section and that file differ, the file governs.
+This run is a screen under rule 3 of this file, with 5 seeds for each arm. It picks the next experiment and supports no claim.
+
+**Why this run.** The screen of section 13.8 gave `NULL_DRIVE_FELL`: the Drive agent had fuller bars, and its score and its life length did not rise.
+The life-age addendum of 10 Dec 2026 (`STAGE_REPORT.md`) reads the stored logs. No step before life age 150 has an empty bar, and an estimated 34.6% of the Plain lives end before that age.
+The stored logs do not hold the cause of a life end, and they do not hold whether the agent slept at the end.
+
+| Field | Value |
+|---|---|
+| Experiment | `life_ends_itc_mfrl` |
+| Question | In the reproduced model-free baseline at 1M environment steps, what takes the health of the agent and what ends its lives? Does the drive-reduction reward change the share of lives that end while the agent sleeps? |
+| Consequence | The answer decides if a reward on food, drink and energy has room to change survival in this setting. It picks the next reward variant or the next setting |
+| Closest earlier evidence | The scripted-policy diagnostic of 27 Sep 2026 (`STAGE_REPORT.md`): 84% to 97% of deaths by creature attack, in another wrapper. Line A: the share of deaths while asleep rose with the pressure (`DEVELOPMENT_v6.md`). The prior-work reading of section 13.8. No new literature search was made for this diagnostic |
+| Strongest alternative | The needs rule takes a large part of the health early in a life, and a creature gives only the last loss. The cause of the last loss would then hide the needs. The primary value counts all health loss, not the last loss |
+| Owner | Manas |
+| Code | The code of section 13.8 with one addition: `drive_reward.install_life_log`, set by `--life_log=True`. It replays the game stages up to the mob update beside the game step, with the same key, and adds keys to `info`. It changes no state, reward, key or observation |
+| Arms | Plain (mode `plain`, weight 0) and Drive (mode `own`, weight 1). The Yoked arm is not in this run: in the screen, none of its six body and need rows differed from Plain with p below 0.2 (`STAGE_REPORT.md`) |
+| Seeds | 20 to 24 in each arm. They are new. The screen used 10 to 19 |
+| Life log | For each step: the health that creatures took, the health that the needs rule took, the health that the recovery gave, the light level. For each life end: one cause (creature, needs, lava, time, other; the rule of `SPEC_v5.md` section 16.3), with the asleep flag, the light level, the empty-bar flag and the life-age bin |
+| Primary value | `needs_loss_share` in the Plain arm: the health that the needs rule took, divided by the health that the needs rule and creatures took, over all steps of a run. Statistic: the 95% t interval over the 5 seeds |
+| Registered contrast | `end_asleep_share`, Drive minus Plain: the share of life ends with a sleeping agent before the last step. Welch t-test, two-sided, α = 0.05 |
+| Secondary values | All other values of `score_life_ends.py`: cause shares, loss rates, end rates for each life-age bin and cause, the last 250,000 steps, the Crafter score. Exploratory, with no multiplicity correction |
+| Selection rule | None. No seed is dropped or replaced. A crashed seed is rerun with the same seed number, and the crash is recorded |
+| Data | Each run writes a metrics file in the baseline format and a body file with one line for each rollout. No checkpoint is written |
+| Scorer | `organism-crafter/scripts/drive_reward/score_life_ends.py` |
+| Runner | `PLAN=life_ends run_arms.sh`: 5 runs for each GPU, one run at a time on each GPU |
+| Resource limits | `COMPUTE_LOG.md` holds the lease entry after the approval. Quote sent on 10 Dec 2026: 2 × RTX 3090 on demand, 4.4 hours, 1.70 USD, hard stop 6 hours and 2.40 USD |
+
+**Labels.** `score_life_ends.py` returns exactly one. `protocol_life_ends.json` holds the full text.
+
+| Label | Condition | What it changes |
+|---|---|---|
+| `INVALID` | An arm does not have 5 valid seeds | No result. The missing seeds are rerun |
+| `NEEDS_MINOR` | The upper end of the interval of the primary value is below 0.25 | The needs rule takes a small part of the lost health. A reward on the three need bars has little room to change survival at this step budget. The next variant addresses the creature risk, or the work moves to another setting |
+| `NEEDS_MAJOR` | The lower end of the interval is above 0.50 | The reading of the life-age addendum is wrong. A reward on the needs stays a candidate |
+| `NEEDS_MIXED` | Neither condition holds | No decision follows from the primary value. The cause shares and the end rates by life age are reported as secondary values |
+
+**Limits, stated before the run.**
+
+1. The primary value measures what takes health. It does not measure the life length that an agent with no needs rule would gain. Health recovers, so losses do not add up to a life end.
+2. The cause of a life end is the cause of the last loss. `end_creature_empty_bar_share` and the losses for each life-age bin bound the lives that lose health to the needs rule and end by a creature hit.
+3. The registered contrast has 5 seeds for each arm. Its power is not known: the seed-to-seed SD of that share is not measured.
+4. The thresholds 0.25 and 0.50 are choices made before the run. They have no external calibration.
+5. One weight, one form of the drive, one learner, one step budget, Craftax-Classic 1.4.5.
+6. The seeds are new, and one seed number does not fix a run on a GPU (section 13.8, replay of seed 0). The arms are not paired by seed.
+
+**Checks before the launch.** All ran on Contabo on the CPU, in units with a memory limit. Folder: `~/organism/results/checks/life_log_checks_2026-12-10/`.
+
+- `test_life_log.py`, 5 of 5 tests. Its output: `test 1: 9 known answers`; `test 2: 8000 steps equal the game; 214 steps with a creature hit; 53 life ends {'creature': 53, 'needs': 0, 'lava': 0, 'time': 0, 'other': 0}`; `test 4: 16 life ends through the wrappers {'none': 0, 'creature': 16, 'needs': 0, 'lava': 0, 'time': 0, 'other': 0}`.
+- Test 2 continues the replay to the end of the step with the functions of the game and compares 22 state fields with the game state on each step. A wrong key path or stage order fails it.
+- `test_score_life_ends.py`: 5 of 5 tests. Each expected value was computed by hand from planted lines. The planted faults give `INVALID`.
+- Earlier tests, with no test changed or removed: `7 of 7 score_arms tests passed`; `8 of 8 drive_reward tests passed`.
+- Four short runs of `train.py` (8 environments, 4 rollouts of 768 steps, seed 0), with the log on and off, in the modes `plain` and `own`. `compare_life.py`: all checks pass.
+- Log on against log off, mode `plain`: every metrics line and every earlier body value is equal (4 rollout lines, steps [768, 1536, 2304, 3072]; 4 body lines). Mode `own`: equal (4 rollout lines, steps [768, 1536, 2304, 3072]).
+- Life-log sums of the short runs: mode `plain`, 22 life ends, causes [0, 22, 0, 0, 0, 0], creature loss 229.0, needs loss 0.0; mode `own`, 21 life ends, causes [0, 21, 0, 0, 0, 0], creature loss 229.0, needs loss 0.0.
+- `test_lease_watch.sh`: `2 of 2 lease_watch cases passed`. Case 1: the stub provider changes the address after the first poll, and the watcher reaches the instance at the new address. Case 2: with an address that never changes, the watcher reaches nothing and ends at the hard stop.
+- 8 of 8 units of the check chain ended with exit code 0.
+
+**Differences from the first plan of these checks.**
+
+- The planned check "health before, minus the losses, plus the recovery, equals health after" is true by the construction of the log, so it cannot fail. Test 2 replaced it.
+- The watcher keeps the rule of 9 Dec 2026 for the hard stop: at the hard stop it destroys the instance, with or without a verified pull. The change of 10 Dec 2026 is the address read at each poll.
+
+**Not tested before the launch.**
+
+- No run with the life log on a GPU. The replay adds game stages to each step, and its run-time cost on a GPU is not measured.
+- In the tests with random play, no life ended by the needs rule, by lava or at the step limit. Those causes are covered by the hand-built cases of test 1 only.
+- The short runs hold few life ends, so the cause counts of a trained agent are not known.

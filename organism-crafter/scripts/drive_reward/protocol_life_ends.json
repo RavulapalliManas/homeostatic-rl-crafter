@@ -1,0 +1,52 @@
+{
+  "experiment": "life_ends_itc_mfrl",
+  "registered": "10 Dec 2026 UTC, before any run with the life log on a GPU. BUILD_v6.md section 13.9 holds the record.",
+  "kind": "Diagnostic screen with 5 seeds for each arm. It picks the next experiment and supports no claim.",
+  "question": "In the reproduced model-free baseline at 1M environment steps, what takes the health of the agent and what ends its lives, and does the drive-reduction reward change the share of lives that end while the agent sleeps?",
+  "code": {
+    "trainer": "Identifiable-Token-Correspondence at commit 4dfa22a770bfca8871ca77144c98adf8d372b79e, with ../baseline_repro/apply_mfrl_patch.py and apply_drive_patch.py",
+    "configuration": "../baseline_repro/mfrl_dedieu.yaml",
+    "environment": "craftax 1.4.5, Craftax-Classic-Pixels-v1",
+    "life_log": "drive_reward.install_life_log, set by --life_log=True. It adds keys to info and changes no state, reward, key or observation.",
+    "runner": "PLAN=life_ends run_arms.sh"
+  },
+  "arms": {
+    "plain": {"drive_mode": "plain", "drive_weight": 0.0},
+    "drive": {"drive_mode": "own", "drive_weight": 1.0}
+  },
+  "seeds": [20, 21, 22, 23, 24],
+  "min_env_steps_per_seed": 999936,
+  "steps_per_rollout": 4608,
+  "body_lines_required": 217,
+  "age_edges": [0, 50, 100, 150, 200, 300, 500],
+  "final_window_steps": 50000,
+  "late_window_steps": 250000,
+  "primary": {
+    "arm": "plain",
+    "metric": "needs_loss_share",
+    "definition": "Health that the needs rule took, divided by the health that the needs rule and creatures took, over all steps of a run. Lava takes no health in craftax 1.4.5; the share of life ends on lava is a secondary value.",
+    "statistic": "95% t interval over the 5 seeds of the Plain arm"
+  },
+  "thresholds": {"minor_below": 0.25, "major_above": 0.5},
+  "labels": {
+    "INVALID": "An arm does not have exactly 5 valid seeds. A seed is not valid when it has fewer steps than min_env_steps_per_seed, when its body file does not hold one valid line with the life-log sums for each of the 217 rollouts, when the causes of a line do not sum to its life ends, when the two files disagree on the life ends of a rollout, when the health changed before the mob update, when the run saw more than one GPU, when the run did not set the life log, or when its mode and weight differ from its arm.",
+    "NEEDS_MINOR": "The upper end of the interval is below 0.25. Reading: at this step budget the needs rule takes a small part of the health that the agent loses, so a reward on food, drink and energy has little room to change survival.",
+    "NEEDS_MAJOR": "The lower end of the interval is above 0.50. Reading: the life-age addendum of 10 Dec 2026 in STAGE_REPORT.md gave a wrong picture, and a reward on the needs stays a candidate.",
+    "NEEDS_MIXED": "Neither condition holds."
+  },
+  "registered_contrast": {
+    "metric": "end_asleep_share",
+    "pair": "drive-plain",
+    "test": "Welch t test, two-sided, 5%",
+    "reason": "The life-age addendum found a higher end rate at life ages 150 to 199 in the Drive arm, with no tested cause. The Drive agent slept on more of its steps, and a zombie hit takes 7 health from a sleeping agent."
+  },
+  "secondary": "All other values of score_life_ends.py. Exploratory, with no multiplicity correction.",
+  "limits": [
+    "5 seeds for each arm. The registered contrast has low power; the seed-to-seed SD of this share is not known before the run.",
+    "The primary value measures what takes health. It does not measure what an agent with no needs rule would gain in life length. Health recovers, so losses do not add up to a life end.",
+    "The cause of a life end is the cause of the last loss. A life can lose health to the needs rule and end by a creature hit. end_creature_empty_bar_share and the losses for each life-age bin bound that case.",
+    "The seeds 20 to 24 are new. The run does not repeat the seeds 10 to 19 of the screen, and one seed number does not fix a run on a GPU.",
+    "One weight, one form of the drive, one learner, one step budget, Craftax-Classic 1.4.5.",
+    "The thresholds 0.25 and 0.50 are choices made before the run. They have no external calibration."
+  ]
+}

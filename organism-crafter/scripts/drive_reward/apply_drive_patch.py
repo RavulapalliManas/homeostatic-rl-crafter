@@ -4,14 +4,17 @@ Target: github.com/snu-mllab/Identifiable-Token-Correspondence, commit
 4dfa22a770bfca8871ca77144c98adf8d372b79e, folder crafter_and_craftax/, with ../baseline_repro/apply_mfrl_patch.py
 already applied.
 
-The patch adds three configuration fields and changes no default behaviour:
+The patch adds four configuration fields and changes no default behaviour:
   drive_mode    "plain" (default), "own" or "yoked". drive_reward.py defines the three modes.
   drive_weight  0.0 (default). The weight of the added term.
   body_jsonl    None (default). A file that receives one JSON line for each rollout: the step count and the sums
                 of drive_reward.rollout_stats. The line is written for every rollout. The metrics file of the first
                 patch has a line only for a rollout in which a life ends, and its lines do not change.
+  life_log      False (default). True adds the life log of drive_reward.install_life_log to the environment:
+                what takes health on each step and what ends each life. The body line gains the sums of
+                drive_reward.life_stats. The log changes no state, reward, key or observation.
 With the defaults, the training reward is the game reward, as in the reproduction run of 8 Dec 2026.
-The "finished" line of the metrics file gains drive_mode, drive_weight and n_devices. n_devices is the number of
+The "finished" line of the metrics file gains drive_mode, drive_weight, life_log and n_devices. n_devices is the number of
 devices that JAX sees. With more than one device the ITC code takes its multi-GPU path (train.py, self.multi_gpu),
 which the reproduction run did not use.
 
@@ -47,13 +50,23 @@ def main(root):
         "    metrics_jsonl: Optional[str] = None\n"
         "    body_jsonl: Optional[str] = None\n"
         "    drive_mode: str = \"plain\"\n"
-        "    drive_weight: float = 0.0\n",
+        "    drive_weight: float = 0.0\n"
+        "    life_log: bool = False\n",
         "config drive fields")
 
     tr_path = root / "train.py"
     tr = tr_path.read_text()
     tr = replace_once(tr, "import json\nimport resource\n", "import json\nimport resource\n\nimport drive_reward\n",
                       "import")
+    tr = replace_once(
+        tr,
+        "                \"Craftax-Classic-Pixels-v1\", auto_reset=True\n"
+        "            )\n",
+        "                \"Craftax-Classic-Pixels-v1\", auto_reset=True\n"
+        "            )\n"
+        "            if cfg.life_log:\n"
+        "                drive_reward.install_life_log(env)\n",
+        "life log on the environment")
     tr = replace_once(
         tr,
         "    def build_rollout(self, env, env_params):\n",
@@ -91,6 +104,7 @@ def main(root):
         "                \"event\": \"finished\",\n"
         "                \"drive_mode\": cfg.drive_mode,\n"
         "                \"drive_weight\": float(cfg.drive_weight),\n"
+        "                \"life_log\": bool(cfg.life_log),\n"
         "                \"n_devices\": len(jax.devices()),\n",
         "jsonl finished line")
 
@@ -99,7 +113,7 @@ def main(root):
     cfg_path.write_text(cfg)
     tr_path.write_text(tr)
     shutil.copyfile(HERE / "drive_reward.py", root / "drive_reward.py")
-    print("patched configs.py and train.py (6 replacements, syntax check passed); copied drive_reward.py")
+    print("patched configs.py and train.py (7 replacements, syntax check passed); copied drive_reward.py")
 
 
 if __name__ == "__main__":

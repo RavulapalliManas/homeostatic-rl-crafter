@@ -3,6 +3,8 @@
 #
 # STATUS: approved by Manas on 9 Dec 2026 UTC (3 arms x 10 seeds and one replay run; quote 14 hours and 5.46 USD;
 #         hard stop 18 hours and 7.02 USD). COMPUTE_LOG.md holds the lease. A new run needs a new quote and a yes.
+#         That approval covers PLAN=screen only. PLAN=life_ends (BUILD_v6.md section 13.9: plain and drive,
+#         seeds 20 to 24, with the life log, 5 runs for each GPU) had no approval when this line was written.
 #
 # Question  Does a drive-reduction reward on food, drink and energy change the Crafter score of the reproduced
 #           model-free baseline at 1M environment steps? Protocol: protocol.json and BUILD_v6.md section 13.8.
@@ -63,10 +65,20 @@ REPO_URL="https://github.com/snu-mllab/Identifiable-Token-Correspondence.git"
 COMMIT="4dfa22a770bfca8871ca77144c98adf8d372b79e"
 MAX_SEED_SECONDS="${MAX_SEED_SECONDS:-7200}"
 WORK="$OUT/work"
-QUEUE0=(plain:10 drive:11 plain:12 drive:13 plain:14 drive:15 plain:16 drive:17 plain:18 drive:19
-        yoked:10 yoked:12 yoked:14 yoked:16 yoked:18)
-QUEUE1=(drive:10 plain:11 drive:12 plain:13 drive:14 plain:15 drive:16 plain:17 drive:18 plain:19
-        yoked:11 yoked:13 yoked:15 yoked:17 yoked:19 replay:0)
+PLAN="${PLAN:-screen}"
+case "$PLAN" in
+  screen)
+    QUEUE0=(plain:10 drive:11 plain:12 drive:13 plain:14 drive:15 plain:16 drive:17 plain:18 drive:19
+            yoked:10 yoked:12 yoked:14 yoked:16 yoked:18)
+    QUEUE1=(drive:10 plain:11 drive:12 plain:13 drive:14 plain:15 drive:16 plain:17 drive:18 plain:19
+            yoked:11 yoked:13 yoked:15 yoked:17 yoked:19 replay:0)
+    EXTRA=() ;;
+  life_ends)
+    QUEUE0=(plain:20 drive:21 plain:22 drive:23 plain:24)
+    QUEUE1=(drive:20 plain:21 drive:22 plain:23 drive:24)
+    EXTRA=(--life_log=True) ;;
+  *) echo "unknown PLAN $PLAN" >&2; exit 2 ;;
+esac
 # GPU library and memory settings are the ones of ../baseline_repro/run_repro.sh.
 export LD_LIBRARY_PATH=/usr/local/nvidia/lib:/usr/local/nvidia/lib64
 export XLA_PYTHON_CLIENT_PREALLOCATE=false XLA_PYTHON_CLIENT_MEM_FRACTION=0.85 WANDB_MODE=disabled
@@ -111,14 +123,17 @@ if [[ ! -f "$WORK/itc/.drive_patched" ]]; then
   touch "$WORK/itc/.drive_patched"
 fi
 git -C "$WORK/itc" diff > "$OUT/applied_patch.diff"
-cp "$BASE/mfrl_dedieu.yaml" "$PKG/protocol.json" "$OUT/"
+cp "$BASE/mfrl_dedieu.yaml" "$PKG/protocol.json" "$PKG/protocol_life_ends.json" "$OUT/"
 (cd "$PKG" && sha256sum apply_drive_patch.py drive_reward.py protocol.json score_arms.py run_arms.sh \
+  protocol_life_ends.json score_life_ends.py \
   ../baseline_repro/apply_mfrl_patch.py ../baseline_repro/mfrl_dedieu.yaml ../baseline_repro/score.py) > "$OUT/package_sha256.txt"
 
 # 4. Self-tests before any GPU time is spent. The tests use the CPU backend of JAX.
 (cd "$BASE" && "$WORK/venv/bin/python" test_score.py)
 (cd "$PKG" && "$WORK/venv/bin/python" test_drive_reward.py --itc "$WORK/itc/crafter_and_craftax")
 (cd "$PKG" && "$WORK/venv/bin/python" test_score_arms.py)
+(cd "$PKG" && "$WORK/venv/bin/python" test_life_log.py --itc "$WORK/itc/crafter_and_craftax")
+(cd "$PKG" && "$WORK/venv/bin/python" test_score_life_ends.py)
 
 # 5. One copy of the patched code folder for each queue.
 for g in 0 1; do
@@ -150,7 +165,7 @@ run_queue() {
     t0=$(date +%s); rc=0
     CUDA_VISIBLE_DEVICES=$g timeout -k 60 "$MAX_SEED_SECONDS" "$WORK/venv/bin/python" train.py \
       --config_path="$BASE/mfrl_dedieu.yaml" --seed="$k" --metrics_jsonl="$f" --body_jsonl="$b" \
-      --drive_mode="$mode" --drive_weight="$w" > "$OUT/logs/${arm}_seed${k}.log" 2>&1 || rc=$?
+      --drive_mode="$mode" --drive_weight="$w" "${EXTRA[@]}" > "$OUT/logs/${arm}_seed${k}.log" 2>&1 || rc=$?
     t1=$(date +%s)
     echo "$arm seed $k gpu $g seconds $((t1 - t0)) exit $rc" >> "$OUT/timing_gpu$g.txt"
     echo "$(date -u +%FT%TZ) end $arm seed $k on gpu $g: seconds $((t1 - t0)) exit $rc"
@@ -171,8 +186,13 @@ wait "$P0" || true
 wait "$P1" || true
 
 # 7. Score and apply protocol.json. The final scoring on Contabo adds the stored baseline files.
-"$WORK/venv/bin/python" "$PKG/score_arms.py" --runs "$OUT" --protocol "$PKG/protocol.json" \
-  --out "$OUT/result.json" | tee "$OUT/result.txt"
+if [[ "$PLAN" == life_ends ]]; then
+  "$WORK/venv/bin/python" "$PKG/score_life_ends.py" --runs "$OUT" --protocol "$PKG/protocol_life_ends.json" \
+    --out "$OUT/result.json" | tee "$OUT/result.txt"
+else
+  "$WORK/venv/bin/python" "$PKG/score_arms.py" --runs "$OUT" --protocol "$PKG/protocol.json" \
+    --out "$OUT/result.json" | tee "$OUT/result.txt"
+fi
 if compgen -G "$OUT/failures_gpu*.txt" > /dev/null; then
   echo "At least one run failed. See failures_gpu*.txt and the logs." >&2; exit 6
 fi

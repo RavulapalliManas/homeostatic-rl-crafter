@@ -93,6 +93,66 @@ Run in `organism-crafter/scripts/drive_reward/` with the pulled copy of the outp
 - `python3 score_arms.py --runs <pull> --protocol protocol.json --baseline-result <all10>/result.json --baseline-seeds <all10>/metrics --out result.json`
 - `python3 independent_recount.py <pull> result.json independent_recount.json`
 
+### Life ends by life age: exploratory addendum, 10 Dec 2026
+
+Written at 02:37 UTC on 10 Dec 2026. No new run occurred. This addendum reads the stored body logs of the 30 arm runs.
+It is exploratory. Section 13.8 did not register it. It holds 41 tested values for each of 2 arm pairs, with no multiplicity correction. The Bonferroni threshold for 82 tests is 0.0006.
+No human reviewed it.
+
+Question: the Drive agent had fuller bars, and its lives were not longer. At which life age do lives end, and does the end rate change where the bars change?
+
+Method:
+
+- Life age is the number of steps since the start of a life. Each life starts at game step 0, so the life age equals the game step.
+- The body log holds the number of steps at each life-age bin. It does not hold the life lengths.
+- `life_end_summary.py` estimates one end probability for each step of a bin. Its docstring gives the model.
+- The self test of the script recovers known end probabilities within 3%. It also returns equal values for all bins when the true value is constant.
+- The script also gives bounds with no model for the share of lives that reach a bin edge.
+- Values are mean ± standard error over the 10 seeds of an arm. Tests are Welch tests, two-sided. Each p in the table is for Drive minus Plain.
+
+| Life age | End probability for each step, Plain | Drive | p | Share of steps with an empty bar, Plain | Drive | p |
+|---|---|---|---|---|---|---|
+| 0 to 49 | 0.00029 ± 0.00002 | 0.00034 ± 0.00002 | 0.098 | 0.000 | 0.000 | no test |
+| 50 to 99 | 0.0039 ± 0.0001 | 0.0044 ± 0.0002 | 0.079 | 0.000 | 0.000 | no test |
+| 100 to 149 | 0.0043 ± 0.0002 | 0.0045 ± 0.0004 | 0.564 | 0.000 | 0.000 | no test |
+| 150 to 199 | 0.0077 ± 0.0005 | 0.0094 ± 0.0004 | 0.024 | 0.044 | 0.018 | 2.9e-05 |
+| 200 to 299 | 0.0198 ± 0.0012 | 0.0202 ± 0.0004 | 0.715 | 0.498 | 0.365 | 4.6e-06 |
+| 300 to 499 | 0.0127 ± 0.0016 | 0.0075 ± 0.0005 | 0.011 | 0.652 | 0.357 | 1.9e-05 |
+| 500 and more | no value | no value | | 0.410 | 0.210 | 0.003 |
+
+The last row has no end probability. By the model, fewer than 20 lives reach life age 500 in 3 of the 10 Plain seeds and in 1 of the 10 Yoked seeds.
+
+What the logs show:
+
+- No step before life age 150 has an empty bar in any of the 30 runs. The script asserts it.
+- The needs rule of the game takes 1 health only after at least 16 steps with an empty bar (`update_player_intrinsics` in `craftax_classic/game_logic.py`, craftax 1.4.5). A life that ends before age 150 therefore lost no health to that rule. The other health losses in that file are a zombie hit, an arrow hit and lava.
+- 34.6% of the Plain lives end before age 150, by the model. The bounds with no model are 27.0% and 45.5%.
+- 36.8% of the Drive lives end before age 150, by the model. The bounds with no model are 29.0% and 49.3%.
+- 93.4% of the Plain lives end before age 300, by the model. The bounds with no model are 80.1% and 97.6%.
+- The end probability is highest at ages 200 to 299. The Plain value there is 4.6 times the Plain value at ages 100 to 149.
+- Two candidate causes overlap at ages 200 to 299. The light level is below 0.5 from game step 148 to game step 272, and the zombie spawn chance rises as the light level falls (`calculate_light_level` and `spawn_mobs` in the same file, day length 300). An empty bar is present on 49.8% of the Plain steps in that bin.
+- The Drive arm separates the two causes in part. At ages 200 to 299, the Drive agent has an empty bar on 0.133 fewer of its steps, and the end probability does not differ: +0.0005, 95% interval -0.0023 to +0.0032.
+- For reference, an end probability in proportion to the empty-bar share gives -0.0053 for that difference. The interval excludes that value.
+- At ages 300 to 499, the Drive end probability is lower: -0.0052, p = 0.011. 6.6% of the Plain lives reach age 300, by the model (bounds 2.4% and 19.9%).
+- At ages 150 to 199, the Drive end probability is higher: +0.0016, p = 0.024. That p is above the Bonferroni threshold.
+- 39.7% of the Drive lives reach age 200, against 44.6% of the Plain lives, by the model, p = 0.049. That p is above the Bonferroni threshold.
+- In the Yoked arm, the smallest p of the 41 tests against Plain is 0.22.
+
+Reading and limits:
+
+- The values agree with this reading: at 1M steps, most lives of this learner end at ages where no bar is empty, or where fuller bars come with no lower end rate. The Drive reward lowered the end rate only at ages that 6.6% of the Plain lives reach, by the model.
+- The log does not hold the cause of a life end. For the lives that end at age 150 or later, "a creature ended the life" is an inference, not a measured value.
+- The log does not hold whether the agent slept at the end of a life.
+- The higher Drive end probability at ages 150 to 199 has no tested cause. One candidate: the Drive agent slept on 12.7% of its steps against 8.9% in Plain, and a zombie hit takes 7 health from a sleeping agent and 2 from an awake agent.
+- The mean health before the last step does not separate that candidate: 2.30 in Drive against 2.21 in Plain, p = 0.101.
+- The model assumes one end probability inside a bin. The self test does not cover an end probability that changes inside a bin.
+- The lives that reach a later bin are a selected group, and the selection can differ between the arms. A contrast at a later bin does not compare equal groups.
+- Earlier record: the entry "Diagnostic: cause of death (27 Sep 2026)" in this report gives 84% to 97% of deaths by creature attack for scripted policies in another wrapper. This addendum did not recompute those values.
+
+The test that separates the causes needs a new run and has no registration: one log line for each life end with the cause from the damage rules (`SPEC_v5.md` section 16.3), the asleep flag and the light level, in the Plain arm and the Drive arm.
+
+Files: `life_end_summary.json` in `~/organism/results/drive_reward_2026-12-09/` on Contabo, sha256 `59cc07486355da095122caca0a7287bcc6d50ae881726f32fd31e1c7a0f87d19`. Recount, in `organism-crafter/scripts/drive_reward/`: `python3 life_end_summary.py <pull> result.json life_end_summary.json`.
+
 ---
 
 ## Repository move, AWS state and baseline package, 9 Dec 2026
